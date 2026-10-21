@@ -1,0 +1,5362 @@
+[
+  {
+    "title": "Wages (Form W-2)",
+    "id": "ssn_display",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-17T19:48:40.280Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "is_foreign_emp",
+    "reason": "high-confidence noise / no April source",
+    "label": "Address Type:",
+    "ignoredAt": "2026-09-17T19:48:40.280Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "is_view_employee_information_0",
+    "reason": "high-confidence noise / no April source",
+    "label": "Show Employee Information",
+    "ignoredAt": "2026-09-17T19:48:40.280Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "Pbd4l8XiUSQntEUVk2ptCrANNF8BxTKm",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-17T19:48:40.280Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "BQdz9QI0C0cQukDvSoOpYVQb80Zkgy2N",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-17T19:48:40.280Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "hQYkGQUuQQ3nx1l1EvpcMFGR4GaSr0EH",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-17T19:48:40.280Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "idPattern": "^temp_ind_local_name_\\d+$",
+    "reason": "IN locality county dropdown — no April county-code mapping yet",
+    "ignoredAt": "2026-09-17T19:48:40.280Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "idPattern": "^local_name_\\d+$",
+    "reason": "Free-text Box 20 — used for non-NY; NY uses temp_ny_local_name instead (hidden when NY selected)",
+    "ignoredAt": "2026-09-23T19:25:00.000Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "eq82iPaYZMvbKEUgPZpVMjFEpO6rNLLT",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-18T00:19:22.130Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "a2mP4yk8fBORZcjZZ6Nlc8QMYcSbzJql",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-18T00:19:22.130Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "sfqT7uAujSDM2XgXiq12FiPlXvA44Mad",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-18T00:19:22.130Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "UUxzo3SJQReVyIfzo2vArqHRdqm0pqpo",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-18T00:19:22.130Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "XDYSeF28egqNaQDSAsxHVVxELQo2IRK9",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-18T00:19:22.131Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "zmX9EyYBoMVaF9J3A8CLbC86VFyQsCbY",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-18T00:19:22.131Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "6GGIq1D9XbLQqsblQoThZxMfQOQE3bOG",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-18T00:19:22.131Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "xrcHjml9vPpmpolIjt2G4pjbef7jVLQa",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-18T00:19:22.131Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "zQLDl6KQLq4RbjAA6yTMAGeqoZDsLKf4",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-18T02:13:50.349Z"
+  },
+  {
+    "title": "Social Security Benefits (Form SSA-1099)",
+    "id": "net_ss_benefits_display",
+    "reason": "high-confidence noise / no April source",
+    "label": "Net Social Security Benefits(Box 5)  (Box 5)",
+    "ignoredAt": "2026-09-18T16:29:15.962Z"
+  },
+  {
+    "title": "Basic Business Information",
+    "id": "is_foreign_add",
+    "reason": "high-confidence noise / no April source",
+    "label": "Address Type:Open FAQ window",
+    "ignoredAt": "2026-09-18T16:29:15.962Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "E8v2mXce2DcomZX3NdkHGqynSVUkcp67",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-18T16:29:15.962Z"
+  },
+  {
+    "title": "Tips and Overtime",
+    "id": "ssn_display",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-18T16:29:15.962Z"
+  },
+  {
+    "title": "Tips and Overtime",
+    "id": "is_foreign_emp",
+    "reason": "high-confidence noise / no April source",
+    "label": "Address Type:",
+    "ignoredAt": "2026-09-18T16:29:15.962Z"
+  },
+  {
+    "title": "Tips and Overtime",
+    "id": "is_view_employee_information_0",
+    "reason": "high-confidence noise / no April source",
+    "label": "Show Employee Information",
+    "ignoredAt": "2026-09-18T16:29:15.962Z"
+  },
+  {
+    "title": "Tips and Overtime",
+    "id": "xu920R0dRh4QqZ2KHILZhYlb8tsBO8Dp",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-18T16:29:15.962Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "plQ8S24T8pSEE1KBJKRka6IsQhkuGMmQ",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-18T16:29:15.963Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "hBaZAsQ2ElsH32pSx0yauem5qmtpqpvE",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-18T16:29:15.963Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "VP6Xl5OaM3tvRGFcDk42116nMY9bfmsc",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-18T16:29:15.963Z"
+  },
+  {
+    "title": "Retirement Income (Form 1099-R)",
+    "id": "is_foreign_payer",
+    "reason": "high-confidence noise / no April source",
+    "label": "Address Type:",
+    "ignoredAt": "2026-09-18T18:00:02.448Z"
+  },
+  {
+    "title": "Retirement Income (Form 1099-R)",
+    "id": "ssn_display",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-18T18:00:02.448Z"
+  },
+  {
+    "title": "Retirement Income (Form 1099-R)",
+    "id": "pfname_mi_display",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-18T18:00:02.448Z"
+  },
+  {
+    "title": "Retirement Income (Form 1099-R)",
+    "id": "plname_suffix_display",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-18T18:00:02.448Z"
+  },
+  {
+    "title": "Retirement Income (Form 1099-R)",
+    "id": "is_foreign_add",
+    "reason": "high-confidence noise / no April source",
+    "label": "Address Type:",
+    "ignoredAt": "2026-09-18T18:00:02.448Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "m7jaeqQQmvUHOQpnufLDIVlxhP2VMRYE",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-18T18:00:02.448Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "QyE2CUzzlMJmyZj2LHbbTABhSOmDlksH",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-18T18:00:02.448Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "HTT7bHQ971hxaKco9iFfQ5hiKxJt8XES",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-18T18:00:02.448Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "QUd517QKjjVUctQftZ8KcCgx72XKadKy",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-18T18:00:02.448Z"
+  },
+  {
+    "title": "Health Savings Account Information",
+    "id": "xBkyOMickk7pqQDKBRFo0jFAFvQDKClB",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-18T18:00:02.448Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "Tjsf0XZl3jtr5mbZafNmtBMqPHrmOpNb",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-18T18:48:28.076Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "cNUNrkUTQQMvRhF43HtlzZuM6SDtuhIt",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-18T18:48:28.076Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "ZEUVVrskpyobMqKT9A7e9SS92XibgtiP",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-18T20:49:45.001Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "LthXf9O3OitNSJlRSzZCsqQEUgJpscLM",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-18T20:49:45.001Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "iHomt7qSaVEkDPS6dC3NqAXICxU4CMmY",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-18T20:49:45.001Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "2Yp5SPVor9YQIZshNQeZ9iO4KQFpDGIb",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-18T20:49:45.001Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "JIMUImk0inUlBBUMIjtXS2XqIhXOB59m",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-18T20:49:45.001Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "xRBaR1R5iQOzRXmf4VuftR91qILfxgQQ",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-18T20:49:45.001Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "rR5sUyMzK0CutDpKJOOkylT98Kc14GPX",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-18T20:49:45.001Z"
+  },
+  {
+    "title": "Health Savings Account Information",
+    "id": "IbHFiBXlMDAT2AUoM1ucXOrgHRu9iQkM",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-18T20:49:45.001Z"
+  },
+  {
+    "title": "CA Child Care Providers",
+    "id": "a2l75qZpoSmZbvdBpdTpuYkOmtDqAqQE",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-18T20:49:45.001Z"
+  },
+  {
+    "title": "CA Child Care Providers",
+    "id": "2t5TcAZTjTLPbRV9sPtqmRHyH3q4rEgB",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-18T20:49:45.001Z"
+  },
+  {
+    "title": "State or Local Tax Refund",
+    "id": "QnFLDmz90moG769V8KrQxGXJarmRTunJ",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T16:13:02.137Z"
+  },
+  {
+    "title": "State or Local Tax Refund",
+    "id": "7ri2LxbFn0EOAigA1ka3zsOhBq9Yacb7",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T16:13:02.137Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "p60v6u7bgV6LjN3UFCbETDL1rKcFPUuX",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T16:13:02.137Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "ciH0IYrS3D2xVp8K5QSBzy2Vixmt0fKf",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T16:13:02.137Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "PGsdqu7DBku8sxyFX6TAzBsd8RNlbPLi",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T16:13:02.137Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "hmdUrYIsgMld5hROO7S1O1yFQ9tXtFvu",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T16:13:02.137Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "sT4y8GaPhuBLkcCyFnvNNPfCFEma7pEE",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T16:13:02.137Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "UxMJqrZguQLgppReDs3tX4VzogdXDvFy",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T16:13:02.137Z"
+  },
+  {
+    "title": "Spouse's Health Savings Account Information",
+    "id": "9UMeguBoKIRQOquDABo6QT89qDyAqGIs",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T16:13:02.137Z"
+  },
+  {
+    "title": "Spouse's Health Savings Account Information",
+    "id": "sVG9FqJdY7JPF0umtEZVTPqgozQnMCcj",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T16:13:02.137Z"
+  },
+  {
+    "title": "Spouse's Health Savings Account Information",
+    "id": "CUf8teRQ9vz1i5uB3eUHiapQ0HXXzdnY",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T16:13:02.137Z"
+  },
+  {
+    "title": "Social Security Benefits (Form SSA-1099)",
+    "id": "net_sp_ss_benefits_display",
+    "reason": "high-confidence noise / no April source",
+    "label": "Net Social Security Benefits(Box 5)  (Box 5)",
+    "ignoredAt": "2026-09-21T16:13:02.137Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "KoJicYQqoCAsb7ABGhdSBqAgQ0sQAIpt",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T16:13:02.137Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "kyLyaYQFDi8TuXLxCFDVh9kyxMZpQmv6",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T16:13:02.137Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "tbH6zUuuN35YDV9sj781jy5ZU5Qn6ZMx",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T16:13:02.137Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "rjoejsbrZ9qtgcJ9onG9q094x6FBA0ta",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T16:13:02.137Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "CCCT2H9Bl1aGvLdkbK3itmyODJKnptGh",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T16:13:02.138Z"
+  },
+  {
+    "title": "Health Savings Account Information",
+    "id": "4lskVDH1hQPBJH1QlOSGk9r6ASmSC6ES",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T16:13:02.138Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "hYhKqjpt1zt9eAEpe6OX6AqIYqkf7Q5I",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T16:13:02.138Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "QbRqUDsdKgUsSr1yfyzRbTudYQNACreu",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T16:13:02.138Z"
+  },
+  {
+    "title": "State or Local Tax Refund",
+    "id": "PUhxghXq20bthOc7K86BbDcsDQhplixM",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T16:13:02.138Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "3mcn8K2bEtIb6CqYUpzSy3kRBQQSKqcq",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T16:13:02.138Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "bM8O22lgvh9IeS68q3RDGX6JQsHiQ3iJ",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T16:13:02.138Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "tCsftxM03VLq0Tdpsmc6X3KySKIeVr76",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T18:01:05.384Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "5hoZrBpz4dXRF2d7jifFvktHOen3muMC",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T18:01:05.384Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "EqsUMMb2D2kbIjoMVxy9FqhZeFCgerPN",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T18:01:05.384Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "v85fKMaxD7QA2HvxVqGqlzxfNjNnJ8kR",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T18:01:05.384Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "7Y4TbLbqy0NjmysylTNBP3b5bHzbxAQv",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T18:01:05.384Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "S0fXpb7hFeaCE329aAaNlU9Lol9tXFnz",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T18:01:05.385Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "aaT2tyqabK6tn4Gt0RZa7BStrpueZQbM",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T18:01:05.385Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "ari5Imrlcrp2GNE9N8o1HKZlQ7Kuoeph",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T18:01:05.385Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "qaYVhvunk3ny4lBf3THqCRUaXac3MMmR",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T18:01:05.385Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "hcMix56GdNely9ynNtkIeiQ7a7aIHZsz",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T18:01:05.385Z"
+  },
+  {
+    "title": "Health Savings Account Information",
+    "id": "eNxXrUevstQfeqY1zS3QqVrSQR7okqN4",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T18:01:05.385Z"
+  },
+  {
+    "title": "Spouse's Health Savings Account Information",
+    "id": "yh3MNKumFG2EhSuJjrN9lm5XIqHX9hAL",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T18:01:05.385Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "fLZoPQjqUFh2GfLVFre5dF7Sg1CIcHhY",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T19:32:37.812Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "do0nbiHsZeDDexX479QU3n9OD5kqSaJY",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T19:32:37.812Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "3Mkpq38oBogdst8svgUg4E9THMrUZKhs",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T19:32:37.812Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "IqlY4YechPLm6RtZrq3sx4a21AzMPOC1",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T19:32:37.812Z"
+  },
+  {
+    "title": "Health Savings Account Information",
+    "id": "g8jAsq7tBlTzY5I8Ej0vpoq6l6e4X9No",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T19:32:37.812Z"
+  },
+  {
+    "title": "MA Income",
+    "id": "NkLH5bFhMqUADhm1dkenlmFdX8au7DQV",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T19:32:37.812Z"
+  },
+  {
+    "title": "MA Income",
+    "id": "1NTyKyQvctaKVuC1TjcQQ8qP5Er42vfj",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T19:32:37.812Z"
+  },
+  {
+    "title": "MA Income",
+    "id": "4jZxJ9X3iExVuQbsyiK0fzvnO73QDbeV",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T19:32:37.812Z"
+  },
+  {
+    "title": "MA Income",
+    "id": "TQm28qGKcKPXXJA7fMABeVLtoJQX5Ogq",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T19:32:37.812Z"
+  },
+  {
+    "title": "MA Income",
+    "id": "tAhNVjPtKxICjq3yolu4X4jLjAEr8eCQ",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T19:32:37.812Z"
+  },
+  {
+    "title": "MA Income",
+    "id": "ZRO4Dqsae47GOiUZcnvrsnfP2kTSfbLc",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T19:32:37.812Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "lqrF0rQqqm4JDZnHvPF4LdNSI4psJGO2",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T20:47:01.411Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "2PqSMcpIaRPSJmqxFcOYjhARRthKRN1q",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T20:47:01.411Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "3Uu0uTzSG6dRSqjaHm3ePmnr577zv7SL",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T20:47:01.411Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "ELgjXDSh7oFSnQTtyrxe6CieAfcbYgTT",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T20:47:01.411Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "nmxnJO2YH41a1uIbfBrlY32ZnOIxDMqs",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T20:47:01.411Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "M1KMeHQyQNpQU8TTBvFFEUDqpZNJpkGS",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T20:47:01.411Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "PpK0l4vtpNua6vXVKekRZQYDTqgGG0ev",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T20:47:01.411Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "FMRrxXFCs6XAg8EbpGHQqHZNtBkgyOZr",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T20:47:01.411Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "10HlUpK2cQXXqBu7gmHh4EYSaqrv9jbp",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T20:47:01.411Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "UQ41QsIJaR511pvmF5rzh2fVp020bd4p",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T20:47:01.411Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "B3Nir0yN5c9p8VxPHuu1PsHzYflSSqO6",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T20:47:01.411Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "YuxHCuJmATBJVAQeZtoM9MlqsGTInByn",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T20:47:01.411Z"
+  },
+  {
+    "title": "Form 1099-NEC Income",
+    "id": "ssn_display",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T22:05:13.240Z"
+  },
+  {
+    "title": "Form 1099-NEC Income",
+    "id": "pfname_mi_display",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T22:05:13.240Z"
+  },
+  {
+    "title": "Form 1099-NEC Income",
+    "id": "plname_suffix_display",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T22:05:13.240Z"
+  },
+  {
+    "title": "Form 1099-NEC Income",
+    "id": "azZL5ajIDuQtipSYPcbdG4tHs8Nq15Nm",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T22:05:13.240Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "FOGmKjnqGBxzK8ADkBkBz2TGjUoJFdds",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T22:05:13.240Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "QJO49zQxeFyBkuUZaoT4Qqua8yO8DJ2k",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T22:05:13.240Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "xEM7K87V4czF7dgpRy0DbIczrYTcIaUA",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T22:05:13.240Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "yukysm09h2qPIQoDZhAo2F8l9SQz782A",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T22:05:13.240Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "DTH9tGypPHCjuM6793E5xO3oQ3BcD4AY",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T22:05:13.240Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "bujXkBzcJ30HDGJAMGFn1aqmDJjeDIOE",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T22:05:13.240Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "JQ1s0a4MQ8fcIgeKPSo3QcDCh1kATNyv",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T22:05:13.240Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "jAve2KKjPC6Bvmk9NRCai2oooqtJBKdF",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T22:05:13.240Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "ouEo8Xyl1LOq4uj7YhvUkCcnNYedbpoP",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T22:05:13.240Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "9PuxdcN0dUAfu1u2uChdu1tZQ132PXps",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T22:05:13.240Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "UBVK3hncoME1mp5FypVaUissVe4lAFnv",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T22:05:13.240Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "A2QQOGIDMcoDh5VlPofULD8qDTTDGgD3",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T22:05:13.240Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "hBHbKJNmgcTQ4uzkaXQ3ME1EqfHK0BQf",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T22:05:13.241Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "L85Yu57KpEFJ4djkk034lJY3OT0pNYTu",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T22:05:13.241Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "0OObKTqFRbkFiUGif6Eq7u6nKtPgG89q",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-21T22:05:13.241Z"
+  },
+  {
+    "title": "Additional Form 1099-G Unemployment Information",
+    "id": "is_payer_foreign_add",
+    "reason": "high-confidence noise / no April source",
+    "label": "Address Type:",
+    "ignoredAt": "2026-09-22T13:27:46.055Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "3Ne9fKlRGsgU3rMpZcqU9r1q37PGR6gH",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-22T13:27:46.055Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "mgBcff8BoYbYEH8CHRgfe2JjVx00FNBb",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-22T13:27:46.055Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "qQ7quJ7jekEvtqBhZSSMbNYfU0S2hNn4",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-22T14:53:17.417Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "y15zxho4qFgX4lL11ZpdVuqFo311027O",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-22T14:53:17.417Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "darnDqnkiavJUmn6JSKpqBOZxthOytH5",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-22T15:48:41.894Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "vfY7C41d4ih1PlJq69R7cxhJOV7gF9Ux",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-22T15:48:41.895Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "rF40oCKuQVMzA9Alal2tAQmh7V9cOaC8",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-22T15:48:41.895Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "k6d5Yq0TEOCqqN6eakbt8mPQquthn5fx",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-22T15:48:41.895Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "pzPNqepvutJtiXUadiBHLGo4lz6JQVrR",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-22T15:48:41.895Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "UuDfJqHROTBERZoKRmQerr61xv8Vby6e",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-22T15:48:41.895Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "QqM7Ncyg1S9zpRpZj00hDq02Y3tyqvym",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-22T15:48:41.895Z"
+  },
+  {
+    "title": "Health Savings Account Information",
+    "id": "ia6itHBhXbPHRa25YEsqTRDZe9JCQ1D2",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-22T15:48:41.895Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "FLpZ291KzS5U95iUpiI06y32OscVrI7e",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-22T17:00:36.789Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "qdXDm8JM3ztTSfe5F2Cndf8jqmcJrJnT",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-22T17:00:36.789Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "qUVhkbFkdYngNvQ5gsQ0oGP3RRckZe4A",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-22T17:00:36.789Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "5TF59YgRnGv9Pz23BJagxIIlKoDiEkCo",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-22T18:23:37.756Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "3sQZsE2gYqPchfR7I8Je7iqyHA5QtRTG",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-22T18:23:37.756Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "NsYcuBNoSM5YzgFIAgI1ErYA3lYPt2oG",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-22T18:23:37.756Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "fQL6aYQNh6XGERBIUqrzXUxIPxynrxUo",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-22T18:23:37.756Z"
+  },
+  {
+    "title": "Health Savings Account Information",
+    "id": "Iqe5uT1ceCU9EzBHGKkzuVJiXjOgCzQa",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-22T18:23:37.756Z"
+  },
+  {
+    "title": "Spouse's Health Savings Account Information",
+    "id": "gRuXfQ0pD0ctMNMVOUnCldyf11M26dB9",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-22T18:23:37.756Z"
+  },
+  {
+    "title": "Health Savings Account Information",
+    "id": "qbPDJHXsFnXlMx5Hx3r8izPXZyGrfB0J",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T16:34:03.696Z"
+  },
+  {
+    "title": "Spouse's Health Savings Account Information",
+    "id": "uCvDghmnMfUeqpHYfH3cZK35iGrI64Pu",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T16:34:03.696Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "vcDe1ICoFLtmNyJjmb8fOXObNf6paxaR",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T16:34:03.696Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "01I5EqbMsYUOkiOodqQ6C7s2Nr8mAmJz",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T16:34:03.696Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "rxA7BTZRCgflMNZa2MpPsr3iI86gjm3A",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T16:34:03.696Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "N8QaheKiP0hqUQ33Jlul09P61rqsU1ue",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T16:34:03.696Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "UYZ6eb5ojDGAazrOzV6RNgpBRZMrF2SS",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T16:34:03.696Z"
+  },
+  {
+    "title": "New York Unemployment Income",
+    "id": "LmIOBoaq1JtXHNP37NCzQFEEcaXc3P0X",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T16:34:03.696Z"
+  },
+  {
+    "title": "New York Unemployment Income",
+    "id": "EKl1ggURYkAdQdRbU9jnmTD4lR7tB9Mn",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T16:34:03.696Z"
+  },
+  {
+    "title": "New York Unemployment Income",
+    "id": "Ry36yvDclmLhjYe2rpxn1uvrn6qNIKiC",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T16:34:03.697Z"
+  },
+  {
+    "title": "New York Unemployment Income",
+    "id": "7v9ObM3hDilsTdQbpOsEAHp3TgNo6zCm",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T16:34:03.697Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "PzS8TUzNonzQxPfFhUIAnkcJeQ93BR1m",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T17:21:03.312Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "CeO7cd3bjamK1PCgs8H0pFDqEfLBkpBG",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T17:21:03.312Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "ZZ3fiuyId9qL7n74Dfx9NATurxcIpBh0",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T17:21:03.312Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "idvfhIFkGXhYiL0D5z67T7BlqP227hpb",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T17:21:03.312Z"
+  },
+  {
+    "title": "Health Savings Account Information",
+    "id": "KN3QSQkJVqSsgKoTfiksjjIvpmyuey4R",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T17:21:03.312Z"
+  },
+  {
+    "title": "Spouse's Health Savings Account Information",
+    "id": "no22VAMRogfC3bQ20B0t96NVNbLsBkC9",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T17:21:03.313Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "mfqfJOzpntviTUv7aH2mAEalOdHVtiCq",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T17:57:30.589Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "MRfUq7yQ4AtkJIh9qXckaGrSGMzvUcGq",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T17:57:30.589Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "S67ykErZSQeTIx7Z6tcFGCplKL6FNQ29",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T17:57:30.589Z"
+  },
+  {
+    "title": "Health Savings Account Information",
+    "id": "2v6KFQn7UQ8TSzbOVyvzeE8Ymj9lBYl1",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T17:57:30.589Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "P8ffxCmqq0SyL1IOkNqPZcCFRBNsADsl",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T19:17:41.436Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "d9KFvJ8mCGSav82Omq2ArTy0npax9xeu",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T19:17:41.436Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "EAHrSpI5ubhYxbIQV5MRcILgLvII45y1",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T19:35:03.355Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "7Lr2Gg99zO0QQcvB7HyuJBJPMSxB9Bfc",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T19:35:03.355Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "QYMUQOeeCZBU8zIN6Sz9GvTrZs2azD2Z",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T19:35:03.355Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "pfname_mi_display",
+    "reason": "high-confidence noise / no April source",
+    "label": "Box E - Employee's First Name and Initial:",
+    "ignoredAt": "2026-09-23T19:35:03.355Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "plname_suffix_display",
+    "reason": "high-confidence noise / no April source",
+    "label": "Employee's Last Name and Suffix:Open FAQ window",
+    "ignoredAt": "2026-09-23T19:35:03.355Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "is_foreign_add",
+    "reason": "high-confidence noise / no April source",
+    "label": "Address Type:Open FAQ window",
+    "ignoredAt": "2026-09-23T19:35:03.355Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "qY3qIxxB3FcHKJzekmCVMih4s59L2EFz",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T19:35:03.355Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "nByCrxM2jLB2LlBoKka2YPEeYiqFzJO6",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T19:35:03.355Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "cv8AoEMhsAVFL0bbOFpP1fhxDhfryrl1",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T19:35:03.355Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "ssn_display",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T20:39:25.360Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "pfname_mi_display",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T20:39:25.360Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "plname_suffix_display",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T20:39:25.360Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "jQRXQC8rLhE55iVq4uq9gL3H6tAft6QZ",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T20:39:25.360Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "Q4gozmDHGv0jJBfvnHLx6DE8mICvTpQO",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T20:39:25.360Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "rl0KdkFkguV4VQu1hhjT8RDO9S9hy5vQ",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T20:39:25.360Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "PbeA9xpPdiMGAm6t9Klkguull83ZiNBc",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T20:39:25.360Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "zfr6COJapMOJKMYnuHfJLKCy5CahjeLq",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T20:39:25.360Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "m4ndQ7pcE4nyQgLYo7yYFH7jrpvobFXZ",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T20:39:25.360Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "oE66kzfpL7aNSGm2quD6KX9fD6khkkEu",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T20:39:25.360Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "Y3GddTNTpG4hqoy7EcTG62CV7V2TFmgr",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T20:39:25.360Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "qNnYGmri6Vq6iAD5eapmyrJqibZdQ8XX",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T20:39:25.360Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "YyNoPxnQscgttTGsrvOjRISl3pMzGEQv",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T20:39:25.360Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "4XSqlj8lE1jMreKb4hlkZlfVegdSGqIs",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T20:39:25.360Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "BKEXSMNKqU68ZsT0HpeFoj78LVaLJ18Y",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T20:39:25.360Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "VKCUGDfSXMf2cDHxcqSDs73Mgr4J4qBz",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T20:39:25.360Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "0icPLTzXFGUErlN61LBsIQSJi4lyUQIO",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T20:39:25.360Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "ZyepSEeARCNjgMBNmYn3KBqU1Uai5bxN",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T20:39:25.360Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "aBhjjP6yTYoRZ8348Boz5AqqtSLTBiKL",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T21:01:47.242Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "NUuG4iFQMtLQQGF8TkT2fi2TmTfQCQeH",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T21:01:47.242Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "j0oq77fIhhYXp0oQxSozp7QHPOFmdY2a",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T21:01:47.242Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "6zyuED0iq2Jfi6CduqGC4Aiehgtgxsyf",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T21:45:46.786Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "M2p24hrOJAdROzZHgQvEbklsUaNNBlyA",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T21:45:46.786Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "qqhvujQqpvRLC1gGy5rqZQulk6ZmESM6",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T21:45:46.787Z"
+  },
+  {
+    "title": "Mortgage Interest Information (Form 1098)",
+    "id": "is_qualified_amt_dwelling-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-23T21:45:46.787Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "bXYj1Q7P6XqATS3voi4hcZiOdFFDvuzS",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T21:45:46.787Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "6dOJsEmHpc0pmG57eBNOYSObAXxl9Ra0",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T21:45:46.787Z"
+  },
+  {
+    "title": "Form 1099-NEC Income",
+    "id": "QYaZDiiCmqaKMlp29iK4B7pK79UAfmEm",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T22:14:18.068Z"
+  },
+  {
+    "title": "Other Sources of Income",
+    "id": "is_tp_scholar_grad_post-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-23T22:35:39.582Z"
+  },
+  {
+    "title": "Other Sources of Income",
+    "id": "is_sp_scholar_grad_post-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-23T22:35:39.582Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "qmdqBiC5cQkFgZfQYJZstsXDGfUrdx6K",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T23:23:36.048Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "Th0T85IktO9mbqlet4LsaC09DPBQSrfS",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T23:23:36.048Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "aDVy6rvlQxDzA4eGfFRrgPcobnjGJSpy",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T23:23:36.048Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "TuGiINX428EFJdDeiESmI6xXdH3s5NA3",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T23:23:36.048Z"
+  },
+  {
+    "title": "New York State and Government Pension Subtraction",
+    "id": "Ni7MTBAcqtBdlUmJuCteqDxcv2cq9yQR",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T23:23:36.048Z"
+  },
+  {
+    "title": "New York State and Government Pension Subtraction",
+    "id": "g08CiKSZGQeRP5RyQlS6gsTL0fJgGm0D",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-23T23:23:36.048Z"
+  },
+  {
+    "title": "New York Decedent Beneficiary Information",
+    "id": "is_ira_beneficiary-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-23T23:23:36.048Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "LQbLIgdYkhvZcKY8acx4c3UbnEmC0uXE",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T00:28:47.577Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "SL25QHFqDKCBenaBatbkkXIABUPKf4ve",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T00:28:47.577Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "aftCYrXtjz1ydZBpCm05Odxmu6qzNYYA",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T00:28:47.577Z"
+  },
+  {
+    "title": "Health Savings Account Information",
+    "id": "RMTqjIgLYGCsUnQjVR7B5YQlJMLZbu0I",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T00:28:47.577Z"
+  },
+  {
+    "title": "Health Savings Account Information",
+    "id": "is_tp_hsa_december-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-24T00:28:47.577Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "eETqDyQyPLm8fEYMVzu1bZ7typMR6m9c",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T00:54:48.553Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "7NYLtopt8duQY8KgMFaVhaF75FO3tJYm",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T00:54:48.553Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "McFECqeXDqjmELPsCFOER6CCQ0Jzv4oH",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T00:54:48.553Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "hc8zSlDvu3N6t8HR84g2sA6F6HdmNRj1",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T01:11:24.044Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "rPQpieS0DZ4iCLqPSdCOzaZNhgZFJ8jd",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T01:11:24.044Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "IjfcrFG4Y6lAOGBoLK8z9rCPuBYOM27s",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T01:11:24.044Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "MqkAkdDZgsQy3KB6IooCfATv1NQb4hxE",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T01:11:24.044Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "eNsGUUDkM3VpFpsqcnNORdgKjxBiBPFu",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T01:11:24.044Z"
+  },
+  {
+    "title": "Health Savings Account Information",
+    "id": "vt6e4qhyRQeagpzKb3MOyl3Vq4BrVA4Q",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T01:11:24.044Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "5cQ4GEo25hgOFuVbYEBOaTqFGHCj02YK",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T01:44:29.655Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "ZTmTBDdoGqciuchej5Jq0OdzQoUlinPD",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T01:44:29.655Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "u9Y4nzjYlonaAAzhxyrK7YUpI2zMJZ6I",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T01:44:29.655Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "1rYDqT2If1rT806jzeBJoBIOsyaiu8oh",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T01:44:29.655Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "2Tx71yR1Qrc6Knu92bDIA9HS2cdmr868",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T01:44:29.655Z"
+  },
+  {
+    "title": "Form 1099-NEC Income",
+    "id": "FHzAHBYioz0QY6JUUqJs89NYly25EoTP",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T01:44:29.655Z"
+  },
+  {
+    "title": "Form 1099-NEC Income",
+    "id": "tAZy36Fn7TcPTQZptHmQ6CAC60yD8PoE",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T01:44:29.655Z"
+  },
+  {
+    "title": "Form 1099-NEC Income",
+    "id": "IyNunbmr4u6rktp3lZr9qqQReiFLCHPo",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T01:44:29.655Z"
+  },
+  {
+    "title": "Form 1099-NEC Income",
+    "id": "rLrtbBv4MECQQdlmnPNR1bXGDq1Lkv7H",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T01:44:29.655Z"
+  },
+  {
+    "title": "Form 1099-NEC Income",
+    "id": "NbyyMN8oyiOUuQzCc4EvBaqGxJn1SChs",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T01:44:29.655Z"
+  },
+  {
+    "title": "Form 1099-NEC Income",
+    "id": "Kjvc5IMqzjuEBlQckqMpnYVL5jI2MsNJ",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T01:44:29.655Z"
+  },
+  {
+    "title": "Spouse Information",
+    "id": "is_mfs_spouse_exempt-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-24T02:33:17.555Z"
+  },
+  {
+    "title": "CA Special Situations",
+    "id": "is_spouse_file-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-24T02:33:17.555Z"
+  },
+  {
+    "title": "CA Special Situations",
+    "id": "is_mfs_itemized-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-24T02:33:17.555Z"
+  },
+  {
+    "title": "Extension and Other Tax Payments",
+    "id": "is_form1099k-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-24T02:59:20.526Z"
+  },
+  {
+    "title": "Extension and Other Tax Payments",
+    "id": "is_1099k_state_withheld-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-24T02:59:20.526Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "ysEM2uxZvR06CIUcJakaeND5Fcljq8u4",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T02:59:20.526Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "J6NcQnxOZ5AAryiaRMVjOPQjMm6RGGtG",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T02:59:20.526Z"
+  },
+  {
+    "title": "Gambling Income (Form W-2G)",
+    "id": "is_payer_foreign_add",
+    "reason": "high-confidence noise / no April source",
+    "label": "Address Type:",
+    "ignoredAt": "2026-09-24T02:59:20.526Z"
+  },
+  {
+    "title": "Gambling Income (Form W-2G)",
+    "id": "payer_zip_plus",
+    "reason": "high-confidence noise / no April source",
+    "label": "+4 regional zip code",
+    "ignoredAt": "2026-09-24T02:59:20.526Z"
+  },
+  {
+    "title": "Gambling Income (Form W-2G)",
+    "id": "pfname_mi_display",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T02:59:20.526Z"
+  },
+  {
+    "title": "Gambling Income (Form W-2G)",
+    "id": "plname_suffix_display",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T02:59:20.526Z"
+  },
+  {
+    "title": "Gambling Income (Form W-2G)",
+    "id": "is_foreign_add",
+    "reason": "high-confidence noise / no April source",
+    "label": "Address Type:",
+    "ignoredAt": "2026-09-24T02:59:20.526Z"
+  },
+  {
+    "title": "Gambling Income (Form W-2G)",
+    "id": "p_zip_plus",
+    "reason": "high-confidence noise / no April source",
+    "label": "+4 regional zip code",
+    "ignoredAt": "2026-09-24T02:59:20.527Z"
+  },
+  {
+    "title": "Gambling Income (Form W-2G)",
+    "id": "ssn_display",
+    "reason": "high-confidence noise / no April source",
+    "label": "Box 9 - Winner's Social Security Number:",
+    "ignoredAt": "2026-09-24T02:59:20.527Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "V1qUYU5jQQrOLG28ShysO8kPf7J1cxn5",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T13:33:27.784Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "AIPpQu2qL9Akv4yQxLt5dvSgmtM5iHaM",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T13:33:27.784Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "e02i8M2pnIJzZ0FEq9YDEG5Q0fq7vm5Y",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T14:28:18.330Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "eIJB2ZNhMKc6CKjqr5gm7oTcdef8R737",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T14:28:18.330Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "HSKpQJa3Rd860ihcN0bkMrQvBObjP6fL",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T14:28:18.330Z"
+  },
+  {
+    "title": "CA Itemized Deductions",
+    "id": "is_disallowed_charitable_donation-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-24T14:28:18.330Z"
+  },
+  {
+    "title": "CA Renter's Credit",
+    "id": "is_q3_exempt-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-24T14:28:18.331Z"
+  },
+  {
+    "title": "CA Renter's Credit",
+    "id": "is_q4_pte-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-24T14:28:18.331Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "f79kqum1gvXFQfSEKB8D22bMQTY2RNQX",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T16:07:43.709Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "LPhMXucN8vVfB8STHYTq8lgxIGE5PTma",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T16:07:43.709Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "LyuDlMnAACubev1oQaTKB296GxYM3o9Y",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T16:07:43.709Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "lNgtxbIB1YnJP87oDXhx4R8cc7JnnqND",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T16:07:43.709Z"
+  },
+  {
+    "title": "CA Use Tax",
+    "id": "is_use_tax_paid-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-24T16:07:43.709Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "UhVPnIQ5yMenqDQyfs3GRRZLb0uEA0vf",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T17:00:38.250Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "LyLbjUuAbl9M6H9nJTEVh9s8G6C103Vq",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T17:00:38.250Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "QuUMDQhlRq6rU8rAAtYAQZPepejUQKEq",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T17:00:38.250Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "mqY6nLQlk36CEQOZbo7tnjFZASmJeks7",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T17:00:38.250Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "I0XqsHDGVDQy6hFQ2BPxh5QrfckHY8ZB",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T17:00:38.250Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "r3iA8N318mmnPqVYXnZbZV3LuqsT9HId",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T17:00:38.250Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "njbFMHZP9ZkYgY4QOoZye5eLjvjegXqA",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T17:00:38.250Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "FTS5b0oeZr5St3FVXlHgfBx3rrVMTbTZ",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T18:23:34.696Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "HOmeeCyCfhKxzzTQP2gAFodI95OpTufe",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T18:23:34.697Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "0hUfQKFKT5mJQN9G06jQh88brBP5iPnR",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T18:23:34.697Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "F6TYjcqDhRR7KThbVGtNGITDG9S8YxAI",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T18:23:34.697Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "5ms2dKd3jMHqiQUqPFuNL4C8lYM5e3ZR",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T18:23:34.697Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "eVqpp4jgtNqQNc40MV2aa7q7mqsNbdtc",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T19:22:02.887Z"
+  },
+  {
+    "title": "Form 1099-NEC Income",
+    "id": "2pCJdbzZRDUineDLoKyVHxYk0NrDEfYl",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T19:22:02.887Z"
+  },
+  {
+    "title": "Form 1099-NEC Income",
+    "id": "d96bY7OmeBxvsD1hyhJpANzA7u7KmqCd",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T19:22:02.887Z"
+  },
+  {
+    "title": "Form 1099-NEC Income",
+    "id": "2JD4PTQoUsfrQQABKC8y1pZfKeB5dss0",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T19:22:02.887Z"
+  },
+  {
+    "title": "Form 1099-NEC Income",
+    "id": "SS203OuEZfO0AAJQiRhaLvE8MJ9YIsoZ",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T19:22:02.887Z"
+  },
+  {
+    "title": "Form 1099-NEC Income",
+    "id": "hSpxQVQZTe1xhZPKeOeZTsBI9Z8xTUqY",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T19:22:02.887Z"
+  },
+  {
+    "title": "Rental Income Information",
+    "id": "zip_plus",
+    "reason": "high-confidence noise / no April source",
+    "label": "+4 regional zip code",
+    "ignoredAt": "2026-09-24T20:09:58.084Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "Q4rk2ChPlIFj9vYXhSClXSb31Vv5amFq",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T21:35:17.787Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "UlqQb6SQbS0yVpqN2NYid4nVYisZkMRh",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T21:35:17.787Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "Y4jOgesv0POXARmPN8luPI0oUA2qA9P7",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T21:35:17.787Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "SVyMYNk6LxZAy3k3bJ8vVeKoiTy7C8lq",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T21:35:17.787Z"
+  },
+  {
+    "title": "CA Child Care Providers",
+    "id": "3gQA71A8H08EdT3Kn0AOUvEVDSHAMRPq",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T21:35:17.787Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "rr8oyk4qC1h8L00GbPPreooQ5QLoBDaq",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T23:27:54.848Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "Qh4Qh7H7Zes6JIcMZC6T7qg6nVQpRSNV",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T23:27:54.848Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "HPPsS0o6B9uNglzkqMa3MXA0aeQMOZQq",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T23:27:54.848Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "eYsucKamDeVYZQ6bDQO3MxKKCKPu2HOU",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T23:27:54.848Z"
+  },
+  {
+    "title": "CA Child Care Providers",
+    "id": "syfMtNX1FDBX8He93B5vU3nb43TYQG22",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T23:27:54.848Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "l28PasYJ5ZzQ7gEIG4UqADq8l2t0jpRy",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T23:58:42.221Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "6IQByxD6tFCrmLTpeZHTDIdGjqx8dOVA",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T23:58:42.221Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "XgoLq3UFe0v1e4KK1cdPs4qXrlYCmrHj",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T23:58:42.221Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "toQvYqfG6h9Jeqm5rGIlQVIRX9ALXF4k",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T23:58:42.221Z"
+  },
+  {
+    "title": "CA Child Care Providers",
+    "id": "0qLQddGfmizCjQ5hI5pqgglRyMKIZxKm",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-24T23:58:42.222Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "I2sBnJF9qOAcBuFqFN3JMUtDlKrL0Vhr",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-25T14:02:09.043Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "M2z5kI4IZ2FthYpLSGQqpQ9DlXQzGgpU",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-25T14:02:09.043Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "Fh3ARhcdkoCUvXcoPkflBHFdUpnvvADL",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-25T14:02:09.043Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "QporjFPIiP2jqDtQHlSOb2stKgLorP74",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-25T14:02:09.043Z"
+  },
+  {
+    "title": "CA Child Care Providers",
+    "id": "FhYB8mcLbGHsv1iZlfS76h1FgSDx0IpD",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-25T14:02:09.043Z"
+  },
+  {
+    "title": "Water Heater",
+    "id": "is_original_user-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-25T15:38:10.025Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "P7Eo7fgqp0I7oMh8u5skQQyFmMv0kEv1",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-25T15:38:10.025Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "VNzmtuSzDjFaaTTlsYYktt41BRdoVAEl",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-25T15:38:10.025Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "KLtudNRHsfeJYV6qB5h8s1QfkEZH6Uur",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-25T15:38:10.025Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "56QdUaQESHkG8SpmsyU08oiSQdi4mPEp",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-25T15:38:10.025Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "4qqMi5xixqNfTkfTU6SXAke2sbdxENot",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-25T15:38:10.025Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "o37olMaV2OgJUuYlypFqOYqMDh3fhLNc",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-25T15:38:10.025Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "r8o6ytVVLGQCIV4Akv3k4OvJyVE1SPmk",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-25T15:38:10.025Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "TIQ0ka2mxSgChXPyV0Y6IuRYLTueMM6Z",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-25T15:38:10.025Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "S0KStCFqf70nSvYdQQZAGk9IebrRMB3r",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-25T15:38:10.025Z"
+  },
+  {
+    "title": "CA Child Care Providers",
+    "id": "50PxpJGHSczbaky9dsdsOgu2NNQqLqhf",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-25T15:38:10.025Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "7jTaNRaoDaxTBOotuG90tSC2sXANSMyE",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-25T16:08:30.112Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "fR5ZkTsa6Jd0rYZve6gNkOf9apnezSsa",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-25T16:08:30.113Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "k1kGPyfEZR92RREE2QMvNBZ0H6p3bmGV",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-25T16:08:30.113Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "n1T6qqv1Ccjt6lEQ3YAUuLfQ8iQbKLIM",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-25T16:08:30.113Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "JEpcADO49bdkruako2k9p9RQ7pl3R7nV",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-25T16:08:30.113Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "BnAyPycG2hpdHDRdJ9o0czyxHviTDbT6",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-25T16:08:30.113Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "7GtQhyXXeAQiQgVlM7qSC5FSIXX1CAz8",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-25T16:08:30.113Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "hgvHYO737JIF3AX3VNEJ4regOUDK2Kte",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-25T16:08:30.113Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "ZHhOjvC92Y7ms2Zqpg3m0pgLsFt8db79",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-25T16:08:30.113Z"
+  },
+  {
+    "title": "CA Child Care Providers",
+    "id": "VM89KVvOQxP8uQLeqB3Bpfjb3sFDk8Qh",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-25T16:08:30.113Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "XGxhR4YMdXkvT7B5qrZ6Ea35bByhKJKl",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-25T17:01:16.229Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "mCoemNpYbY2tVuBlpQEqqzMCqXyV2JId",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-25T17:01:16.229Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "X3cFqCOxTt6Hp60POyMjhZOOZe2M47Lx",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-25T17:01:16.229Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "nqEXXHkdxtvyFXoEL5R6eqFQ7O7A0KQ3",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-25T17:01:16.229Z"
+  },
+  {
+    "title": "Nontaxable Refunds",
+    "id": "is_taxable_st_refund_exception1-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-25T17:01:16.229Z"
+  },
+  {
+    "title": "Nontaxable Refunds",
+    "id": "is_taxable_st_refund_exception2-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-25T17:01:16.229Z"
+  },
+  {
+    "title": "State or Local Tax Refund",
+    "id": "nIPqSGcpkPDnxlHS58a2MLV3dFOFvlMd",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-25T17:01:16.229Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "GK8fnnGI7l4iuXnhIVz4spknhG61VX8x",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-25T17:01:16.229Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "ENrcDi0JJktsOg3fkHuG47LGXkT6BAxj",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-25T17:01:16.229Z"
+  },
+  {
+    "title": "Spouse's Health Savings Account Information",
+    "id": "Lkq7ZODGqq2e0oUdu6psf5rbgoj03ya2",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-25T17:01:16.229Z"
+  },
+  {
+    "title": "Spouse's Health Savings Account Information",
+    "id": "is_sp_hsa_december-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-25T17:01:16.229Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "uZZe4Df7dhzBtjYElcGU1XUsp66EecfD",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-25T19:27:31.386Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "0c91RskmcPSeHpg4KJ7nJ8GgUOirMObc",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-25T19:27:31.386Z"
+  },
+  {
+    "title": "CA Child Care Providers",
+    "id": "G6NcXQhLqFg5mZqTJrtJpFPuR8R433ke",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-25T19:27:31.386Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "b1zAhjjdhXZMCQr0rAzigNQ1Rn0vQQqj",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-28T15:38:53.686Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "Qu9BjTuFdKxOOqsUr0HtrnAaR6sQryHM",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-28T15:38:53.686Z"
+  },
+  {
+    "title": "Taxpayer's Roth IRA / SEP / SIMPLE Basis",
+    "id": "is_tp_conv_five_year-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-28T15:38:53.686Z"
+  },
+  {
+    "title": "Health Savings Account Information",
+    "id": "kFiq4ULYl1ODYI6zMpEHxjDXFhTvhFau",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-28T15:38:53.686Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "gjfhEqUrcOerKOz940kT9bNmGj5dua6P",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-28T22:14:51.933Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "tzA2ETnYStQQg8aTqOczdQFILjZE0FkJ",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-28T22:14:51.933Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "Nm9lD5dqdF6vahp2syzoCIgKmgIdrB5X",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-28T22:14:51.933Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "tS3YHoQjc81OgN8Gpt0ESPq3Pq257qKJ",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-28T22:14:51.933Z"
+  },
+  {
+    "title": "State or Local Tax Refund",
+    "id": "KKRYzrYiEc3UqM6vR6BfNoceJQqI0v3k",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-28T22:14:51.933Z"
+  },
+  {
+    "title": "Qualified Business Income Deduction",
+    "id": "is_qbi_sstb-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-28T22:14:51.933Z"
+  },
+  {
+    "title": "Qualified Business Income Deduction",
+    "id": "is_adjust_k1_qbi_schedule-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-28T22:14:51.933Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "exr5HRInEqdDhGjkQpgNSR5X0qPLhsfQ",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-28T22:14:51.933Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "NjJvhKSaO60mMKqo1saXofQjvtDvuHjj",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-28T22:14:51.933Z"
+  },
+  {
+    "title": "Energy Star Program Exterior Window or Skylight",
+    "id": "is_original_user-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-28T22:14:51.933Z"
+  },
+  {
+    "title": "Energy Star Program Exterior Window or Skylight",
+    "id": "is_use_test-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-28T22:14:51.933Z"
+  },
+  {
+    "title": "Energy Star Program Exterior Door",
+    "id": "is_original_user-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-28T22:14:51.933Z"
+  },
+  {
+    "title": "Energy Star Program Exterior Door",
+    "id": "is_use_test-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-28T22:14:51.933Z"
+  },
+  {
+    "title": "Spouse's Health Savings Account Information",
+    "id": "rjh6sfP2YYkzjLKAyV8XBNAFGyBk0TUD",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-28T22:14:51.933Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "ZeQSLnDiV7ZDeUhLrIKgU9r6oblTkvzH",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T00:44:15.812Z"
+  },
+  {
+    "title": "Form 1099-NEC Income",
+    "id": "ktMF0kD2MUpcurHh8nyl9keiRxZVqHUa",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T00:44:15.812Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "9uGZmXREkMCKIcMbP5q0cqllXqAGEz50",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T00:44:15.812Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "VlPOzUu0QnDlmpIsX1kPNEQqNYY5QI24",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T00:44:15.812Z"
+  },
+  {
+    "title": "Dependent Help",
+    "id": "is_dp_relative_support-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-29T13:55:38.045Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "VX4gmQHtAQoPhI6el7RvSG7XvaUFhV5o",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T13:55:38.045Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "7ofSSInGQn2q8pMeJsVqNSkX0cFvVtiL",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T13:55:38.045Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "pnk9AI224KK5c7If5QbhNysa3pkMDZIg",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T13:55:38.045Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "4fPtpvQUpoXoIhm3zFfoTR2XpqDGSA7k",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T13:55:38.045Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "ZJHIJ00GhaU3sYZjlIc9COd4FGO0OUQj",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T13:55:38.045Z"
+  },
+  {
+    "title": "Health Savings Account Information",
+    "id": "vXAKEQM7ghDhRt7svTf36bg26HHC8xmj",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T13:55:38.045Z"
+  },
+  {
+    "title": "CA Tax Return Information",
+    "id": "is_last_year_change-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-29T13:55:38.045Z"
+  },
+  {
+    "title": "CA Child Care Providers",
+    "id": "QRcZ4inLRtgZkRtsK3Z0dIxT2uHKOhsN",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T13:55:38.045Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "FV8ZxNEVbEGO6QN6MfQgPhVclueHVKHq",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T14:33:53.671Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "ZxRqoZjRq8Cez6pUnUj9piiTz8QCDjX0",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T14:33:53.671Z"
+  },
+  {
+    "title": "Spouse's Health Savings Account Information",
+    "id": "ajqEXv6IeOLG58rnBXl4pgBupQXf1Aee",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T14:33:53.671Z"
+  },
+  {
+    "title": "New Jersey Property Tax Credit",
+    "id": "is_kitchen-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-29T14:33:53.671Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "dRT4g4oERQgiQtQRNUCkOKUzytCJyGiH",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T15:08:33.015Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "JIzZdL5mkIZLUUlIf2M4up7jfAHSm4oK",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T15:08:33.015Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "d0VCmMPdBhRt02IS7zXucKQGpGBDMKcV",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T15:56:58.109Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "8DNTkhnYp2ozN2Hgtj4SurIX7uQlS1Zo",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T15:56:58.109Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "jmDgJiPFKbYpI83CoRfP31qapujSOQBo",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T15:56:58.109Z"
+  },
+  {
+    "title": "Utah Credits",
+    "id": "is_research-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-29T15:57:59.715Z"
+  },
+  {
+    "title": "Utah Credits",
+    "id": "is_vetemploy-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-29T15:57:59.715Z"
+  },
+  {
+    "title": "Utah Credits",
+    "id": "is_homeless_employ-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-29T15:57:59.715Z"
+  },
+  {
+    "title": "Additional Utah Credits",
+    "id": "is_energy_commercial-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-29T15:57:59.715Z"
+  },
+  {
+    "title": "Additional Utah Credits",
+    "id": "is_mineral_withheld-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-29T15:57:59.715Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "Sb20SgiPoGb7oq8jTVbi9zzMoDAUeDxF",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T16:06:24.943Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "utC4hRXXY6XlI7nqTUxmLOvBGGGobH3z",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T16:06:24.943Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "0suLHJxs6xbSq5OA2LEGUQsHyp8BcK8I",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T16:06:24.943Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "q7bQH50uGuY6D5so7dAJmjdNN4NBsJvK",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T16:06:24.943Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "kJt9HkkimGNRqtxa4Y3rZAVkZ93fb2Ba",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T16:06:24.943Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "VPR2A7P5o7x0QBkSVQSJdB1fzvKkh0TG",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T16:06:24.943Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "Ks7vEqxOI0lL4Op7mPIsypV4zQ0zVKpy",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T16:06:24.943Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "rCn6Z6qDRgzja6Fa1SyNdugSZRqCJLI0",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T16:06:24.943Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "tzXCpZsTMJLHbugY2B2Oqjg3OiTvKdYC",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T16:06:24.943Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "UTbMliPl57yVDBg3uAqNr9dzxXKgYGgE",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T16:06:24.943Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "yUk0AohkOsRbxfMdOkpxslRF6HzXyBQj",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T16:06:24.943Z"
+  },
+  {
+    "title": "Form 1099-NEC Income",
+    "id": "I7TlApph1KaqefKIkPX22iTusJPNpt5q",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T17:31:10.907Z"
+  },
+  {
+    "title": "Form 1099-NEC Income",
+    "id": "BgTJqodQ0hc59AB1aT0OjSQV5NfFzs5f",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T17:31:10.907Z"
+  },
+  {
+    "title": "Form 1099-NEC Income",
+    "id": "HdcVXdBSv7Mt3ng0U1vQAbQ3mQnVnkLP",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T17:31:10.907Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "EkqrucQkNE5phr4ECBC1ZueZ3kAjTcbh",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T17:31:10.907Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "d2q6qK8BUofojl2yiJPPRC9trl0ExSBL",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T17:31:10.907Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "9Mnmy6iMAy64KCOa5EbhLCXQJ1imJTC9",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T17:31:10.907Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "S0DBXgkIuq2YimdzUeVC9PGYgUanzIQK",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T17:31:10.907Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "HfDxsNHfNu8dQVqFq659DE6MfhNjVt6P",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T17:31:10.907Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "qYC581n4adDOdOI1ZBQRRa9coAJQp2dV",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T17:31:10.907Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "pGgeBVisvMh7XvYCfxAQnzkvNYLfhzac",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T17:31:10.907Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "XgGcVRMssYXHGaR3bC6c7Qstz3yKixgo",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T17:31:10.907Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "a6hpQicqYfl4D2cKQ3DAjYokzMYqyVsX",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T17:31:10.907Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "VjECgTT2En7lDTT2txd9XYF2TmA6qQvm",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T17:31:10.907Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "fqm7rHy0AYiJqQdsvAeU4cFCfelQrPZS",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T17:31:10.907Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "A0icBAIMsaT6MS2keoRentaxHxxKTuGd",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T17:31:10.907Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "P01lodjtBRAP1fYp6exA7m5Ex1Tp4Dtt",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T18:48:54.801Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "EKQkqOQUy15mDfr7I9xaZCqJ7BcxPgi7",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T18:48:54.801Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "aNP09asfHCHPJF3QkM2AtmrnilvIiAsY",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T18:48:54.801Z"
+  },
+  {
+    "title": "West Virginia Additions to Income",
+    "id": "sp_interest_borrowed",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T18:48:54.801Z"
+  },
+  {
+    "title": "West Virginia Additions to Income",
+    "id": "sp_early_withdrawal_prepaid",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T18:48:54.801Z"
+  },
+  {
+    "title": "West Virginia Additions to Income",
+    "id": "sp_early_withdrawal_able",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T18:48:54.801Z"
+  },
+  {
+    "title": "West Virginia Additions to Income",
+    "id": "sp_jumpstart_withdrawal",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T18:48:54.801Z"
+  },
+  {
+    "title": "West Virginia Subtractions from Income",
+    "id": "sp_exempt_state_bonds",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T18:48:54.801Z"
+  },
+  {
+    "title": "West Virginia Subtractions from Income",
+    "id": "sp_retirement_benefits",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T18:48:54.801Z"
+  },
+  {
+    "title": "West Virginia Subtractions from Income",
+    "id": "sp_fed_retirement_benefits",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T18:48:54.801Z"
+  },
+  {
+    "title": "West Virginia Miscellaneous Credits",
+    "id": "is_prior_carry_forward-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-29T18:48:54.801Z"
+  },
+  {
+    "title": "West Virginia Credits",
+    "id": "is_old_prop_credit-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-29T20:23:13.784Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "0EEM7omH6uox2GIBXQZ1IadyldAFxb7K",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T20:23:13.784Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "BYyZbe2qRLtkgQbm8quF1G4Gook0xejD",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T20:23:13.784Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "Qtr9u29eAUQ97l4pYUNG31Sxg3fBqzfp",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T20:23:13.784Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "rqHNHu7leztEBnZ5qvs99lfdaQthPfkE",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T20:23:13.784Z"
+  },
+  {
+    "title": "New Jersey Tax Credits",
+    "id": "is_emp_org_bone_cred-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-29T20:23:13.784Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "qB2mQPAVGQJkmpT8ELZSisDGEfcVhCeB",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-29T21:55:57.083Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "uGamJMcEQmGANEPJNp5uilUFliBQYUGm",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-30T13:28:56.048Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "294pMH2AQOehPHYdLxh7UhfeCqOP9s7r",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-30T13:28:56.048Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "a1SnimagYySy1RDhJD3OlsvIkZZa26DZ",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-30T13:28:56.048Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "y4jZxSU8nCZdL57LXnQMIENzqUgZcZ1o",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-30T13:28:56.048Z"
+  },
+  {
+    "title": "Indiana General Information",
+    "id": "is_sp_same_county-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-30T13:28:56.048Z"
+  },
+  {
+    "title": "Indiana General Information",
+    "id": "is_principal_address_same-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-30T13:28:56.048Z"
+  },
+  {
+    "title": "Indiana General Information",
+    "id": "is_file_fed-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-30T13:28:56.048Z"
+  },
+  {
+    "title": "Indiana Property Tax Address",
+    "id": "is_address_same-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-30T13:28:56.048Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "rqT7ix4cqsPeB8ik6u79FnHlMStDDgbq",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-30T13:44:55.640Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "PxH2sQD8Pq2nXaaM4ypvBYHSJXG5H1cd",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-30T13:44:55.640Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "qnJXOSEIinRrh4vPq3XnHr1qkQZo8YrE",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-30T13:44:55.640Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "T8TJdF5Lcx34aMjo6SoDEvJJ4SYQ6DBA",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-30T14:45:44.570Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "9zdbEdGXs9dO1HN46jL1JYoEmK9uPjOu",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-30T14:45:44.570Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "5qNuKgLcfbZOeqvMqAJD6ZSp8cmtvltf",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-30T14:45:44.570Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "06DPcCFgXyPZVCsiNrvE5RI0sM7MdBKb",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-30T14:45:44.570Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "QLimFp1X3PDDj22qy7a6iqA6PdGHaVjn",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-30T15:47:25.931Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "9JCIccVS5JbI1eOmxHIqmC2rbKzoPVtM",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-30T15:47:25.931Z"
+  },
+  {
+    "title": "Form 1099-NEC Income",
+    "id": "KQoIoZKTHPse4q1ZmgcTDQSHeS6LD2C9",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-30T15:47:25.931Z"
+  },
+  {
+    "title": "Form 1099-NEC Income",
+    "id": "YCg6G19c2Qx5b5nR85uARiPjODsvj6gg",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-30T15:47:25.931Z"
+  },
+  {
+    "title": "Form 1099-NEC Income",
+    "id": "OBb2qcskhkHZLbMPm0Qxn7PbgpMRD9im",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-30T15:47:25.931Z"
+  },
+  {
+    "title": "Form 1099-NEC Income",
+    "id": "sDqYaJj1k8zjehtdhdfuhVK1LJkg6of8",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-30T15:47:25.931Z"
+  },
+  {
+    "title": "Form 1099-NEC Income",
+    "id": "xvOkqUdqLuRrBczMZqR4TcQ27O7R0oQ8",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-30T15:47:25.931Z"
+  },
+  {
+    "title": "Additional Vehicle Information",
+    "id": "is_previous_under_50-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-30T15:47:25.931Z"
+  },
+  {
+    "title": "Vehicle Bonus Depreciation",
+    "id": "is_prior_spec_depr-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-30T15:47:25.931Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "SOixlDLmHlVmKfxv83Dm47RmtJ7tbMV3",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-30T15:47:25.931Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "h5KKkPRoQMxMdOBbsb14fDl9tf5ugVHl",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-30T15:47:25.931Z"
+  },
+  {
+    "title": "MA Taxpayer Government Subsidy",
+    "id": "is_tp_citizen-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-30T15:47:25.931Z"
+  },
+  {
+    "title": "MA Taxpayer Appeals",
+    "id": "is_tp_homeless-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-30T15:47:25.931Z"
+  },
+  {
+    "title": "MA Taxpayer Appeals",
+    "id": "is_tp_shutoff-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-30T15:47:25.931Z"
+  },
+  {
+    "title": "MA Taxpayer Appeals",
+    "id": "is_tp_food-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-30T15:47:25.931Z"
+  },
+  {
+    "title": "MA Taxpayer Appeals",
+    "id": "is_tp_fire-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-30T15:47:25.931Z"
+  },
+  {
+    "title": "MA Taxpayer Appeals",
+    "id": "is_tp_hardship_other-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-30T15:47:25.931Z"
+  },
+  {
+    "title": "MA Spouse Health Insurance",
+    "id": "is_sp_share_health-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-30T15:47:25.931Z"
+  },
+  {
+    "title": "MA Schedule C Income",
+    "id": "is_passive_loss-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-30T15:47:25.931Z"
+  },
+  {
+    "title": "MA Schedule C Income",
+    "id": "is_exemption-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-30T15:47:25.931Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "ZMdxakLJ9D5xt0J0QQ1QQF49iatCBujA",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-30T17:16:11.162Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "OJRERxJ52BqHnbk0rQohGzRHy4flBs0c",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-30T17:16:11.162Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "0XreGYUjvbe5EBdKiRTHRoD60ZfYSOGC",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-30T17:16:11.162Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "QuMZ7dZsm69R71QQmPBQt4azdhqfebLL",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-30T17:16:11.162Z"
+  },
+  {
+    "title": "Spouse's Health Savings Account Information",
+    "id": "RoamjCXlo6X33qADxzJLL03aOtdLbZAT",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-30T17:16:11.162Z"
+  },
+  {
+    "title": "MD Health Care Information",
+    "id": "is_temp_tp_health_care-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-30T17:16:11.162Z"
+  },
+  {
+    "title": "MD Health Care Information",
+    "id": "is_temp_sp_health_care-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-30T17:16:11.162Z"
+  },
+  {
+    "title": "MD Health Care Information",
+    "id": "is_temp_md_health_care347370-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-30T17:16:11.162Z"
+  },
+  {
+    "title": "MD Health Care Information",
+    "id": "is_temp_md_health_care347371-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-30T17:16:11.162Z"
+  },
+  {
+    "title": "MD Health Care Information",
+    "id": "is_temp_md_health_care347372-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-30T17:16:11.162Z"
+  },
+  {
+    "title": "MD Additions to Income",
+    "id": "is_day_care_exp-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-30T17:16:11.162Z"
+  },
+  {
+    "title": "MD Retirement Income Information",
+    "id": "is_tp_defer_comp-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-30T17:16:11.162Z"
+  },
+  {
+    "title": "MD Retirement Income Information",
+    "id": "is_tp_keogh-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-30T17:16:11.162Z"
+  },
+  {
+    "title": "MD Subtractions from Income",
+    "id": "is_teacher_exp-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-30T17:16:11.162Z"
+  },
+  {
+    "title": "MD Subtractions from Income",
+    "id": "is_pickup_sub-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-30T17:16:11.162Z"
+  },
+  {
+    "title": "MD Retirement Income Information",
+    "id": "is_tp_sep-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-30T18:48:56.567Z"
+  },
+  {
+    "title": "MD Retirement Income Information",
+    "id": "is_tp_roll_pension-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-30T18:48:56.567Z"
+  },
+  {
+    "title": "MD Credits",
+    "id": "is_deer_permit-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-30T18:48:56.567Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "UVuogLNE1lynZ0xR9Z5mNrry30iXOd1x",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-30T19:03:56.542Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "EPhPtqIGnocTPKid1OP2jznZnjjpMbR1",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-30T19:03:56.542Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "J6RLDlQu6CIQAQ3rsMeJ4nSoLy0G6FqX",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-30T19:03:56.542Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "N1TTFi7zffDqOfq54E5ednFJgNqLyEVc",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-30T19:03:56.542Z"
+  },
+  {
+    "title": "Spouse's Health Savings Account Information",
+    "id": "aqsSUnsnq6xymD5EJsYY0ygHolA5D5Lp",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-30T19:03:56.542Z"
+  },
+  {
+    "title": "Alabama Miscellaneous Credits",
+    "id": "is_volunteer_preapproved-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-30T20:00:07.113Z"
+  },
+  {
+    "title": "Alabama Miscellaneous Credits",
+    "id": "is_responder_preapproved-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-30T20:00:07.113Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "eJZraVTcytv5Ine0SBsKdB6eNi6Z1ANM",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-30T20:24:09.417Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "isgsaD8yXhfKX5ikLAahna08LGRYuoUR",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-30T20:24:09.417Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "MjHlkOjPCDe4lxU7VaARlB77LOF9N6yU",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-30T20:24:09.417Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "QY3y2Ug8zlsYOGj1QS9q0Q2trNFxyinT",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-30T20:24:09.417Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "kOFYQUum8CJBvYoj51lVQ8CpuSDP4Xqb",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-30T20:24:09.417Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "va7QX7JaBb81AohTCVtezF5qV7o3Ephe",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-30T20:24:09.417Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "nBqydNaacHtav8t4J1NzaFoU2uZxgQQp",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-30T20:24:09.417Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "TNAZu1ZtaNNrEcgGZ1AaxzGCs2jtaA3C",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-30T20:24:09.417Z"
+  },
+  {
+    "title": "Qualified Business Income Deduction",
+    "id": "is_qbi_safe_harbor-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-09-30T20:24:09.417Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "OqGL8Xm639sb9sQqtJCuIUu2QzXqc4CV",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-30T20:24:09.417Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "ekD9mlifsAfDc8sMXFmv1AXingFSfBO2",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-30T20:24:09.417Z"
+  },
+  {
+    "title": "Health Savings Account Information",
+    "id": "MsJkpM8e4FsCOqiDGqTEfQO1kuMcPMlX",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-30T20:24:09.417Z"
+  },
+  {
+    "title": "Spouse's Health Savings Account Information",
+    "id": "2CUgSF1z02P1nVCurfQBM2f8BA1tooeq",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-30T20:24:09.417Z"
+  },
+  {
+    "title": "CA Child Care Providers",
+    "id": "ts0MeQcs2RnxR1NBkIvrgqdCC1cfqVqd",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-09-30T20:24:09.417Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "TsU2qNaFiLK4kAaKl9EX7UYkO1jlxu5X",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-01T15:23:43.325Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "kFxq3E7KjRvc3Slcqy3cJrTRvcq0mVhX",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-01T15:23:43.325Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "RzgABGQ4Ygz7hMqaDNTPuQKnXSxB6dM1",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-01T15:23:43.325Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "h9aCU1JJToiCVLaQarkD7Z1tHMm0eRgf",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-01T15:23:43.325Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "QK47JCKbpNGOXQ6Q6k8cUNqFyLqnYfQk",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-01T15:23:43.325Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "2uuIEt8rD3pAQaRjifQizfB2vnfhaFVp",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-01T15:23:43.325Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "bVUqHB7SvmQ8uUvex66cmggdzG36Qt7N",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-01T15:23:43.325Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "J0YMq3Iq1Pprphhh0a5tdx9fmQrBQBCV",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-01T15:23:43.325Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "J1eN3Fqs0l62vllFSoUn6IaS9NrMhIXD",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-01T15:23:43.325Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "1udGKVZy8TAeLKPvsZ3HL2PqfOJQjyH0",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-01T15:23:43.325Z"
+  },
+  {
+    "title": "Health Savings Account Information",
+    "id": "eHhoLKofesngMrbFLRMC6TXijim6Dj4v",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-01T15:23:43.325Z"
+  },
+  {
+    "title": "Spouse's Health Savings Account Information",
+    "id": "HDvehDCgEHkEgRh1dppeUrEdoOqZP6uh",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-01T15:23:43.325Z"
+  },
+  {
+    "title": "CA Child Care Providers",
+    "id": "nICXyLZPhJ7El2zPZCQzxXz2PbMyfPSB",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-01T15:23:43.325Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "c3E5nrGMKNY0GQ0qcQRVK5iOyLosQ6hd",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-01T15:34:13.615Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "i40QqRZIdYBMtm0gHnBqQjbBb3X3vQhu",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-01T15:34:13.615Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "ujHTBGO8R4qHOSSz8OOtqf4cR8LrBECq",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-01T15:34:13.615Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "4KUtqHopRdhIvnfm63OKasN9HtLUXfAN",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-01T15:34:13.615Z"
+  },
+  {
+    "title": "Health Savings Account Information",
+    "id": "kHXcsyq9pKVIKIiqvLzYGFZQz1M9flor",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-01T15:34:13.615Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "tTL4u3FP32CECzytKOVkbfQDv4BlHFGm",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-01T16:53:56.106Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "EMCXnA2F3Po9yHhVtDIXyQpxKumLHMGU",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-01T16:53:56.106Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "RgM10aJlsegLgDLulM5ZIDVqTIf1PiC3",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-01T16:53:56.106Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "32nmnylrLKQAZOQFRkfQKBR92GvhUbPO",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-01T16:53:56.106Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "ZVGisyIQhHgjTcDXidd2t83qRZh2vazu",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-01T16:53:56.106Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "MtQqcb9XO0rGVAY7EF52I5qQsnyLkPJa",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-01T16:53:56.106Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "aR17h3OiyBQQDlcr7PQuBr1jVv8Q77Sa",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-01T16:53:56.106Z"
+  },
+  {
+    "title": "Health Savings Account Information",
+    "id": "7u2q13DOQfhrQPqFbNVjzEUBhJiEUrjO",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-01T16:53:56.106Z"
+  },
+  {
+    "title": "Spouse's Health Savings Account Information",
+    "id": "GegClqQpqmsey3oekeRZ3tSUOQHzGhIj",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-01T16:53:56.106Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "fsxTjDFKNeqU1hK9QxZEe0CqRQ7biVKK",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-01T17:30:29.364Z"
+  },
+  {
+    "title": "Arizona Capital Gains",
+    "id": "s80FbRJtqMjVuxKnncJGL0jMBr2QOHVt",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-01T17:30:29.364Z"
+  },
+  {
+    "title": "Arizona Charitable Organization Contributions Carryover",
+    "id": "work_previous_used_1",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-01T17:30:29.364Z"
+  },
+  {
+    "title": "Arizona Charitable Organization Contributions Carryover",
+    "id": "work_previous_used_2",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-01T17:30:29.364Z"
+  },
+  {
+    "title": "Arizona Charitable Organization Contributions Carryover",
+    "id": "work_previous_used_3",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-01T17:30:29.364Z"
+  },
+  {
+    "title": "Arizona Charitable Organization Contributions Carryover",
+    "id": "work_previous_used_4",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-01T17:30:29.364Z"
+  },
+  {
+    "title": "Arizona Charitable Organization Contributions Carryover",
+    "id": "work_previous_used_5",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-01T17:30:29.364Z"
+  },
+  {
+    "title": "Arizona Foster Care Charitable Organization Contributions Carryover",
+    "id": "foster_previous_used_1",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-01T17:30:29.364Z"
+  },
+  {
+    "title": "Arizona Foster Care Charitable Organization Contributions Carryover",
+    "id": "foster_previous_used_2",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-01T17:30:29.364Z"
+  },
+  {
+    "title": "Arizona Foster Care Charitable Organization Contributions Carryover",
+    "id": "foster_previous_used_3",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-01T17:30:29.364Z"
+  },
+  {
+    "title": "Arizona Foster Care Charitable Organization Contributions Carryover",
+    "id": "foster_previous_used_4",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-01T17:30:29.364Z"
+  },
+  {
+    "title": "Arizona Foster Care Charitable Organization Contributions Carryover",
+    "id": "foster_previous_used_5",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-01T17:30:29.364Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "SaiIjTTi66zq1Gq5hXef152yQCooKeF5",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-01T18:51:54.283Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "vnjKiGkRsKjheu829mMYEfHv4zADOodL",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-01T18:51:54.283Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "yjTUN8TioTtdzcteN95I9TTeFxfIgDjJ",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-01T18:51:54.283Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "caosx73piPixxUPvYgk7X0oHnVi21CuN",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-01T18:51:54.283Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "U8gUfrpLndnprP5yd3g51kArGttnrkE5",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-01T18:51:54.283Z"
+  },
+  {
+    "title": "Full-Year Resident",
+    "id": "is_mailing_same-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-01T18:51:54.283Z"
+  },
+  {
+    "title": "Full-Year Resident",
+    "id": "is_res_email-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-01T18:51:54.283Z"
+  },
+  {
+    "title": "Full-Year Resident",
+    "id": "is_first_time_filer-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-01T18:51:54.283Z"
+  },
+  {
+    "title": "Full-Year Resident",
+    "id": "is_access_health-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-01T18:51:54.283Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "zdVZsejbZquQOeO8XKJqNyHUNYvTgVPy",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-02T15:14:00.293Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "Bp2XZqnnDQmqodRId1gMmupcxQYFxqJk",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-02T15:14:00.293Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "SHrplciiiQhUd6oM1o0pAssIOYLvpGPJ",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-02T15:14:00.293Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "qfzEobTidSFXN6pU5vEgHLC7rOjtZShB",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-02T15:14:00.293Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "n9eAuKYtVPnzFYjkNnemhR3VRehpircQ",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-02T15:14:00.293Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "Q66D60XFtPHR7dQAcZIhljDLs2PM96mi",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-02T15:14:00.293Z"
+  },
+  {
+    "title": "Full-Year Resident",
+    "id": "is_st_address-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-02T15:14:00.293Z"
+  },
+  {
+    "title": "Full-Year Resident",
+    "id": "is_other_state_income-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-02T15:14:00.293Z"
+  },
+  {
+    "title": "Full-Year Resident",
+    "id": "is_hsd_check-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-02T15:14:00.293Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "NO8I4y7jUlKGE74ktKtdFcSDmLerSp3U",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-05T15:13:34.260Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "mqYFBKctXGcP3ELqymDx2U87QiGk8G75",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-05T15:13:34.260Z"
+  },
+  {
+    "title": "State or Local Tax Refund",
+    "id": "PgqRKcMJhHCY4JEGdL2r5kFbnmLcT8Mo",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-05T15:13:34.260Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "nT7JCy8n6hjZTkJ9cb0QnRYcOSM7bAB6",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-05T15:13:34.260Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "cIsNtxrVkspMNE3HorX7CKDZMsDcddrU",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-05T15:13:34.260Z"
+  },
+  {
+    "title": "Health Savings Account Information",
+    "id": "RcyNLZYrLp0qL6yGjJyUz25BOFtoY5qE",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-05T15:30:28.212Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "KT0oUhBhln0Jz8vIkd8FNEi2bPukfXoe",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-05T16:58:04.909Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "2QtEAQQST6iVdmlFkrzmjqNFlTMahjC2",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-05T16:58:04.909Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "FqfrjHJotnhbNt8t9jNd86ZqVmGzXtcQ",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-05T16:58:04.909Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "olRBFsfelozy1TSrXXKv2nBkByvuBZRH",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-05T16:58:04.909Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "IL6y4XJybuYbanvKfbQSCpq5qbsgGTNS",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-05T16:58:04.909Z"
+  },
+  {
+    "title": "Form 1099-NEC Income",
+    "id": "0NsKfHyCVie9xIOhCLA2ELkyFgEytvBT",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-05T16:58:04.909Z"
+  },
+  {
+    "title": "PA Subtractions from Income",
+    "id": "is_529_cont-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-05T16:58:04.909Z"
+  },
+  {
+    "title": "PA Subtractions from Income",
+    "id": "is_able_cont-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-05T16:58:04.909Z"
+  },
+  {
+    "title": "PA Business Credits",
+    "id": "is_indiv_business_credits-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-05T16:58:04.909Z"
+  },
+  {
+    "title": "PA Business and Farm Income Information",
+    "id": "is_tax_license-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-05T17:04:34.482Z"
+  },
+  {
+    "title": "PA Business and Farm Income Information",
+    "id": "is_existence-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-05T17:04:34.482Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "oKP9QVbaaX6E8r8fPN6OirFqYFm2bPJZ",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-05T17:36:00.232Z"
+  },
+  {
+    "title": "Self-Employed Retirement Contributions",
+    "id": "is_sp_sep-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-05T17:36:00.232Z"
+  },
+  {
+    "title": "Self-Employed Retirement Contributions",
+    "id": "is_sp_emp_qual_plan-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-05T17:36:00.232Z"
+  },
+  {
+    "title": "Self-Employed Retirement Contributions",
+    "id": "is_sp_simple-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-05T17:36:00.232Z"
+  },
+  {
+    "title": "Spouse's Health Savings Account Information",
+    "id": "ZSCVOaoh6KOjLTH61OcvLT4M5K8CiiSg",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-05T17:36:00.232Z"
+  },
+  {
+    "title": "MA Schedule E Differences",
+    "id": "sche_diff_temp_explain",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-05T17:36:00.232Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "r4gD8n7pq8UjTaVEkqzHjTljQPNJCnSa",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-05T21:30:13.982Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "7qHujZLKeD7DiM0u4q3gNF45QXfpp2S6",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-05T21:30:13.982Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "ab1xQ81gRX1vGJh8rr5Gj88nGqNSeGhb",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-05T21:30:13.982Z"
+  },
+  {
+    "title": "Virginia County / Disability Income",
+    "id": "is_overseas-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-05T21:30:13.982Z"
+  },
+  {
+    "title": "Virginia Electronic 1099-G Consent",
+    "id": "is_electric_1099g-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-05T21:30:13.982Z"
+  },
+  {
+    "title": "Virginia Additions to Income",
+    "id": "is_home_savings-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-05T21:30:13.982Z"
+  },
+  {
+    "title": "Virginia Credits",
+    "id": "is_foreign-1",
+    "reason": "high-confidence noise / no April source",
+    "label": "Yes",
+    "ignoredAt": "2026-10-05T21:30:13.982Z"
+  },
+  {
+    "title": "Virginia Credits",
+    "id": "is_historic-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-05T21:30:13.982Z"
+  },
+  {
+    "title": "Virginia Credits",
+    "id": "is_home-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-05T21:30:13.982Z"
+  },
+  {
+    "title": "Virginia Credits",
+    "id": "is_land-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-05T21:30:13.982Z"
+  },
+  {
+    "title": "Virginia Credits",
+    "id": "is_riparian-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-05T21:30:13.982Z"
+  },
+  {
+    "title": "Virginia Credits",
+    "id": "is_neighbor-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-05T21:30:13.982Z"
+  },
+  {
+    "title": "Virginia Credits",
+    "id": "is_scholar-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-05T21:30:13.982Z"
+  },
+  {
+    "title": "Virginia Credits",
+    "id": "is_firearm_safety-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-05T21:30:13.982Z"
+  },
+  {
+    "title": "Virginia Business Credits",
+    "id": "is_enterprise-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-05T21:30:13.982Z"
+  },
+  {
+    "title": "Virginia Business Credits",
+    "id": "is_recycle-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-05T21:30:13.982Z"
+  },
+  {
+    "title": "Virginia Business Credits",
+    "id": "is_tillage-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-05T21:30:13.982Z"
+  },
+  {
+    "title": "Virginia Business Credits",
+    "id": "is_pesticide-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-05T21:30:13.982Z"
+  },
+  {
+    "title": "Virginia Business Credits",
+    "id": "is_tillage_precision-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-05T21:30:13.982Z"
+  },
+  {
+    "title": "Virginia Business Credits",
+    "id": "is_emissions-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-05T21:30:13.982Z"
+  },
+  {
+    "title": "Virginia Business Credits",
+    "id": "is_facility-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-05T21:30:13.982Z"
+  },
+  {
+    "title": "Virginia Additional Business Credits",
+    "id": "is_agriculture-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-05T21:30:13.982Z"
+  },
+  {
+    "title": "Virginia Additional Business Credits",
+    "id": "is_food-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-05T21:30:13.982Z"
+  },
+  {
+    "title": "Virginia Additional Business Credits",
+    "id": "is_reforestation-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-05T21:30:13.982Z"
+  },
+  {
+    "title": "Virginia Additional Business Credits",
+    "id": "is_equity-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-05T21:30:13.982Z"
+  },
+  {
+    "title": "Virginia Additional Business Credits",
+    "id": "is_work_train-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-05T21:30:13.982Z"
+  },
+  {
+    "title": "Virginia Additional Business Credits",
+    "id": "is_oil-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-05T21:30:13.982Z"
+  },
+  {
+    "title": "Virginia Additional Business Credits",
+    "id": "is_biodiesel-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-05T21:30:13.982Z"
+  },
+  {
+    "title": "Virginia Additional Business Credits",
+    "id": "is_opportunity-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-05T21:30:13.982Z"
+  },
+  {
+    "title": "Virginia Additional Business Credits",
+    "id": "is_housing_opportunity-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-05T21:30:13.982Z"
+  },
+  {
+    "title": "Virginia Additional Business Credits",
+    "id": "is_green-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-05T21:30:13.982Z"
+  },
+  {
+    "title": "Virginia Additional Business Credits",
+    "id": "is_farm-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-05T21:30:13.982Z"
+  },
+  {
+    "title": "Virginia Additional Business Credits",
+    "id": "is_trade-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-05T21:30:13.982Z"
+  },
+  {
+    "title": "Virginia Additional Business Credits",
+    "id": "is_port-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-05T21:30:13.982Z"
+  },
+  {
+    "title": "Virginia Additional Business Credits",
+    "id": "is_barge-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-05T21:30:13.982Z"
+  },
+  {
+    "title": "Virginia Additional Business Credits",
+    "id": "is_major_research-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-05T21:30:13.982Z"
+  },
+  {
+    "title": "Virginia Additional Business Credits",
+    "id": "is_picture-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-05T21:30:13.982Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "qpz3gQJNcq7VyvvTu1mjYD5tHoq0Nm5d",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-06T15:49:42.555Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "9LhtlPgQrlAPk3LqQ4rJxGBTmUhJ3gQT",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-06T15:49:42.555Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "kgJCbmcLvdyZu27UdaqskAyZQobA9CeG",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-06T15:49:42.555Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "Pvxv8qGnlyHE9GFQgNkQlAozGu57r90Q",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-06T15:49:42.555Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "th5xelKYluhMKORKeFuHqxAdt0XpP5Bg",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-06T15:49:42.555Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "c7aqqsJP6qNKlR9ZipzJ5CZuRfAJzQn7",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-06T17:47:26.499Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "txDdT13FAJUQ4ToNGuf934BUli5ykP8L",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-06T17:47:26.499Z"
+  },
+  {
+    "title": "Partnership Rental Information",
+    "id": "is_recharacterize_nonpassive-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-06T17:47:26.499Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "A6ZQjq3ovirhuzJxFSmCoyj20dOBycMc",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-06T17:47:26.499Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "RA0n8ayQNLuyJUUqKnrEsaGUBvas1Blq",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-06T17:47:26.499Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "sEgDjEY7cVErx6bGkVYklnyzLee41V8q",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-06T17:47:26.499Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "Oj96FMltRFGJQOqsMQQMl9PpjEYTv0ia",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-06T17:47:26.499Z"
+  },
+  {
+    "title": "Dependent Filing Requirement",
+    "id": "is_unearned523026-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-06T17:47:26.499Z"
+  },
+  {
+    "title": "Dependent Filing Requirement",
+    "id": "is_unearned523027-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-06T17:47:26.499Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "ip1VohX7oFnupDoEq6YBmNBJVV7oncIa",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-06T20:16:45.424Z"
+  },
+  {
+    "title": "Utah Deductions from Income",
+    "id": "is_trust_refund-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-06T20:16:45.424Z"
+  },
+  {
+    "title": "Utah Deductions from Income",
+    "id": "is_fdic_prem-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-06T20:16:45.424Z"
+  },
+  {
+    "title": "Additional Utah Credits",
+    "id": "is_diesel-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-06T20:16:45.424Z"
+  },
+  {
+    "title": "Additional Utah Credits",
+    "id": "is_tool-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-06T20:16:45.424Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "RO5DNXsyhSGhQfPaGekRc9nPAoJv7GEl",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-07T16:16:53.552Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "VVDQyG5zaLlaDYtcIbDY4vY4NmHhO40o",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-07T16:16:53.552Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "QqrTlQMpnuqbnRC9XdeRryYBzO7HmpVC",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-07T16:16:53.552Z"
+  },
+  {
+    "title": "IRA Contribution Amounts",
+    "id": "is_tp_sep-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-07T16:16:53.552Z"
+  },
+  {
+    "title": "IRA Contribution Amounts",
+    "id": "is_tp_emp_qual_plan-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-07T16:16:53.552Z"
+  },
+  {
+    "title": "IRA Contribution Amounts",
+    "id": "is_tp_simple-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-07T16:16:53.552Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "1kOXnq18InImqzPhn2YpP3F4E3Yg6aPG",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-07T18:03:25.457Z"
+  },
+  {
+    "title": "Full-Year Resident",
+    "id": "is_share_email-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-07T18:03:25.457Z"
+  },
+  {
+    "title": "Full-Year Resident",
+    "id": "is_pte-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-07T18:03:25.457Z"
+  },
+  {
+    "title": "Full-Year Resident",
+    "id": "is_tp_disabled-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-07T18:03:25.457Z"
+  },
+  {
+    "title": "Full-Year Resident",
+    "id": "is_res_military-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-07T18:03:25.457Z"
+  },
+  {
+    "title": "Full-Year Resident",
+    "id": "is_homeschool_expenses-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-07T18:03:25.457Z"
+  },
+  {
+    "title": "Oklahoma General Information",
+    "id": "is_share_email-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-07T18:03:25.457Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "KZeZcbq7EzsfYLJSBxv7sulxKuKHbfYS",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-08T16:51:19.773Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "qR4yVNI3AAaZdoHuxGY53Z0i3QE86b1J",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-08T16:51:19.773Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "Q3v6E2oVk03AHVvuJMLX5JoY3rQpQNNm",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-08T16:51:19.773Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "etNaJ8nPkRMrhX9J2KHVFivq13BTK4Pi",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-08T16:51:19.773Z"
+  },
+  {
+    "title": "Health Savings Account Information",
+    "id": "c8RzF1yqPRpjFI3b3tlsKlkQjxEXe6ZQ",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-08T16:51:19.773Z"
+  },
+  {
+    "title": "Health Savings Account Information",
+    "id": "62ZBCznrKLQbccMdjGU8n1eK4Hf4tSi7",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-08T16:51:19.773Z"
+  },
+  {
+    "title": "High Deductible Health Plan Coverage",
+    "id": "is_tp_hsa_both-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-08T16:51:19.773Z"
+  },
+  {
+    "title": "Spouse's Health Savings Account Information",
+    "id": "ME2G4bFceVlUSE9UgeSh76ZBPGIauBCK",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-08T16:51:19.773Z"
+  },
+  {
+    "title": "CA Child Care Providers",
+    "id": "o9lYStpnQ6Ob1F62UPLDDtrpjgCIQU3d",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-08T16:51:19.773Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "XnXucMkYrgd3tyHcxuVspyqVFFDZDirM",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-08T17:58:01.739Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "FmolXJlQG2jQzzjosSn2nPta3uIe1e8J",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-08T17:58:01.739Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "9XZ8L6xiFuA6HvISkzZSJN6yZyrIFBQN",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-08T17:58:01.739Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "EJtpdYlvEOcy72Fbzmh8ibvITOZeyBtP",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-08T18:17:15.605Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "szQNRFl71JA3MNfBNIritaLsgQpNpQzq",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-08T18:17:15.605Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "s0fUZD8qQcMaQHmXQ2dUU0fPZckqFvxc",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-08T18:17:15.605Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "KIRR8ZrdIpdL7svbqTucdK748VQXDc6g",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-08T18:17:15.605Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "fFF35ooklE4lvFI8kat9KJz1jMqvF1SO",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-08T18:17:15.605Z"
+  },
+  {
+    "title": "Health Savings Account Information",
+    "id": "XX3VC3OtoE24JuI1ba6vI7O3KJ4qZfTl",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-08T18:17:15.605Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "X436i2arOq67sg9BTvmld9yTLRAAE5aY",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-08T19:59:29.035Z"
+  },
+  {
+    "title": "Retirement Savings Credit",
+    "id": "temp_sp_dist_current",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-08T19:59:29.035Z"
+  },
+  {
+    "title": "New York Pension and Annuity Income Exclusion",
+    "id": "frTSHMTvkQfRfkEIQGvQPHD1uOhNNoEy",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-08T19:59:29.035Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "fAluz7ypbU2RZXv3E591heR7F5211FNz",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-08T20:46:26.666Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "klnHyLtu6kyvxVLs89SiX5BqAN8Qtb9j",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-08T20:46:26.666Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "GlrxeVSMF9Rdd5qTGt2lVliqtSiIJcHO",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-08T20:46:26.666Z"
+  },
+  {
+    "title": "Full-Year Resident",
+    "id": "is_ny_military_member-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-08T20:46:26.666Z"
+  },
+  {
+    "title": "Form 1099-NEC Income",
+    "id": "IESNlAsKHuEGxQ4QkvKoUZkyFZHiSOt1",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-12T13:45:29.816Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "QsRF06KxegNC639kjyIE2CNcYmzqjJ1H",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-12T13:45:29.816Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "43fitmxPTY22BUsjCkPyu804QinKoQ3m",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-12T13:45:29.816Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "Z1GV3FcmfLnpp7LtxEmQDlJaHqEMAxUy",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-12T13:45:29.816Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "MKtDIpCMdIropQ8RSmQ5okkg4sQAlZVJ",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-12T13:45:29.816Z"
+  },
+  {
+    "title": "Form 1099-NEC Income",
+    "id": "of5YzqDCRf2MyPV30IGfiQY1os1mVk6F",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-12T13:45:29.816Z"
+  },
+  {
+    "title": "Donations to Charities",
+    "id": "ES0xRq878Ed6qZplzp6EZsOviubRVSSJ",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-12T13:45:29.816Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "ZAqvI0zc5F7EyfHlS2BMkphqt24gbrOX",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-12T13:45:29.816Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "jKPkmjZgcYqfiXbFrx9YhxT7VN1NNdQH",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-12T13:45:29.816Z"
+  },
+  {
+    "title": "Health Savings Account Information",
+    "id": "2Hj1bpeHp5GIpqhD2B4ho7iIG2Z7LBbe",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-12T13:45:29.816Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "jSiAI85GA7TmGxBKnyucbVFNYqqdISIJ",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-12T18:52:49.271Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "KSGlC25Q7rTViR4s0VQ72MxXmMl09oLF",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-12T18:52:49.271Z"
+  },
+  {
+    "title": "Philadelphia Information",
+    "id": "is_lived_worked_pa_outside_phil-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-12T18:52:49.271Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "1Pt2EA8qmnrJt5ObD06EVgmFaKEv2KHj",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-12T21:48:04.389Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "hHzmAQ70mLcKnJkh1YHE9qBab4e7v52D",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-12T21:48:04.389Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "pODrQRcbkvQ8XIeKcQPeUYIdr8GIRCa5",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-12T21:48:04.389Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "qUKl0Y5qFZqzNsa5GQSrqAZGMDJIbQ79",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-12T21:48:04.389Z"
+  },
+  {
+    "title": "2025 State of Residence",
+    "id": "is_full_year-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-12T21:48:04.389Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "kk8qLQvps4c4vznlLCqTbFhBmyrgqobL",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-13T14:00:04.923Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "aFCAAQg6KD5bZRR3zgOGz9CyGZcrixJK",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-13T14:00:04.923Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "FXVUUQn8bibf26xemx9q0xkXc77GLl2t",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-13T14:00:04.923Z"
+  },
+  {
+    "title": "Health Savings Account Information",
+    "id": "oS6YM6THFDEdOxjO3sRAnnfG3EYftaxn",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-13T14:00:04.923Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "ESsrRNaXAPeVHiQpll2VFlpsgSKyPdxc",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-13T14:27:12.535Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "1pt3KO4rAjLiChpTbfCsdZ2QAmSVqFk9",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-13T14:27:12.535Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "Oj4YU2eqpPRRIeQG6to7P4rxoxJy8y6D",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-13T14:27:12.535Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "5bMLFlEnaMYz6dYAxD4xmc7sKPnGQQIN",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-13T14:27:12.535Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "qAPzddaMbEpe2qr93o9auZP4rqbGQ6Uf",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-13T14:27:12.535Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "r2tqoyqaAuaEZ2a5Qmm7bQ0GqUjQMrzQ",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-14T13:26:55.991Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "7KF0CaqEfQ7jybUNzqpZhyMJ7YjfnBA1",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-14T13:26:55.991Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "gQcZNdKqgjnnonk60RaN5Qx2kdBy8uF1",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-14T13:26:55.991Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "F9tBL0ykCqnF8FOQjM0H6yQezDgYXp58",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-14T13:26:55.991Z"
+  },
+  {
+    "title": "Taxpayer Portion of Capital Loss Carryovers",
+    "id": "XQt4kMQksGTvapy9kKqG4Vbe1n16M0VM",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-14T13:26:55.991Z"
+  },
+  {
+    "title": "Taxpayer Portion of Capital Loss Carryovers",
+    "id": "fYdMQhvge6h54YcYQcCs1JU26B9JI61i",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-14T13:26:55.991Z"
+  },
+  {
+    "title": "Virginia Credits",
+    "id": "is_business_credit-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-14T13:26:55.991Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "STGNkgmMoTrVYSVCDkSVRfevOzsM1CZr",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-14T14:18:15.686Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "8HCi1fVZhuehlymnqX3JfIdMxFSkzUiK",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-14T14:18:15.686Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "JoGTV5zkDPpCyN1Di9bqrMiGakumafKk",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-14T14:18:15.686Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "5ouUKeDVAFdzUNhpzuasOrnlaB4kQqlN",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-15T18:34:37.378Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "9JZ9bp2isKjmKZkvXPrYkOYlx5rLRHDz",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-15T18:34:37.378Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "hbIEAfmDfsn5XL22JNX3cyBTjM4Gub5x",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-15T18:34:37.378Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "ocu8Qx8qlG9bJHfJ5MHIdAGgcjtkQZ2V",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-15T18:34:37.378Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "TELt4pzgulYKFXgXiaJmyOv4R80NMfjr",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-15T18:34:37.378Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "RuV68JgKD5X7iquvMFyqjmLKoQ7BSlz3",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-15T18:34:37.378Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "QAUg2NLZ76go3tXhEZi0qjpYJgySC8MR",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-15T18:34:37.378Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "oGNA6DpSAIicqHBl1NDq9QdQ97JXUkGS",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-15T18:34:37.378Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "n0fq7KjFLLhSZPlnVAuGvlSkqd4EdJCF",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-15T18:34:37.378Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "pOZQxPZ1yB2qvZShYOFfPjNJLZeKFdpo",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-15T18:34:37.378Z"
+  },
+  {
+    "title": "IRA Contribution Amounts",
+    "id": "is_tp_roth_withdrawal-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-15T18:34:37.378Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "Z9Tc8vPDoIHtKAGr1vQC5nXQ6Zoq9XKy",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-15T19:52:27.146Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "sJaQSFjdNZecsZA4yHfdE7MULFqeqQ18",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-15T19:52:27.146Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "iVK83dilxoieJC5llUypmy11EItq59Q5",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-15T19:52:27.146Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "LYiBDuKPSkhVv9qUbL21QaoK1jS6r7Nh",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-15T19:52:27.146Z"
+  },
+  {
+    "title": "Dependent Filing Requirement",
+    "id": "is_unearned459476-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-15T19:52:27.146Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "ZPGIosAZ7mfaGPqXQetCmlsdqUTkHI1q",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-15T20:02:36.989Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "Ye6RfYavQhzTzBJPQmnRvOu88i7xyPsv",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-15T20:25:44.351Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "9QBr0fj3zzqMO3YzFP0qsipgVLGQrJu9",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-15T20:25:44.351Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "rXzen3YdkfrG7tHiHcFfLf1A6VHi62Hz",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-15T20:25:44.351Z"
+  },
+  {
+    "title": "Deductible Taxes Paid",
+    "id": "0JzlTvsPKnUv9jeeKmiu7PrI0PBPKvZ6",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-15T20:25:44.351Z"
+  },
+  {
+    "title": "1099-R Entry Method",
+    "id": "is_foreign_payer",
+    "reason": "high-confidence noise / no April source",
+    "label": "Address Type:",
+    "ignoredAt": "2026-10-16T14:35:59.562Z"
+  },
+  {
+    "title": "1099-R Entry Method",
+    "id": "pay_zip_plus",
+    "reason": "high-confidence noise / no April source",
+    "label": "+4 regional zip code",
+    "ignoredAt": "2026-10-16T14:35:59.562Z"
+  },
+  {
+    "title": "1099-R Entry Method",
+    "id": "ssn_display",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-16T14:35:59.562Z"
+  },
+  {
+    "title": "1099-R Entry Method",
+    "id": "pfname_mi_display",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-16T14:35:59.562Z"
+  },
+  {
+    "title": "1099-R Entry Method",
+    "id": "plname_suffix_display",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-16T14:35:59.562Z"
+  },
+  {
+    "title": "1099-R Entry Method",
+    "id": "is_foreign_add",
+    "reason": "high-confidence noise / no April source",
+    "label": "Address Type:",
+    "ignoredAt": "2026-10-16T14:35:59.562Z"
+  },
+  {
+    "title": "1099-R Entry Method",
+    "id": "p_zip_plus",
+    "reason": "high-confidence noise / no April source",
+    "label": "+4 regional zip code",
+    "ignoredAt": "2026-10-16T14:35:59.562Z"
+  },
+  {
+    "title": "1099-R Entry Method",
+    "id": "is_fatca_required-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-16T14:35:59.562Z"
+  },
+  {
+    "title": "1099-R Entry Method",
+    "id": "is_corrected-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-16T14:35:59.562Z"
+  },
+  {
+    "title": "1099-R Entry Method",
+    "id": "is_pso-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-16T14:35:59.562Z"
+  },
+  {
+    "title": "1099-R Entry Method",
+    "id": "is_temp_disaster_dist-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-16T14:35:59.562Z"
+  },
+  {
+    "title": "Confirm 1099-R Payer Information",
+    "id": "is_des_roth_rollover-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-16T14:35:59.562Z"
+  },
+  {
+    "title": "Confirm 1099-R Payer Information",
+    "id": "is_pension_roth_rollover-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-16T14:35:59.562Z"
+  },
+  {
+    "title": "Confirm 1099-R Payer Information",
+    "id": "is_inherited_ira_temp-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-16T14:35:59.562Z"
+  },
+  {
+    "title": "Confirm 1099-R Payer Information",
+    "id": "is_ira_roth_convert-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-16T14:35:59.562Z"
+  },
+  {
+    "title": "Confirm 1099-R Payer Information",
+    "id": "is_rollover-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-16T14:35:59.562Z"
+  },
+  {
+    "title": "Distribution from an Inherited IRA",
+    "id": "is_rollover-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-16T14:35:59.562Z"
+  },
+  {
+    "title": "Inherited IRA Prior Year Contributions",
+    "id": "is_sp_inherited_basis-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-16T15:59:45.494Z"
+  },
+  {
+    "title": "Inherited Roth IRA Basis",
+    "id": "is_sp_inherited_roth_five_year-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-16T15:59:45.494Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "0pr54SHgjA9TjbiKluzZmVSRhthyGtr6",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-16T15:59:45.494Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "NcrbqPnP6nr5HpIqVlhaSxh4SNN58BHu",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-16T15:59:45.494Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "rqnBc4QoJlNHlBu6mQljYYEnkXAO2AhV",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-16T15:59:45.494Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "dm60QeD0ipkhbzjCITTzlRVj0IsumIQT",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-16T15:59:45.494Z"
+  },
+  {
+    "title": "Form 1099-MISC Income",
+    "id": "El4JlqqFiiIUu0FmRrt2YJXna8VcIEcC",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-16T15:59:45.494Z"
+  },
+  {
+    "title": "Tips and Overtime",
+    "id": "is_misc_tips_customarily_received-1",
+    "reason": "bare Yes/No option",
+    "label": "Yes",
+    "ignoredAt": "2026-10-16T15:59:45.494Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "6xlbTIT8n97KsAkfTKEkPy5hmzpaxQq9",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-16T18:21:39.064Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "ZgNu23qEoppMKfxNztQ2jziggbtVqplN",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-16T18:21:39.065Z"
+  },
+  {
+    "title": "Wages (Form W-2)",
+    "id": "lZtACxCpgPhe3FCPzHBjzdPbmDsi5LN2",
+    "reason": "high-confidence noise / no April source",
+    "label": null,
+    "ignoredAt": "2026-10-16T18:21:39.065Z"
+  }
+]

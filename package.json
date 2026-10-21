@@ -1,0 +1,22 @@
+{
+  "name": "pc_to_ftusa",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "scrape": "cd scrape && node proconnect-dump.js",
+    "scrape-manual": "cd scrape && node proconnect-dump.js --manual",
+    "record-clicks": "cd scrape && node record-clicks.js",
+    "normalize": "node scrape/normalize-proconnect.js",
+    "dictionary": "node mapping/build-pc-dictionary.js dumps/empty_pc_dump.json --supplement dumps/proconnect_dump_2026-10-15T19-35-59-273Z.json --supplement dumps/proconnect_manual_2026-10-16T21-42-50-282Z.json --extend dumps/empty_pc_dump_2026-10-20b.json --extend dumps/empty_pc_dump_2026-10-20.json",
+    "ftusa-dictionary": "node mapping/build-ftusa-dictionary.js",
+    "match": "node mapping/match-pc-ftusa.js",
+    "extract":"node lib/extract-pc-dump.js",
+    "sync-ftusa": "node scripts/sync-ftusa.js",
+    "fill": "node --import ./scripts/pc-fill-loader.mjs scripts/pc-fill.mjs",
+    "compare": "node scripts/compare-pc-federal.mjs",
+    "compare-state": "node scripts/compare-pc-state.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.64.1"
+  }
+}

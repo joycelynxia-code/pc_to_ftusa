@@ -1,0 +1,171 @@
+{
+  "_note": "ProConnect dump -> form/line-keyed payload. A screen matches on `title` (prefix of the screen title) or `nav` (left-nav label, for screens with no title). `instance` screens append one object per visit to the `to` array; `grid` screens turn each Quick Entry row into one array item keyed by columnIndex. Field ids are matched exactly; a value whose id isn't listed lands in profile._unmapped. `decode` names a function in normalize-proconnect.js.",
+  "screens": [
+    {
+      "title": "Details: Client Information",
+      "fields": {
+        "US-201-3-270": { "to": "client.resident_state", "decode": "code" },
+        "US-201-4-choices": { "to": "client.full_year_resident", "decode": "bool" },
+        "US-201-11-271": { "to": "client.filing_status", "decode": "filingStatus" },
+        "US-201-18-input": { "to": "client.taxpayer", "decode": "firstNameAndInitial" },
+        "US-201-19-input": { "to": "client.taxpayer.last_name" },
+        "US-201-21-taxid": { "to": "client.taxpayer.ssn" },
+        "US-201-21-taxid_choice": { "to": "client.taxpayer.tin_type" },
+        "US-201-22-input": { "to": "client.taxpayer.occupation" },
+        "US-201-23-input": { "to": "client.taxpayer.dob" },
+        "US-201-29-input": { "to": "client.spouse", "decode": "firstNameAndInitial" },
+        "US-201-30-input": { "to": "client.spouse.last_name" },
+        "US-201-32-taxid": { "to": "client.spouse.ssn" },
+        "US-201-32-taxid_choice": { "to": "client.spouse.tin_type" },
+        "US-201-33-input": { "to": "client.spouse.occupation" },
+        "US-201-34-input": { "to": "client.spouse.dob" },
+        "US-201-42-input": { "to": "client.address.street" },
+        "US-201-44-input": { "to": "client.address.city" },
+        "US-201-45-274": { "to": "client.address.state", "decode": "code" },
+        "US-201-46-input": { "to": "client.address.zip" },
+        "US-201-53-input": { "to": "client.taxpayer.work_phone" },
+        "US-201-55-276": { "to": "client.taxpayer.daytime_phone_type", "decode": "code" },
+        "US-201-64-277": { "to": "client.spouse.daytime_phone_type", "decode": "code" },
+        "US-201-77-input": { "to": "client.taxpayer.ip_pin" },
+        "US-201-99-283": { "ignore": "preparer" },
+        "US-201-102-285": { "ignore": "preparer" }
+      }
+    },
+    {
+      "nav": "Penalties and Interest (2210)",
+      "fields": {
+        "field-OSICtrlE61-160-label": { "to": "f2210.amount_waived", "decode": "money" },
+        "OSIEdit128-894": { "to": "f2210.waiver_reason" }
+      }
+    },
+    {
+      "title": "Quick Entry: Dividend Income",
+      "grid": {
+        "to": "f1099div",
+        "columns": {
+          "1": { "to": "payer" },
+          "2": { "to": "owner", "decode": "owner12" },
+          "3": { "to": "box1a_ordinary_dividends", "decode": "money" },
+          "4": { "to": "box1b_qualified_dividends", "decode": "money" },
+          "5": { "to": "box2a_capital_gain_distributions", "decode": "money" },
+          "6": { "to": "us_bond_interest", "decode": "amountOrPercent" },
+          "7": { "to": "box12_exempt_interest_dividends", "decode": "money" },
+          "8": { "to": "in_state_muni_bond_interest", "decode": "amountOrPercent" }
+        }
+      }
+    },
+    {
+      "title": "Quick Entry: Pensions, IRA Distributions",
+      "grid": {
+        "to": "f1099r",
+        "columns": {
+          "1": { "to": "payer" },
+          "2": { "to": "owner", "decode": "spouseCheckbox" },
+          "3": { "to": "box7_code_1", "decode": "code" },
+          "4": { "to": "box7_code_2", "decode": "code" },
+          "5": { "to": "box7_ira_sep_simple", "decode": "bool" },
+          "6": { "to": "states" },
+          "7": { "to": "box1_gross_distribution", "decode": "money" },
+          "8": { "to": "box2a_taxable_amount", "decode": "money" },
+          "9": { "to": "box4_federal_withholding", "decode": "money" },
+          "10": { "to": "box14_state_withholding", "decode": "money" }
+        }
+      }
+    },
+    {
+      "title": "Details: SS Benefits, Alimony, Misc. Income",
+      "instance": "f1099misc",
+      "fields": {
+        "OSIEdit19-141": { "to": "payer" },
+        "OSIEdit10-139-taxid": { "to": "payer_tin" },
+        "OSIEdit10-139-taxid_choice": { "to": "payer_tin_type" },
+        "OSIEdit121-313-314": { "to": "sch_c_activity", "decode": "code" },
+        "field-OSIText56-347-402-403": { "to": "box3_other_income", "decode": "money" }
+      }
+    },
+    {
+      "title": "Details: Business Income (Sch C)",
+      "instance": "sch_c",
+      "fields": {
+        "OSIEdit1-26": { "to": "line_a_principal_business" },
+        "OSIEdit2-28": { "to": "line_b_business_code", "decode": "code" },
+        "OSIEdit3-30": { "to": "line_c_business_name" },
+        "OSIEdit6-32-taxid": { "to": "line_d_ein" },
+        "OSIEdit6-32-taxid_choice": { "to": "line_d_tin_type" },
+        "OSICheckBox31-345": { "to": "single_member_llc", "decode": "bool" }
+      }
+    },
+    {
+      "nav": "Adjustments to Income",
+      "fields": {
+        "field-OSICtrlE91-50-label": { "to": "ira.taxpayer.traditional_contribution", "decode": "money" },
+        "field-OSICtrlE108-53-label": { "to": "ira.spouse.traditional_contribution", "decode": "money" },
+        "OSIEdit183-56": { "to": "ira.taxpayer.traditional_contribution_prior_year", "decode": "money" },
+        "OSIEdit184-58": { "to": "ira.spouse.traditional_contribution_prior_year", "decode": "money" },
+        "field-OSICtrlE243-323-label": { "to": "f8606.taxpayer.line22_roth_basis", "decode": "money", "_note": "inferred from column order: only two inputs follow the 8606 Part III label" },
+        "field-OSICtrlE244-326-label": { "to": "f8606.spouse.line22_roth_basis", "decode": "money", "_note": "inferred from column order: only two inputs follow the 8606 Part III label" }
+      }
+    },
+    {
+      "nav": "Itemized Deductions (Sch A)",
+      "fields": {
+        "field-OSICtrlE254-1389-label": { "to": "sch_a.line11_cash_contributions", "decode": "money" },
+        "OSIEdit312-1395": { "to": "sch_a.line11_cash_contributions_prior_year", "decode": "money" }
+      }
+    },
+    {
+      "title": "Details: Business Use of Home (8829)",
+      "instance": "f8829",
+      "fields": {
+        "OSIEdit82-571-572": { "to": "form", "decode": "code" },
+        "OSIEdit83-574-579": { "to": "activity", "decode": "code" },
+        "OSIEdit4-32": { "to": "line1_business_area_sqft", "decode": "money" },
+        "field-OSICtrlE3-34-label": { "to": "line2_total_area_sqft", "decode": "money" },
+        "OSICheckBox10-236": { "to": "allocate_excess_to_sch_a", "decode": "bool" },
+        "field-OSICtrlE87-230-label": { "to": "line10_mortgage_interest", "decode": "money" },
+        "OSIEdit88-233": { "to": "line10_mortgage_interest_prior_year", "decode": "money" },
+        "field-OSICtrlE29-180-label": { "to": "line21_utilities", "decode": "money" },
+        "OSIEdit65-199": { "to": "line21_utilities_prior_year", "decode": "money" }
+      }
+    },
+    {
+      "title": "Details: Vehicle/Emp. Bus. Expense (2106)",
+      "instance": "f2106",
+      "fields": {
+        "OSIEdit1-24": { "to": "occupation" },
+        "OSIEdit2-26-27": { "to": "form", "decode": "code" },
+        "OSIEdit3-29-30": { "to": "activity", "decode": "code" },
+        "OSIEdit73-292": { "to": "vehicles.0.description" },
+        "OSIEdit74-294": { "to": "vehicles.1.description" },
+        "OSIEdit29-296": { "to": "vehicles.0.date_placed_in_service" },
+        "OSIEdit30-298": { "to": "vehicles.1.date_placed_in_service" }
+      }
+    },
+    {
+      "title": "Details: Education Credits (1098-T, 8863)",
+      "instance": "f1098t",
+      "fields": {
+        "OSIEdit2-36": { "to": "student", "decode": "owner12" },
+        "OSIEdit3-30": { "to": "first_name" },
+        "OSIEdit4-32": { "to": "last_name" },
+        "OSIEdit5-34-taxid": { "to": "ssn" },
+        "OSIEdit5-34-taxid_choice": { "to": "tin_type" },
+        "OSIEdit57-162": { "to": "prior_years_aoc_claimed", "decode": "money" },
+        "OSIEdit31-115": { "to": "institution.name" },
+        "OSIEdit27-113": { "to": "institution.street" },
+        "OSIEdit60-127": { "to": "institution.city" },
+        "OSIEdit61-129": { "to": "institution.state", "decode": "code" },
+        "OSIEdit62-131": { "to": "institution.zip" },
+        "OSIEdit44-125-taxid": { "to": "institution.ein" },
+        "OSIEdit44-125-taxid_choice": { "to": "institution.tin_type" },
+        "field-OSIText44-58-70-71": { "to": "box1_qualified_tuition", "decode": "money" }
+      }
+    },
+    {
+      "nav": "Paid Preparer's Due Diligence Checklist (8867)",
+      "fields": {
+        "OSICheckBox13-8": { "ignore": "preparer" }
+      }
+    }
+  ]
+}
