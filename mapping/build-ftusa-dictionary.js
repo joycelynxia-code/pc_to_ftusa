@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // Builds ftusa/ftusa-dictionary.json: every FTUSA field discovered so far, keyed by the same
-// concept slug mapping/pc-source.js binds on (ftusa/concept.js fieldConcept), so a bindings.json
-// key resolves at load iff it is a concept here.
+// concept slug scripts/seed-pc-to-april.mjs uses (ftusa/concept.js fieldConcept), so a bindings.json
+// key seeds a rule only if it is a concept here.
 //
-// Sources (synced from ftusa_automation by `npm run sync-ftusa`):
-//   ftusa/fields.json          screens the FTUSA engine knows; `april` = "mapped" | "no-source"
+// Sources (unconfirmed/ignored synced from ftusa_automation by `npm run sync-ftusa`):
+//   ../ftusa_automation/mapping/fields.json  read in place (FTUSA_DIR); `april` = "mapped" | "no-source"
 //   ftusa/unconfirmed.json     fields seen live but not in fields.json; `april` = "unmapped"
 //   ftusa/ignored-fields.json  same, minus real noise (random ids, display-only, bare radio options)
 // April coverage is only a flag: ProConnect can fill fields April can't.
@@ -12,10 +12,9 @@
 //   node mapping/build-ftusa-dictionary.js
 
 import { readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { resolveSharedFields } from "../ftusa/util.js";
-import { isPcKeyTransform } from "../ftusa/resolvers.js";
 import {
   STATE_NAMES, STATE_ABBREV_RE, STATE_ABBREV_ANYWHERE,
   allDomIds, conceptFor, fieldConcept, fieldKey, inferRepeat, radioStem, seedScreenRepeats,
@@ -33,7 +32,9 @@ const readJson = (name, fallback) => {
   }
 };
 
-const fieldsMapping = resolveSharedFields(readJson("fields.json"));
+// fields.json is read in place from ftusa_automation (no local copy) so edits there are picked up directly.
+const FIELDS_PATH = join(resolve(process.env.FTUSA_DIR ?? join(ROOT, "..", "ftusa_automation")), "mapping", "fields.json");
+const fieldsMapping = resolveSharedFields(JSON.parse(readFileSync(FIELDS_PATH, "utf8")));
 const unconfirmed = readJson("unconfirmed.json", []);
 const ignored = readJson("ignored-fields.json", []);
 const bindings = JSON.parse(readFileSync(join(ROOT, "mapping", "bindings.json"), "utf8"));
@@ -122,7 +123,7 @@ const knownIds = new Set(); // `${title}::${id}` already covered by fields.json
 for (const [title, variants] of Object.entries(fieldsMapping)) {
   if (!Array.isArray(variants) || title.startsWith("_")) continue;
   for (const variant of variants) {
-    // Same field set pc-source.js binds: the variant's fields plus its subRepeats' fields.
+    // Same field set the seeder walks: the variant's fields plus its subRepeats' fields.
     const all = [...(variant.fields ?? []), ...Object.values(variant.subRepeats ?? {}).flatMap((r) => r.fields ?? [])];
     for (const field of all) {
       if (!field?.ftusa) continue;
@@ -259,18 +260,13 @@ for (const [id, val] of Object.entries(fields)) {
 const count = (pred) => Object.values(concepts).filter(pred).length;
 const bindingKeys = Object.keys(bindings).filter((k) => !k.startsWith("_"));
 const deadBindings = bindingKeys.filter((k) => !concepts[k]);
-// pc-source.js skips dictionary keys whose transform isn't in PC_KEY_TRANSFORMS.
-const inertKeyBindings = bindingKeys.filter((k) => {
-  const s = bindings[k];
-  return s && (s.pcKey || s.pcKeys) && !isPcKeyTransform(s.pcKeyTransform);
-});
 
 const dict = {
   _comment:
-    "Canonical FTUSA field dictionary: every discovered field, keyed by the concept mapping/pc-source.js binds on. `april` is April autofill coverage only (mapped | no-source | unmapped); `scope` is federal | state. Regenerate with: node mapping/build-ftusa-dictionary.js",
+    "Canonical FTUSA field dictionary: every discovered field, keyed by the concept scripts/seed-pc-to-april.mjs uses. `april` is April autofill coverage only (mapped | no-source | unmapped); `scope` is federal | state. Regenerate with: node mapping/build-ftusa-dictionary.js",
   _meta: {
     generatedAt: new Date().toISOString(),
-    sources: ["ftusa/fields.json", "ftusa/unconfirmed.json", "ftusa/ignored-fields.json"],
+    sources: ["ftusa_automation/mapping/fields.json", "ftusa/unconfirmed.json", "ftusa/ignored-fields.json"],
     fieldCount: Object.keys(fields).length,
     conceptCount: Object.keys(concepts).length,
     federalConcepts: count((c) => c.scope === "federal"),
@@ -288,10 +284,6 @@ const dict = {
 writeFileSync(OUT, `${JSON.stringify(dict, null, 2)}\n`);
 console.log(JSON.stringify({ written: OUT, ...dict._meta, generatedAt: undefined }, null, 2));
 if (deadBindings.length) {
-  console.log(`\n${deadBindings.length} bindings.json concept(s) match no FTUSA field (pc-source.js will never apply them):`);
+  console.log(`\n${deadBindings.length} bindings.json concept(s) match no FTUSA field (the seeder will never turn them into rules):`);
   for (const k of deadBindings) console.log(`  ${k}`);
-}
-if (inertKeyBindings.length) {
-  console.log(`\n${inertKeyBindings.length} bindings.json pcKey binding(s) use a pcKeyTransform not in ftusa/resolvers.js PC_KEY_TRANSFORMS (skipped at load):`);
-  for (const k of inertKeyBindings) console.log(`  ${k}  (${bindings[k].pcKeyTransform})`);
 }

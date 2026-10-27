@@ -1,27 +1,27 @@
 #!/usr/bin/env node
-// Live-fills FreeTaxUSA from a ProConnect payload using ../ftusa_automation's engine,
-// with this repo's PC-aware resolvers (via pc-fill-loader.mjs) and bindings.json
-// applied as a fields.json overlay. Stops at "Ultimate peace of mind"; never pays or e-files.
+// Live-fills FreeTaxUSA from a ProConnect payload: convert() turns the PC profile into an
+// April payload, then ../ftusa_automation's engine fills it with its own fields.json and
+// resolvers. Stops at "Ultimate peace of mind"; never pays or e-files.
 //
 //   npm run fill -- <aprilId | runs/<id>/payload.json> [--signup] [--suffix=pcN] [--ignore-final-steps]
 //
 // Without --signup it attaches to the FreeTaxUSA tab already open in the CDP Chrome and
 // fills from whatever screen it shows. Unlike ftusa_automation's start/fill, it skips
 // autoPromote, so ftusa_automation's fields.json is never rewritten by a PC run.
-// After the fill it refreshes PC summaries from dumps/<aprilId>.json and writes
+// After the fill it refreshes PC summaries from the scrape dump (or dumps/<aprilId>.json) and writes
 // federal-compare.csv and state-compare-<ST>.csv (and a row in audit-pc.csv).
 
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { existsSync, statSync } from "node:fs";
+import { existsSync, readdirSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
-import { bindPcSource, isPcPayload, normalizePcProfile } from "../mapping/pc-source.js";
+import { dumpForAprilId } from "../lib/extract-pc-dump.js";
 import { writePcCheckReturnSummaries } from "../lib/pc-federal-summary.js";
-import { US_STATE_CODE_TO_NAME } from "../ftusa/resolvers.js";
+import { US_STATE_CODE_TO_NAME } from "../lib/us-states.js";
 import { comparePcFederal } from "./compare-pc-federal.mjs";
 import { appendPcAuditRow } from "./pc-audit.mjs";
-import { comparePcStates } from "./compare-pc-state.mjs";
+import { comparePcState, comparePcStates } from "./compare-pc-state.mjs";
 
 const ROOT = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
 
@@ -36,17 +36,24 @@ const signup = args.includes("--signup");
 const ignoreFinalStepsNav = args.includes("--ignore-final-steps");
 const suffix = args.find((a) => a.startsWith("--suffix="))?.slice("--suffix=".length);
 
-// A bare April ID (or run folder) means runs/<id>/payload.json.
-const runPayload = new URL(`../runs/${path.basename(payloadArg)}/payload.json`, import.meta.url).pathname;
+// A bare April ID (or run folder) means runs/<id>/payload.json. Prefix match allowed.
+const runsDir = path.join(ROOT, "runs");
+const exactRun = path.join(runsDir, path.basename(payloadArg), "payload.json");
+const prefixRun = readdirSync(runsDir).find((n) => n.startsWith(path.basename(payloadArg)) && existsSync(path.join(runsDir, n, "payload.json")));
+const runPayload = existsSync(exactRun) ? exactRun : prefixRun ? path.join(runsDir, prefixRun, "payload.json") : exactRun;
 const payloadPath = existsSync(payloadArg) && !statSync(payloadArg).isDirectory() ? path.resolve(payloadArg) : existsSync(runPayload) ? runPayload : path.resolve(payloadArg, "payload.json");
 const data = JSON.parse(await readFile(payloadPath, "utf8"));
-if (!isPcPayload(data)) throw new Error(`${payloadPath} is not a ProConnect payload`);
-const profile = normalizePcProfile(data.profile);
+if (data?.source !== "proconnect" && data?.profile?._source !== "proconnect") throw new Error(`${payloadPath} is not a ProConnect payload`);
 const runDir = path.dirname(payloadPath);
 
-const { runFlow, setFieldsOverlay, DEFAULT_STOP_TITLE } = await ftusa("lib/engine.js");
+const { runFlow, DEFAULT_STOP_TITLE } = await ftusa("lib/engine.js");
 const { ensureChrome, ensureFtusaPage } = await ftusa("lib/chrome-cdp.js");
-await setFieldsOverlay(bindPcSource);
+
+const { convert } = await import("../lib/pc-to-april/index.js");
+const profile = convert(data.profile);
+const aprilOut = path.join(runDir, "april-payload.json");
+await writeFile(aprilOut, `${JSON.stringify({ profile }, null, 2)}\n`);
+console.log(`Fill path: convert() → ${aprilOut}`);
 
 const { endpoint } = await ensureChrome();
 const browser = await chromium.connectOverCDP(endpoint, { noDefaults: true });
@@ -102,9 +109,9 @@ async function savePcSuffix(lastSuffix) {
 
 async function refreshPcSummariesFromDump(runDir, payload) {
   const id = payload.aprilId ?? path.basename(runDir);
-  const dumpPath = path.join(ROOT, "dumps", `${id}.json`);
-  if (!existsSync(dumpPath)) {
-    console.log(`  ! no dumps/${id}.json — comparing from PC summaries already in the run folder`);
+  const dumpPath = dumpForAprilId(id);
+  if (!dumpPath) {
+    console.log(`  ! no scrape dump for ${id} — comparing from PC summaries already in the run folder`);
     return;
   }
   const dump = JSON.parse(await readFile(dumpPath, "utf8"));
@@ -118,10 +125,26 @@ async function refreshPcSummariesFromDump(runDir, payload) {
 
 console.log(`Run dir: ${runDir}`);
 console.log(`Will stop at "${DEFAULT_STOP_TITLE}" — never proceeds into payment/e-file.`);
-await runFlow(page, profile, null, { runDir, ignoreFinalStepsNav, audit: false });
-await refreshPcSummariesFromDump(runDir, data);
-const compared = await comparePcFederal(runDir).catch((err) => console.warn(`  ! ProConnect compare failed: ${err.message}`));
-const statesCompared = await comparePcStates(runDir).catch((err) => console.warn(`  ! ProConnect state compare failed: ${err.message}`));
-await appendPcAuditRow(runDir, compared?.counts, statesCompared ?? []).catch((err) => console.warn(`  ! audit-pc.csv failed: ${err.message}`));
+await refreshPcSummariesFromDump(runDir, data).catch((err) => console.warn(`  ! PC summaries failed: ${err.message}`));
+const comparedStateCodes = new Set();
+async function compareCapturedState({ code }) {
+  if (!code || comparedStateCodes.has(code)) return;
+  comparedStateCodes.add(code);
+  await comparePcState(runDir, code);
+}
+// Compare even when the fill stops early, so every run leaves federal and state compare CSVs.
+try {
+  await runFlow(page, profile, null, {
+    runDir,
+    ignoreFinalStepsNav,
+    audit: false,
+    onStateTaxSummary: compareCapturedState,
+  });
+} finally {
+  await refreshPcSummariesFromDump(runDir, data).catch((err) => console.warn(`  ! PC summaries failed: ${err.message}`));
+  const compared = await comparePcFederal(runDir).catch((err) => console.warn(`  ! ProConnect compare failed: ${err.message}`));
+  const statesCompared = await comparePcStates(runDir).catch((err) => console.warn(`  ! ProConnect state compare failed: ${err.message}`));
+  await appendPcAuditRow(runDir, compared?.counts, statesCompared ?? []).catch((err) => console.warn(`  ! audit-pc.csv failed: ${err.message}`));
+}
 console.log("Done. Chrome left open for review.");
 await browser.close();

@@ -1,5 +1,7 @@
 # Plan: convert ProConnect returns to April profiles
 
+> **Status (2026-10-23):** `--legacy` was removed. The overlay (`pc-source.js`, `pc-fill-loader.mjs`) and the `ftusa/` resolver / engine-support / resolve-payload snapshot are deleted; `bindings.json` stays as the rule seed.
+
 ## Goal
 
 Turn every ProConnect (PC) return into an April-shaped profile and fill FreeTaxUSA with `ftusa_automation`'s April mapping, unchanged. PC stops having its own field mapping: the only PC-specific logic is the converter, which grows with the number of PC forms (tens) instead of FreeTaxUSA fields (3,308).

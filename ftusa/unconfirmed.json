@@ -1719,15 +1719,6 @@
     "firstSeenAt": "2026-09-21T18:29:12.690Z"
   },
   {
-    "title": "MA Family Information",
-    "id": "family_size",
-    "tag": "input",
-    "type": "text",
-    "label": "Family Size:",
-    "defaultedValue": null,
-    "firstSeenAt": "2026-09-21T18:30:57.814Z"
-  },
-  {
     "title": "MA Taxpayer Private Insurance Information",
     "id": "tp_insurance_ein_e",
     "tag": "input",
@@ -3222,15 +3213,6 @@
     "firstSeenAt": "2026-09-24T14:28:06.497Z"
   },
   {
-    "title": "Car Loan Interest",
-    "id": "description",
-    "tag": "input",
-    "type": "text",
-    "label": "Make and Model of Vehicle:(For example, Toyota Camry)",
-    "defaultedValue": null,
-    "firstSeenAt": "2026-09-24T18:07:25.752Z"
-  },
-  {
     "title": "Rental Expenses",
     "id": "travel",
     "tag": "input",
@@ -4195,15 +4177,6 @@
   },
   {
     "title": "West Virginia Miscellaneous Credits",
-    "id": "industrial_advance_credit",
-    "tag": "input",
-    "type": "text",
-    "label": "Industrial Advancement Act Tax Credit:",
-    "defaultedValue": null,
-    "firstSeenAt": "2026-09-29T18:48:16.029Z"
-  },
-  {
-    "title": "West Virginia Miscellaneous Credits",
     "id": "film_invest_credit",
     "tag": "input",
     "type": "text",
@@ -4509,15 +4482,6 @@
     "firstSeenAt": "2026-09-30T15:42:44.915Z"
   },
   {
-    "title": "Qualified Business Income Deduction",
-    "id": "qbi_ubia",
-    "tag": "input",
-    "type": "text",
-    "label": "UBIA of Qualified Property:",
-    "defaultedValue": null,
-    "firstSeenAt": "2026-09-30T16:53:20.995Z"
-  },
-  {
     "title": "MD Retirement Income Information",
     "id": "tp_keogh",
     "tag": "input",
@@ -4694,15 +4658,6 @@
     "tag": "input",
     "type": "text",
     "label": "Payment Amount:",
-    "defaultedValue": null,
-    "firstSeenAt": "2026-09-30T18:06:33.805Z"
-  },
-  {
-    "title": "MD Payments",
-    "id": "extension_date",
-    "tag": "input",
-    "type": "text",
-    "label": "Date:(mm/dd/yyyy)",
     "defaultedValue": null,
     "firstSeenAt": "2026-09-30T18:06:33.805Z"
   },
@@ -7363,15 +7318,6 @@
   },
   {
     "title": "Hawaii Refundable Credits Selection",
-    "id": "credit_2_2",
-    "tag": "input",
-    "type": "checkbox",
-    "label": "Credit from a Regulated Investment Company",
-    "defaultedValue": false,
-    "firstSeenAt": "2026-10-15T20:01:58.265Z"
-  },
-  {
-    "title": "Hawaii Refundable Credits Selection",
     "id": "credit_3_3",
     "tag": "input",
     "type": "checkbox",
@@ -7965,330 +7911,6 @@
     "firstSeenAt": "2026-10-16T18:17:24.635Z"
   },
   {
-    "title": "Form 1099-MISC Income",
-    "id": "o4jqV534O43d44ZFEV32bJ8s5Yrvx4YU",
-    "tag": "input",
-    "type": "text",
-    "label": null,
-    "defaultedValue": null,
-    "firstSeenAt": "2026-10-17T03:22:38.731Z"
-  },
-  {
-    "title": "Form 1099-MISC Income",
-    "id": "PfyF5NqxtGK3gZMCdEEg4giQX7IDu7Ir",
-    "tag": "input",
-    "type": "text",
-    "label": null,
-    "defaultedValue": null,
-    "firstSeenAt": "2026-10-17T03:22:38.735Z"
-  },
-  {
-    "title": "Form 1099-MISC Income",
-    "id": "a402eRzJJlgJ11TMgAgaU95dVM3q7MP0",
-    "tag": "input",
-    "type": "text",
-    "label": null,
-    "defaultedValue": null,
-    "firstSeenAt": "2026-10-17T03:22:38.737Z"
-  },
-  {
-    "title": "Form 1099-MISC Income",
-    "id": "flqV61oNsBc8fCutpYrjCOpmBEm3PnUM",
-    "tag": "input",
-    "type": "text",
-    "label": null,
-    "defaultedValue": null,
-    "firstSeenAt": "2026-10-17T03:22:38.738Z"
-  },
-  {
-    "title": "Form 1099-MISC Income",
-    "id": "Nymmx6UDGYRiBf6LD84iqROjrmzChri0",
-    "tag": "input",
-    "type": "text",
-    "label": null,
-    "defaultedValue": null,
-    "firstSeenAt": "2026-10-17T03:22:38.739Z"
-  },
-  {
-    "title": "Form 1099-MISC Income",
-    "id": "b0I8ipqphzsqsMtKRHUG3uZNoq1KfCZ0",
-    "tag": "input",
-    "type": "text",
-    "label": null,
-    "defaultedValue": null,
-    "firstSeenAt": "2026-10-18T19:52:04.886Z"
-  },
-  {
-    "title": "Form 1099-MISC Income",
-    "id": "pi7aIho25x1cRNjKPDtGkIO5QLXpyqmX",
-    "tag": "input",
-    "type": "text",
-    "label": null,
-    "defaultedValue": null,
-    "firstSeenAt": "2026-10-18T19:52:04.889Z"
-  },
-  {
-    "title": "Form 1099-MISC Income",
-    "id": "Y0curh4e3uZ5U0PV4rCSr4jiKVbSMv84",
-    "tag": "input",
-    "type": "text",
-    "label": null,
-    "defaultedValue": null,
-    "firstSeenAt": "2026-10-18T19:52:04.891Z"
-  },
-  {
-    "title": "Form 1099-MISC Income",
-    "id": "LOm2NygLfOlDLm96J9TcJCjtcDiZrRVv",
-    "tag": "input",
-    "type": "text",
-    "label": null,
-    "defaultedValue": null,
-    "firstSeenAt": "2026-10-18T19:52:04.892Z"
-  },
-  {
-    "title": "Form 1099-MISC Income",
-    "id": "KBvuuQfKqQa8Y3Yv6zy87EVxM1mBLmFh",
-    "tag": "input",
-    "type": "text",
-    "label": null,
-    "defaultedValue": null,
-    "firstSeenAt": "2026-10-18T19:52:04.893Z"
-  },
-  {
-    "title": "Form 1099-MISC Income",
-    "id": "PYK32lx67a3h78Y6SKqmVhxbPikjuU1G",
-    "tag": "input",
-    "type": "text",
-    "label": null,
-    "defaultedValue": null,
-    "firstSeenAt": "2026-10-18T20:21:56.626Z"
-  },
-  {
-    "title": "Form 1099-MISC Income",
-    "id": "l1LPiR7Qlk0VZIaU48IVAd7OC9CuQTFG",
-    "tag": "input",
-    "type": "text",
-    "label": null,
-    "defaultedValue": null,
-    "firstSeenAt": "2026-10-18T20:21:56.630Z"
-  },
-  {
-    "title": "Form 1099-MISC Income",
-    "id": "MmIdbVJuJirrMrCSt1z5nncrzyl8hJ0Q",
-    "tag": "input",
-    "type": "text",
-    "label": null,
-    "defaultedValue": null,
-    "firstSeenAt": "2026-10-18T20:21:56.631Z"
-  },
-  {
-    "title": "Form 1099-MISC Income",
-    "id": "kIS4xD0NBLP9Cg32ZOjxMlvAT9oSq3j2",
-    "tag": "input",
-    "type": "text",
-    "label": null,
-    "defaultedValue": null,
-    "firstSeenAt": "2026-10-18T20:21:56.633Z"
-  },
-  {
-    "title": "Form 1099-MISC Income",
-    "id": "mTd566QX32gPkZULnJ6l09q2BrSEg7ki",
-    "tag": "input",
-    "type": "text",
-    "label": null,
-    "defaultedValue": null,
-    "firstSeenAt": "2026-10-18T20:21:56.634Z"
-  },
-  {
-    "title": "Form 1099-MISC Income",
-    "id": "HfmnsjX3Tz6y1ojVdQJUa6vJn63pQkMq",
-    "tag": "input",
-    "type": "text",
-    "label": null,
-    "defaultedValue": null,
-    "firstSeenAt": "2026-10-19T13:27:39.910Z"
-  },
-  {
-    "title": "Form 1099-MISC Income",
-    "id": "KB4qa5OBLAosJHo41PpxqeBRouhbhh3Y",
-    "tag": "input",
-    "type": "text",
-    "label": null,
-    "defaultedValue": null,
-    "firstSeenAt": "2026-10-19T13:27:39.914Z"
-  },
-  {
-    "title": "Form 1099-MISC Income",
-    "id": "IRtx3DCvOiz4gmUOUzs2G3i2uqDQqldg",
-    "tag": "input",
-    "type": "text",
-    "label": null,
-    "defaultedValue": null,
-    "firstSeenAt": "2026-10-19T13:27:39.915Z"
-  },
-  {
-    "title": "Form 1099-MISC Income",
-    "id": "uH9SykE5FVIcAeTDgbieICtSlRv2hNs3",
-    "tag": "input",
-    "type": "text",
-    "label": null,
-    "defaultedValue": null,
-    "firstSeenAt": "2026-10-19T13:27:39.916Z"
-  },
-  {
-    "title": "Form 1099-MISC Income",
-    "id": "r4Yt6LMVEQ70uZjoBb4et8sR1sMNY2a4",
-    "tag": "input",
-    "type": "text",
-    "label": null,
-    "defaultedValue": null,
-    "firstSeenAt": "2026-10-19T13:27:39.918Z"
-  },
-  {
-    "title": "Form 1099-MISC Income",
-    "id": "HBz0mqM2GKELv8Fjh6Lso7JlDDq1Slo7",
-    "tag": "input",
-    "type": "text",
-    "label": null,
-    "defaultedValue": null,
-    "firstSeenAt": "2026-10-19T14:40:41.662Z"
-  },
-  {
-    "title": "Form 1099-MISC Income",
-    "id": "itzP9Rr16qqsOptKGqJJL7qkKamPb7Jz",
-    "tag": "input",
-    "type": "text",
-    "label": null,
-    "defaultedValue": null,
-    "firstSeenAt": "2026-10-19T14:40:41.667Z"
-  },
-  {
-    "title": "Form 1099-MISC Income",
-    "id": "DOgEolqB7OPVhB1DhVCOZfCMbRo4MxxY",
-    "tag": "input",
-    "type": "text",
-    "label": null,
-    "defaultedValue": null,
-    "firstSeenAt": "2026-10-19T14:40:41.668Z"
-  },
-  {
-    "title": "Form 1099-MISC Income",
-    "id": "OHi5EV1F1aqEx3Ef4zXyhvuSQmlnYGYI",
-    "tag": "input",
-    "type": "text",
-    "label": null,
-    "defaultedValue": null,
-    "firstSeenAt": "2026-10-19T14:40:41.670Z"
-  },
-  {
-    "title": "Form 1099-MISC Income",
-    "id": "30H3OZKu0g22lXHNqb8OdARhg0Ab6RLp",
-    "tag": "input",
-    "type": "text",
-    "label": null,
-    "defaultedValue": null,
-    "firstSeenAt": "2026-10-19T14:40:41.671Z"
-  },
-  {
-    "title": "Wages (Form W-2)",
-    "id": "pvlmKqChouniaygPaVH5DNe6B3BTKNIz",
-    "tag": "input",
-    "type": "text",
-    "label": null,
-    "defaultedValue": null,
-    "firstSeenAt": "2026-10-19T15:47:08.508Z"
-  },
-  {
-    "title": "Wages (Form W-2)",
-    "id": "zRd48jPkbVIgkQPi1nCApCAxCCvQsGyO",
-    "tag": "input",
-    "type": "text",
-    "label": null,
-    "defaultedValue": null,
-    "firstSeenAt": "2026-10-19T15:47:28.654Z"
-  },
-  {
-    "title": "Wages (Form W-2)",
-    "id": "7PkQ2NmSkFaPxr88HF9BOb43vpRQ7qFA",
-    "tag": "input",
-    "type": "text",
-    "label": null,
-    "defaultedValue": null,
-    "firstSeenAt": "2026-10-19T15:47:50.153Z"
-  },
-  {
-    "title": "Wages (Form W-2)",
-    "id": "ghRIDh8cvBXKVYMTDhsFGPh8Z6jiuVOH",
-    "tag": "input",
-    "type": "text",
-    "label": null,
-    "defaultedValue": null,
-    "firstSeenAt": "2026-10-19T15:48:12.246Z"
-  },
-  {
-    "title": "Wages (Form W-2)",
-    "id": "eGH8CT3vJuursETbbRPYloczeu83zZ8G",
-    "tag": "input",
-    "type": "text",
-    "label": null,
-    "defaultedValue": null,
-    "firstSeenAt": "2026-10-19T15:48:35.098Z"
-  },
-  {
-    "title": "Wages (Form W-2)",
-    "id": "LPXn52ueifDRYCBU0mUhd8PZcThHGLyr",
-    "tag": "input",
-    "type": "text",
-    "label": null,
-    "defaultedValue": null,
-    "firstSeenAt": "2026-10-19T16:34:20.840Z"
-  },
-  {
-    "title": "Wages (Form W-2)",
-    "id": "qXezKClt3VqH4hXHuf9aFG8jzK0o3LzH",
-    "tag": "input",
-    "type": "text",
-    "label": null,
-    "defaultedValue": null,
-    "firstSeenAt": "2026-10-19T16:34:42.622Z"
-  },
-  {
-    "title": "Wages (Form W-2)",
-    "id": "ANrGx4zkhVi830lGQ2KjkyRS46KByxby",
-    "tag": "input",
-    "type": "text",
-    "label": null,
-    "defaultedValue": null,
-    "firstSeenAt": "2026-10-19T16:35:06.598Z"
-  },
-  {
-    "title": "Wages (Form W-2)",
-    "id": "pBS8JOQONqIfIHLPesD45qz3Z36iK6du",
-    "tag": "input",
-    "type": "text",
-    "label": null,
-    "defaultedValue": null,
-    "firstSeenAt": "2026-10-19T16:35:30.450Z"
-  },
-  {
-    "title": "Other Sources of Income",
-    "id": "other_income_desc",
-    "tag": "input",
-    "type": "text",
-    "label": "Your Income Description 1:",
-    "defaultedValue": null,
-    "firstSeenAt": "2026-10-19T18:48:24.336Z"
-  },
-  {
-    "title": "Other Sources of Income",
-    "id": "other_income",
-    "tag": "input",
-    "type": "text",
-    "label": "Amount Received 1:",
-    "defaultedValue": null,
-    "firstSeenAt": "2026-10-19T18:48:24.340Z"
-  },
-  {
     "title": "Other Sources of Income",
     "id": "other_income_desc_2",
     "tag": "input",
@@ -8305,5 +7927,671 @@
     "label": "Amount Received 2:",
     "defaultedValue": null,
     "firstSeenAt": "2026-10-19T18:48:24.342Z"
+  },
+  {
+    "title": "NC Additions to Income",
+    "id": "st_529_add",
+    "tag": "input",
+    "type": "text",
+    "label": "Enter the amount of North Carolina 529 Plan contributions not used for a permissible purpose if you took a state tax deduction for the contributions in a prior year:",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-19T21:39:25.418Z"
+  },
+  {
+    "title": "NC Additions to Income",
+    "id": "emp_edu_pmt_add",
+    "tag": "input",
+    "type": "text",
+    "label": "Enter the amount of qualified education loan payments made by your employer:",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-19T21:39:25.419Z"
+  },
+  {
+    "title": "NC Additions to Income",
+    "id": "exempt_expense_add",
+    "tag": "input",
+    "type": "text",
+    "label": "Enter the amount of expenses resulting from any income that was either excluded from federal gross income or exempt from NC income tax:",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-19T21:39:25.419Z"
+  },
+  {
+    "title": "NC Deductions",
+    "id": "gain_exempt_ded",
+    "tag": "input",
+    "type": "text",
+    "label": "Enter any gain from the disposition of exempt North Carolina obligations issued before July 1, 1995:",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-19T21:39:26.673Z"
+  },
+  {
+    "title": "NC Deductions",
+    "id": "exempt_indian_ded",
+    "tag": "input",
+    "type": "text",
+    "label": "Enter the amount of exempt income you earned or received if you were a member of a federally recognized Indian tribe:",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-19T21:39:26.674Z"
+  },
+  {
+    "title": "NC Deductions",
+    "id": "edu_savings_ded",
+    "tag": "input",
+    "type": "text",
+    "label": "Enter the amount of any deposits you made into a personal education student account:",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-19T21:39:26.675Z"
+  },
+  {
+    "title": "NC Deductions",
+    "id": "certain_incent_ded",
+    "tag": "input",
+    "type": "text",
+    "label": "Enter your deduction for certain economic incentives:",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-19T21:39:26.675Z"
+  },
+  {
+    "title": "NC Deductions",
+    "id": "grant_pay_ded",
+    "tag": "input",
+    "type": "text",
+    "label": "Enter your deduction for certain North Carolina grant payments:",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-19T21:39:26.676Z"
+  },
+  {
+    "title": "NC Deductions",
+    "id": "nol_carryback_ded",
+    "tag": "input",
+    "type": "text",
+    "label": "Enter 20% of the amount added to AGI in tax years 2013 through 2019:",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-19T21:39:26.676Z"
+  },
+  {
+    "title": "NC Deductions",
+    "id": "excess_nol_carryforward_ded",
+    "tag": "input",
+    "type": "text",
+    "label": "Enter 20% of the amount added to AGI in tax years 2019 and 2020:",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-19T21:39:26.677Z"
+  },
+  {
+    "title": "NC Deductions",
+    "id": "excess_bus_loss_ded",
+    "tag": "input",
+    "type": "text",
+    "label": "Enter 20% of the amount added to AGI in 2018, 2019, and 2020:",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-19T21:39:26.679Z"
+  },
+  {
+    "title": "NC Deductions",
+    "id": "bus_int_limit_ded",
+    "tag": "input",
+    "type": "text",
+    "label": "Enter 20% of the amount added to AGI in 2019 and 2020:",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-19T21:39:26.680Z"
+  },
+  {
+    "title": "NC Deductions",
+    "id": "res_dev_ded",
+    "tag": "input",
+    "type": "text",
+    "label": "Enter 25% of the amounts added to AGI in 2022, 2023, and 2024 for Domestic Research and Experimental Expenditures:",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-19T21:39:26.680Z"
+  },
+  {
+    "title": "NC Miscellaneous Credits",
+    "id": "carry_over_credit",
+    "tag": "input",
+    "type": "text",
+    "label": "Enter the total amount of tax credits carried over from previous years:",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-19T21:39:27.853Z"
+  },
+  {
+    "title": "NC Miscellaneous Credits",
+    "id": "temp_bus_energy_credit",
+    "tag": "input",
+    "type": "text",
+    "label": "Enter the total amount of any Business Incentive Credits and Energy Tax Credits.Note: You will need to print out the applicable N-478 form and mail it in with your North Carolina tax return.",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-19T21:39:27.854Z"
+  },
+  {
+    "title": "Louisiana Additions to Income",
+    "id": "start_recapture",
+    "tag": "input",
+    "type": "text",
+    "label": "Enter any refunded START contributions:Don't include refunds of START K12 contributions here.",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-20T13:30:30.731Z"
+  },
+  {
+    "title": "Louisiana Additions to Income",
+    "id": "start_k12_add",
+    "tag": "input",
+    "type": "text",
+    "label": "Enter any refunded START K12 contributions:",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-20T13:30:30.732Z"
+  },
+  {
+    "title": "Louisiana Subtractions from Income Selection",
+    "id": "code_0_0",
+    "tag": "input",
+    "type": "checkbox",
+    "label": "Native American Income",
+    "defaultedValue": false,
+    "firstSeenAt": "2026-10-20T13:30:35.284Z"
+  },
+  {
+    "title": "Louisiana Subtractions from Income Selection",
+    "id": "code_1_1",
+    "tag": "input",
+    "type": "checkbox",
+    "label": "START Savings Program Contribution",
+    "defaultedValue": false,
+    "firstSeenAt": "2026-10-20T13:30:35.286Z"
+  },
+  {
+    "title": "Louisiana Subtractions from Income Selection",
+    "id": "code_3_3",
+    "tag": "input",
+    "type": "checkbox",
+    "label": "Road Home",
+    "defaultedValue": false,
+    "firstSeenAt": "2026-10-20T13:30:35.288Z"
+  },
+  {
+    "title": "Louisiana Subtractions from Income Selection",
+    "id": "code_4_4",
+    "tag": "input",
+    "type": "checkbox",
+    "label": "Recreation Volunteer",
+    "defaultedValue": false,
+    "firstSeenAt": "2026-10-20T13:30:35.289Z"
+  },
+  {
+    "title": "Louisiana Subtractions from Income Selection",
+    "id": "code_5_5",
+    "tag": "input",
+    "type": "checkbox",
+    "label": "Volunteer Firefighter",
+    "defaultedValue": false,
+    "firstSeenAt": "2026-10-20T13:30:35.290Z"
+  },
+  {
+    "title": "Louisiana Subtractions from Income Selection",
+    "id": "code_6_6",
+    "tag": "input",
+    "type": "checkbox",
+    "label": "Voluntary Retrofit Residential Structure",
+    "defaultedValue": false,
+    "firstSeenAt": "2026-10-20T13:30:35.290Z"
+  },
+  {
+    "title": "Louisiana Subtractions from Income Selection",
+    "id": "code_7_7",
+    "tag": "input",
+    "type": "checkbox",
+    "label": "Capital Gain from Sale of LA Business",
+    "defaultedValue": false,
+    "firstSeenAt": "2026-10-20T13:30:35.291Z"
+  },
+  {
+    "title": "Louisiana Subtractions from Income Selection",
+    "id": "code_8_8",
+    "tag": "input",
+    "type": "checkbox",
+    "label": "Employing Qualified Disabled Individuals",
+    "defaultedValue": false,
+    "firstSeenAt": "2026-10-20T13:30:35.294Z"
+  },
+  {
+    "title": "Louisiana Subtractions from Income Selection",
+    "id": "code_9_9",
+    "tag": "input",
+    "type": "checkbox",
+    "label": "S Bank Shareholder Income Exclusion",
+    "defaultedValue": false,
+    "firstSeenAt": "2026-10-20T13:30:35.294Z"
+  },
+  {
+    "title": "Louisiana Subtractions from Income Selection",
+    "id": "code_11_11",
+    "tag": "input",
+    "type": "checkbox",
+    "label": "Pass-through Entity Exclusion",
+    "defaultedValue": false,
+    "firstSeenAt": "2026-10-20T13:30:35.297Z"
+  },
+  {
+    "title": "Louisiana Subtractions from Income Selection",
+    "id": "code_12_12",
+    "tag": "input",
+    "type": "checkbox",
+    "label": "COVID-19 Relief Benefits",
+    "defaultedValue": false,
+    "firstSeenAt": "2026-10-20T13:30:35.297Z"
+  },
+  {
+    "title": "Louisiana Subtractions from Income Selection",
+    "id": "code_13_13",
+    "tag": "input",
+    "type": "checkbox",
+    "label": "START K12 Savings Program Contribution",
+    "defaultedValue": false,
+    "firstSeenAt": "2026-10-20T13:30:35.298Z"
+  },
+  {
+    "title": "Louisiana Subtractions from Income Selection",
+    "id": "code_14_14",
+    "tag": "input",
+    "type": "checkbox",
+    "label": "Digital Nomad",
+    "defaultedValue": false,
+    "firstSeenAt": "2026-10-20T13:30:35.299Z"
+  },
+  {
+    "title": "Louisiana Subtractions from Income Selection",
+    "id": "code_15_15",
+    "tag": "input",
+    "type": "checkbox",
+    "label": "Fortify Homes Program Grant",
+    "defaultedValue": false,
+    "firstSeenAt": "2026-10-20T13:30:35.299Z"
+  },
+  {
+    "title": "Louisiana Subtractions from Income Selection",
+    "id": "code_16_16",
+    "tag": "input",
+    "type": "checkbox",
+    "label": "Bonus Depreciation",
+    "defaultedValue": false,
+    "firstSeenAt": "2026-10-20T13:30:35.300Z"
+  },
+  {
+    "title": "Louisiana Subtractions from Income Selection",
+    "id": "code_17_17",
+    "tag": "input",
+    "type": "checkbox",
+    "label": "Other",
+    "defaultedValue": false,
+    "firstSeenAt": "2026-10-20T13:30:35.304Z"
+  },
+  {
+    "title": "Louisiana Refundable Credits",
+    "id": "code_0",
+    "tag": "select",
+    "type": "select-one",
+    "label": null,
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-20T13:30:36.493Z"
+  },
+  {
+    "title": "Louisiana Refundable Credits",
+    "id": "amt_0",
+    "tag": "input",
+    "type": "text",
+    "label": "Credit Amount:",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-20T13:30:36.494Z"
+  },
+  {
+    "title": "Louisiana Refundable Credits",
+    "id": "code_1",
+    "tag": "select",
+    "type": "select-one",
+    "label": null,
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-20T13:30:36.494Z"
+  },
+  {
+    "title": "Louisiana Refundable Credits",
+    "id": "amt_1",
+    "tag": "input",
+    "type": "text",
+    "label": "Credit Amount:",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-20T13:30:36.495Z"
+  },
+  {
+    "title": "Louisiana Refundable Credits",
+    "id": "code_2",
+    "tag": "select",
+    "type": "select-one",
+    "label": null,
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-20T13:30:36.496Z"
+  },
+  {
+    "title": "Louisiana Refundable Credits",
+    "id": "amt_2",
+    "tag": "input",
+    "type": "text",
+    "label": "Credit Amount:",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-20T13:30:36.496Z"
+  },
+  {
+    "title": "Louisiana Refundable Credits",
+    "id": "code_3",
+    "tag": "select",
+    "type": "select-one",
+    "label": null,
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-20T13:30:36.497Z"
+  },
+  {
+    "title": "Louisiana Refundable Credits",
+    "id": "amt_3",
+    "tag": "input",
+    "type": "text",
+    "label": "Credit Amount:",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-20T13:30:36.497Z"
+  },
+  {
+    "title": "Louisiana Refundable Credits",
+    "id": "code_4",
+    "tag": "select",
+    "type": "select-one",
+    "label": null,
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-20T13:30:36.497Z"
+  },
+  {
+    "title": "Louisiana Refundable Credits",
+    "id": "amt_4",
+    "tag": "input",
+    "type": "text",
+    "label": "Credit Amount:",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-20T13:30:36.498Z"
+  },
+  {
+    "title": "Louisiana Nonrefundable Credit Carryforward",
+    "id": "nonrefund_cf",
+    "tag": "input",
+    "type": "text",
+    "label": "Enter the amount, if any, of your nonrefundable Louisiana Child Care Credit Carryforward:",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-20T13:30:39.794Z"
+  },
+  {
+    "title": "Louisiana Nonrefundable Credit Carryforward",
+    "id": "nonrefund_sch_cf",
+    "tag": "input",
+    "type": "text",
+    "label": "Enter the amount, if any, of your nonrefundable Louisiana School Readiness Credit Carryforward:",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-20T13:30:39.795Z"
+  },
+  {
+    "title": "CA Child Care Providers",
+    "id": "m_i_0",
+    "tag": "input",
+    "type": "text",
+    "label": "Middle Initial:",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-20T13:50:52.547Z"
+  },
+  {
+    "title": "Full-Year Resident",
+    "id": "il_county",
+    "tag": "select",
+    "type": "select-one",
+    "label": null,
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-20T15:19:33.419Z"
+  },
+  {
+    "title": "Maryland Pass-through Adjustments",
+    "id": "k1_fed_depr_sub",
+    "tag": "input",
+    "type": "text",
+    "label": "Enter any subtractions to federal adjusted gross income due to depreciation decoupling as reported on your Schedule K-1 not reported elsewhere for federal depreciation allowances:",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-20T18:35:30.426Z"
+  },
+  {
+    "title": "Maryland Pass-through Adjustments",
+    "id": "k1_decouple_other_add",
+    "tag": "input",
+    "type": "text",
+    "label": "Enter any other additions affected by depreciation decoupling not reported elsewhere:",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-20T18:35:30.430Z"
+  },
+  {
+    "title": "Maryland Pass-through Adjustments",
+    "id": "k1_decouple_other_sub",
+    "tag": "input",
+    "type": "text",
+    "label": "Enter any other subtractions affected by depreciation decoupling not reported elsewhere:",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-20T18:35:30.431Z"
+  },
+  {
+    "title": "Maryland Pass-through Adjustments",
+    "id": "tp_ctpas_pte_add",
+    "tag": "input",
+    "type": "text",
+    "label": "Enter the portion of state taxes paid in another state from taxes paid on pass-through income by the entity:",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-20T18:35:30.432Z"
+  },
+  {
+    "title": "Maryland Pass-through Adjustments",
+    "id": "tp_pass_sub",
+    "tag": "input",
+    "type": "text",
+    "label": "Enter any net allowable subtractions on income received from pass-through entities:",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-20T18:35:30.432Z"
+  },
+  {
+    "title": "Full-Year Resident",
+    "id": "prior_file_status",
+    "tag": "select",
+    "type": "select-one",
+    "label": "Enter your 2024 filing status:",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-21T17:22:28.505Z"
+  },
+  {
+    "title": "Oregon Voluntary Self-Identification",
+    "id": "sp_ethnicity_1",
+    "tag": "select",
+    "type": "select-one",
+    "label": "Primary race or ethnicity:",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-21T17:22:36.613Z"
+  },
+  {
+    "title": "Oregon Voluntary Self-Identification",
+    "id": "sp_ethnicity_2",
+    "tag": "select",
+    "type": "select-one",
+    "label": "Additional race or ethnicity:",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-21T17:22:36.614Z"
+  },
+  {
+    "title": "Oregon Voluntary Self-Identification",
+    "id": "sp_ethnicity_3",
+    "tag": "select",
+    "type": "select-one",
+    "label": "Additional race or ethnicity:",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-21T17:22:36.615Z"
+  },
+  {
+    "title": "Oregon Voluntary Self-Identification",
+    "id": "is_sp_no_primary_race_1",
+    "tag": "input",
+    "type": "checkbox",
+    "label": "I don't have a primary race or ethnic identity",
+    "defaultedValue": false,
+    "firstSeenAt": "2026-10-21T17:22:36.616Z"
+  },
+  {
+    "title": "Oregon Voluntary Self-Identification",
+    "id": "tp_ethnicity_1",
+    "tag": "select",
+    "type": "select-one",
+    "label": "Primary race or ethnicity:",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-21T17:23:57.553Z"
+  },
+  {
+    "title": "Oregon Voluntary Self-Identification",
+    "id": "tp_ethnicity_2",
+    "tag": "select",
+    "type": "select-one",
+    "label": "Additional race or ethnicity:",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-21T17:23:57.554Z"
+  },
+  {
+    "title": "Oregon Voluntary Self-Identification",
+    "id": "tp_ethnicity_3",
+    "tag": "select",
+    "type": "select-one",
+    "label": "Additional race or ethnicity:",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-21T17:23:57.554Z"
+  },
+  {
+    "title": "Oregon Voluntary Self-Identification",
+    "id": "is_tp_no_primary_race_0",
+    "tag": "input",
+    "type": "checkbox",
+    "label": "I don't have a primary race or ethnic identity",
+    "defaultedValue": false,
+    "firstSeenAt": "2026-10-21T17:23:57.555Z"
+  },
+  {
+    "title": "Oregon Subtractions from Income",
+    "id": "indian_sub",
+    "tag": "input",
+    "type": "text",
+    "label": "If you're an enrolled member of a federally recognized American Indian tribe and lived in Oregon Indian country, enter the exempt income you earned while living in Oregon Indian country:",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-21T17:25:18.759Z"
+  },
+  {
+    "title": "Oregon Subtractions from Income",
+    "id": "casualty_loss_sub",
+    "tag": "input",
+    "type": "text",
+    "label": "Casualty loss from state-declared emergency:",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-21T17:25:18.761Z"
+  },
+  {
+    "title": "Colorado Additions to Income",
+    "id": "sub_desc_pera",
+    "tag": "input",
+    "type": "text",
+    "label": "PERA Contribution Made in 1984-1986:",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-21T20:35:31.020Z"
+  },
+  {
+    "title": "Colorado Additions to Income",
+    "id": "sub_desc_dpsrs",
+    "tag": "input",
+    "type": "text",
+    "label": "DPSRS Contributions Made in 1986:",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-21T20:35:31.021Z"
+  },
+  {
+    "title": "Colorado Additions to Income",
+    "id": "sub_desc_res",
+    "tag": "input",
+    "type": "text",
+    "label": "Qualified Reservation Income:",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-21T20:35:31.021Z"
+  },
+  {
+    "title": "Colorado Additions to Income",
+    "id": "temp_sub_med",
+    "tag": "input",
+    "type": "text",
+    "label": "Medical Savings Account Contribution and Interest:",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-21T20:35:31.022Z"
+  },
+  {
+    "title": "Colorado Additions to Income",
+    "id": "famli_benefits",
+    "tag": "input",
+    "type": "text",
+    "label": "FAMLI Benefits:",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-21T20:35:31.022Z"
+  },
+  {
+    "title": "Colorado Additions to Income",
+    "id": "temp_sub_other",
+    "tag": "input",
+    "type": "text",
+    "label": "Other Subtraction:",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-21T20:35:31.023Z"
+  },
+  {
+    "title": "Colorado Additions to Income",
+    "id": "temp_sub_other_desc",
+    "tag": "input",
+    "type": "text",
+    "label": "Description of Other Subtraction:",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-21T20:35:31.024Z"
+  },
+  {
+    "title": "MA Income",
+    "id": "temp_other_fees",
+    "tag": "input",
+    "type": "text",
+    "label": "Enter your Massachusetts fees and other taxable income:",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-22T16:11:07.467Z"
+  },
+  {
+    "title": "Income Allocated to Business Use of Home",
+    "id": "simp_4797_gain_or_loss",
+    "tag": "input",
+    "type": "text",
+    "label": "How much of this Form 4797 gain or loss is from the business use of your home?",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-23T14:04:31.722Z"
+  },
+  {
+    "title": "Other Sources of Income",
+    "id": "tp_no_w2_medicaid_payment",
+    "tag": "input",
+    "type": "text",
+    "label": "Enter nontaxable Medicaid waiver   payments NOT included in Box 1 of Test's W-2s that you'd like to include in earned income:Open FAQ window",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-23T14:12:41.032Z"
+  },
+  {
+    "title": "Other Sources of Income",
+    "id": "sp_no_w2_medicaid_payment",
+    "tag": "input",
+    "type": "text",
+    "label": "Enter nontaxable Medicaid waiver   payments NOT included in Box 1 of Spouse's W-2s that you'd like to include in earned income:Open FAQ window",
+    "defaultedValue": null,
+    "firstSeenAt": "2026-10-23T14:12:41.037Z"
   }
 ]

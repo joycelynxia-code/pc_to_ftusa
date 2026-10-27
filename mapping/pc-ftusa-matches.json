@@ -1,7 +1,7 @@
 {
   "_comment": "Proposed FTUSA concept -> ProConnect dictionary key (mapping/pc-federal-dictionary.json) matches. high = bound in bindings.json as pcKey; medium = needs review before binding. Transforms are names only; none are implemented yet.",
   "_meta": {
-    "generatedAt": "2026-10-20T19:51:13.161Z",
+    "generatedAt": "2026-10-23T15:43:16.578Z",
     "count": 388,
     "high": 261,
     "medium": 127,
@@ -127,7 +127,7 @@
       "domain": "credits"
     },
     "childcare.care_provided_location.city": {
-      "pcKey": "f2441_providers.name.city_state_zip_code.city",
+      "pcKey": "f2441_providers.street_address.city_state_zip_code.city",
       "confidence": "high",
       "note": "From proconnect_manual_2026-10-16 dump",
       "ftusaId": "city",
@@ -135,7 +135,7 @@
       "domain": "credits"
     },
     "childcare.care_provided_location.state": {
-      "pcKey": "f2441_providers.details_care_providers.city_state_zip_code.state",
+      "pcKey": "f2441_providers.street_address.city_state_zip_code.state",
       "confidence": "high",
       "note": "From proconnect_manual_2026-10-16 dump",
       "ftusaId": "state",
@@ -349,7 +349,7 @@
       "note": "Either PC books row nonzero"
     },
     "education.is_foreign_address": {
-      "pcKey": "f1098t.student_completed_first.region_postal_code_country_if_foreign.country_if_foreign",
+      "pcKey": "f1098t.american_opportunity.region_postal_code_country_if_foreign.country_if_foreign",
       "confidence": "medium",
       "transform": "nonEmptyToYN",
       "ftusaId": "is_foreign_address",
@@ -399,21 +399,21 @@
       "domain": "credits"
     },
     "education.payer.address.city": {
-      "pcKey": "f1098t.force_lifetime_learning.city_state_zip_code.city",
+      "pcKey": "f1098t.american_opportunity.city_state_zip_code.city",
       "confidence": "high",
       "ftusaId": "city",
       "ftusaScreen": "College or School Information",
       "domain": "credits"
     },
     "education.payer.address.state": {
-      "pcKey": "f1098t.student_completed_first.city_state_zip_code.state",
+      "pcKey": "f1098t.american_opportunity.city_state_zip_code.state",
       "confidence": "high",
       "ftusaId": "state",
       "ftusaScreen": "College or School Information",
       "domain": "credits"
     },
     "education.payer.address.zip_code": {
-      "pcKey": "f1098t.student_completed_first.city_state_zip_code.zip_code",
+      "pcKey": "f1098t.american_opportunity.city_state_zip_code.zip_code",
       "confidence": "high",
       "ftusaId": "zip",
       "ftusaScreen": "College or School Information",
@@ -607,7 +607,7 @@
       "domain": "credits"
     },
     "ext_date": {
-      "pcKey": "estimates_2025.osiedit338_310",
+      "pcKey": "estimates_2025.federal_and_state.2025_estimated_tax.date__paid_with_extension_not",
       "confidence": "medium",
       "transform": "mmdd",
       "note": "Paid with Extension Date (positional); currently constant 01/01",
@@ -1129,7 +1129,7 @@
       "domain": "income"
     },
     "f1099r.amount_allocable_to_irr_amount": {
-      "pcKey": "f1099r.form_1099_r.recipient_information.10_amount_allocable_to_irr_within_5_years",
+      "pcKey": "f1099r.form_1099_r.9a_total_distribution.10_amount_allocable_to_irr_within_5_years",
       "confidence": "high",
       "note": "From proconnect_manual_2026-10-16 dump",
       "ftusaId": "irr_alloc",
@@ -1154,7 +1154,7 @@
       "domain": "income"
     },
     "f1099r.first_year_of_designated_roth_contribution": {
-      "pcKey": "f1099r.form_1099_r.recipient_information.11_first_year_of_designated_roth_contributions",
+      "pcKey": "f1099r.form_1099_r.9a_total_distribution.11_first_year_of_designated_roth_contributions",
       "confidence": "high",
       "note": "From proconnect_manual_2026-10-16 dump",
       "ftusaId": "roth_desig",
@@ -1176,7 +1176,7 @@
       "domain": "income"
     },
     "f1099r.is_fatca_required": {
-      "pcKey": "f1099r.form_1099_r.recipient_information.fatca_filing_requirement",
+      "pcKey": "f1099r.form_1099_r.additional_electronic.fatca_filing_requirement",
       "confidence": "high",
       "transform": "checkboxToBool",
       "note": "From proconnect_manual_2026-10-16 dump",
@@ -1205,7 +1205,7 @@
       "note": "Nonzero taxpayer inherited IRA basis"
     },
     "f1099r.issuer_state_id_number": {
-      "pcKey": "f1099r.form_1099_r.recipient_information.15_state_identification_number",
+      "pcKey": "f1099r.form_1099_r.state_and_local.15_state_identification_number",
       "confidence": "high",
       "note": "From proconnect_manual_2026-10-16 dump",
       "ftusaId": "state_pay_id_e",
@@ -1213,7 +1213,7 @@
       "domain": "income"
     },
     "f1099r.local_amount": {
-      "pcKey": "f1099r.form_1099_r.recipient_information.19_local_distribution",
+      "pcKey": "f1099r.form_1099_r.state_and_local.19_local_distribution",
       "confidence": "medium",
       "note": "E-file grid; PC fills it from the tax fields, so the input may be blank in dumps",
       "ftusaId": "temp_local_dist",
@@ -1229,7 +1229,7 @@
       "domain": "income"
     },
     "f1099r.locality_info.0.locality_name": {
-      "pcKey": "f1099r.form_1099_r.recipient_information.18_name_of_locality",
+      "pcKey": "f1099r.form_1099_r.state_and_local.18_name_of_locality",
       "confidence": "high",
       "note": "From proconnect_manual_2026-10-16 dump",
       "ftusaId": "local_name",
@@ -1245,7 +1245,7 @@
       "domain": "income"
     },
     "f1099r.other_amount": {
-      "pcKey": "f1099r.form_1099_r.recipient_information.8_other_distribution",
+      "pcKey": "f1099r.form_1099_r.state_s_click_on_arrow.8_other_distribution",
       "confidence": "high",
       "note": "From proconnect_manual_2026-10-16 dump",
       "ftusaId": "other_amt",
@@ -1253,7 +1253,7 @@
       "domain": "income"
     },
     "f1099r.other_percentage": {
-      "pcKey": "f1099r.form_1099_r.recipient_information.8_other_distribution_percentage_xxxx_or_1_100",
+      "pcKey": "f1099r.form_1099_r.state_s_click_on_arrow.8_other_distribution_percentage_xxxx_or_1_100",
       "confidence": "medium",
       "transform": "fractionToPercent",
       "note": "PC is .xxxx or 1=100%; confirm FTUSA other_per format",
@@ -1262,7 +1262,7 @@
       "domain": "income"
     },
     "f1099r.payer.address.state": {
-      "pcKey": "f1099r.form_1099_r.payer_information.city_state_zip_code.state",
+      "pcKey": "f1099r.form_1099_r.recipient_information.city_state_zip_code.state",
       "confidence": "medium",
       "note": "Payer street/city/zip rows missing from dump",
       "ftusaId": "pay_state",
@@ -1285,7 +1285,7 @@
       "domain": "income"
     },
     "f1099r.percentage_of_total_distribution": {
-      "pcKey": "f1099r.form_1099_r.recipient_information.9a_total_distribution_percentage_xxxx_or_1_100",
+      "pcKey": "f1099r.form_1099_r.state_s_click_on_arrow.9a_total_distribution_percentage_xxxx_or_1_100",
       "confidence": "medium",
       "transform": "fractionToPercent",
       "note": "PC is .xxxx or 1=100%; confirm FTUSA dist_per format",
@@ -1294,7 +1294,7 @@
       "domain": "income"
     },
     "f1099r.state": {
-      "pcKey": "f1099r.form_1099_r.recipient_information.15_st",
+      "pcKey": "f1099r.form_1099_r.state_and_local.15_st",
       "confidence": "high",
       "note": "From proconnect_manual_2026-10-16 dump",
       "ftusaId": "state_name",
@@ -1302,7 +1302,7 @@
       "domain": "income"
     },
     "f1099r.state_amount": {
-      "pcKey": "f1099r.form_1099_r.recipient_information.16_state_distribution",
+      "pcKey": "f1099r.form_1099_r.state_and_local.16_state_distribution",
       "confidence": "medium",
       "note": "E-file grid; PC fills it from the tax fields, so the input may be blank in dumps",
       "ftusaId": "temp_state_dist",
@@ -1351,7 +1351,7 @@
       "domain": "people"
     },
     "federal_estimated_payment_date": {
-      "pcKey": "estimates_2025.osiedit322_62",
+      "pcKey": "estimates_2025.federal_and_state.2025_estimated_tax.date",
       "confidence": "medium",
       "note": "Q1 Date (positional); blank in PC means due date 4/15",
       "ftusaId": "first_est_date",
@@ -2387,7 +2387,7 @@
       "domain": "deductions"
     },
     "schedule_e.is_foreign_add": {
-      "pcKey": "sch_e.property_information.property_information.region_postal_code_country.country",
+      "pcKey": "sch_e.property_information.foreign.region_postal_code_country.country",
       "confidence": "medium",
       "transform": "nonEmptyToYN",
       "note": "Foreign address if country set",
@@ -2902,7 +2902,7 @@
       "domain": "income"
     },
     "w2.employer.address.city": {
-      "pcKey": "w2.w_2.name_of_in_care_of.city_state_zip_code.city__employer_information",
+      "pcKey": "w2.w_2.employer_information.city_state_zip_code.city",
       "confidence": "high",
       "ftusaId": "emp_city",
       "ftusaScreen": "Wages (Form W-2)",
@@ -2916,7 +2916,7 @@
       "domain": "income"
     },
     "w2.employer.address.zip_code": {
-      "pcKey": "w2.w_2.name_of_in_care_of.city_state_zip_code.zip_code",
+      "pcKey": "w2.w_2.employer_information.city_state_zip_code.zip_code",
       "confidence": "medium",
       "note": "Key says employee section but dumpId sits with employer fields",
       "ftusaId": "emp_zip",
@@ -2957,7 +2957,7 @@
       "domain": "income"
     },
     "w2.is_retirement_plan": {
-      "pcKey": "w2.w_2.employee_information_if.retirement_plan",
+      "pcKey": "w2.w_2.box_13.retirement_plan",
       "confidence": "high",
       "transform": "checkboxToBool",
       "ftusaId": "is_ret_plan_1",
@@ -2965,7 +2965,7 @@
       "domain": "income"
     },
     "w2.is_statutory_employee": {
-      "pcKey": "w2.w_2.employee_information_if.statutory_employee",
+      "pcKey": "w2.w_2.box_13.statutory_employee",
       "confidence": "high",
       "transform": "checkboxToBool",
       "ftusaId": "is_temp_statutory_emp_0",
@@ -2973,7 +2973,7 @@
       "domain": "income"
     },
     "w2.is_third_party_sick_pay": {
-      "pcKey": "w2.w_2.employee_information_if.third_party_sick_pay",
+      "pcKey": "w2.w_2.box_13.third_party_sick_pay",
       "confidence": "high",
       "transform": "checkboxToBool",
       "ftusaId": "is_third_party_sick_2",
@@ -2981,7 +2981,7 @@
       "domain": "income"
     },
     "w2.locality_raw_name": {
-      "pcKey": "w2.w_2.employee_information_if.20_locality_name",
+      "pcKey": "w2.w_2.state_and_local.20_locality_name",
       "confidence": "medium",
       "transform": "selectCode",
       "note": "Free text must match FTUSA locality option",
@@ -2990,14 +2990,14 @@
       "domain": "income"
     },
     "w2.localRows.local_amount": {
-      "pcKey": "w2.w_2.employee_information_if.18_local_wages_tips_etc",
+      "pcKey": "w2.w_2.state_and_local.18_local_wages_tips_etc",
       "confidence": "high",
       "ftusaId": "local_wages_{i}",
       "ftusaScreen": "Wages (Form W-2)",
       "domain": "income"
     },
     "w2.localRows.local_tax_withheld": {
-      "pcKey": "w2.w_2.employee_information_if.19_local_income_tax",
+      "pcKey": "w2.w_2.state_and_local.19_local_income_tax",
       "confidence": "high",
       "ftusaId": "local_tax_{i}",
       "ftusaScreen": "Wages (Form W-2)",
@@ -3046,35 +3046,35 @@
       "domain": "income"
     },
     "w2.stateRows.issuer_state_id_number": {
-      "pcKey": "w2.w_2.employee_information_if.15_employer_s_state_id_number",
+      "pcKey": "w2.w_2.state_and_local.15_employer_s_state_id_number",
       "confidence": "high",
       "ftusaId": "state_emp_id_{i}",
       "ftusaScreen": "Wages (Form W-2)",
       "domain": "income"
     },
     "w2.stateRows.state": {
-      "pcKey": "w2.w_2.employee_information_if.15_st",
+      "pcKey": "w2.w_2.state_and_local.15_st",
       "confidence": "high",
       "ftusaId": "state_name_{i}",
       "ftusaScreen": "Wages (Form W-2)",
       "domain": "income"
     },
     "w2.stateRows.state_amount": {
-      "pcKey": "w2.w_2.employee_information_if.16_state_wages_tips_etc",
+      "pcKey": "w2.w_2.state_and_local.16_state_wages_tips_etc",
       "confidence": "high",
       "ftusaId": "state_wages_{i}",
       "ftusaScreen": "Wages (Form W-2)",
       "domain": "income"
     },
     "w2.stateRows.state_tax_withheld": {
-      "pcKey": "w2.w_2.employee_information_if.17_state_income_tax",
+      "pcKey": "w2.w_2.state_and_local.17_state_income_tax",
       "confidence": "high",
       "ftusaId": "state_tax_{i}",
       "ftusaScreen": "Wages (Form W-2)",
       "domain": "income"
     },
     "w2.temp_local_state_": {
-      "pcKey": "w2.w_2.employee_information_if.15_st",
+      "pcKey": "w2.w_2.state_and_local.15_st",
       "confidence": "medium",
       "note": "Locality state assumed same as box 15 state",
       "ftusaId": "temp_local_state_{i}",
@@ -3089,7 +3089,7 @@
       "domain": "income"
     },
     "w2g.cashier": {
-      "pcKey": "w2g.recipient_information.8_cashier",
+      "pcKey": "w2g.3_type_of_wager.8_cashier",
       "confidence": "high",
       "note": "From proconnect_manual_2026-10-16 dump",
       "ftusaId": "cashier",
@@ -3097,7 +3097,7 @@
       "domain": "income"
     },
     "w2g.date_won": {
-      "pcKey": "w2g.recipient_information.2_date_won",
+      "pcKey": "w2g.w_2g_gambling_winnings.2_date_won",
       "confidence": "high",
       "note": "From proconnect_manual_2026-10-16 dump",
       "ftusaId": "date_won",
@@ -3105,7 +3105,7 @@
       "domain": "income"
     },
     "w2g.first_id": {
-      "pcKey": "w2g.recipient_information.11_first_i_d",
+      "pcKey": "w2g.3_type_of_wager.11_first_i_d",
       "confidence": "high",
       "note": "From proconnect_manual_2026-10-16 dump",
       "ftusaId": "first_id_e",
@@ -3120,7 +3120,7 @@
       "domain": "income"
     },
     "w2g.form_state_or_filing_state": {
-      "pcKey": "w2g.recipient_information.13_state_name",
+      "pcKey": "w2g.3_type_of_wager.13_state_name",
       "confidence": "high",
       "note": "From proconnect_manual_2026-10-16 dump",
       "ftusaId": "state_name",
@@ -3128,7 +3128,7 @@
       "domain": "income"
     },
     "w2g.identical_wagers": {
-      "pcKey": "w2g.recipient_information.7_winnings_from_identical_wagers",
+      "pcKey": "w2g.3_type_of_wager.7_winnings_from_identical_wagers",
       "confidence": "high",
       "note": "From proconnect_manual_2026-10-16 dump",
       "ftusaId": "identical_wagers",
@@ -3136,7 +3136,7 @@
       "domain": "income"
     },
     "w2g.is_corrected": {
-      "pcKey": "w2g.recipient_information.corrected_w_2g",
+      "pcKey": "w2g.w_2g_electronic_filing.corrected_w_2g",
       "confidence": "high",
       "transform": "checkboxToBool",
       "note": "From proconnect_manual_2026-10-16 dump",
@@ -3145,7 +3145,7 @@
       "domain": "income"
     },
     "w2g.issuer_state_id_number": {
-      "pcKey": "w2g.recipient_information.13_payer_s_state_identification_number",
+      "pcKey": "w2g.3_type_of_wager.13_payer_s_state_identification_number",
       "confidence": "high",
       "note": "From proconnect_manual_2026-10-16 dump",
       "ftusaId": "state_payer_id_e",
@@ -3153,7 +3153,7 @@
       "domain": "income"
     },
     "w2g.local_amount": {
-      "pcKey": "w2g.recipient_information.16_local_winnings",
+      "pcKey": "w2g.13_payer_s_state.16_local_winnings",
       "confidence": "high",
       "note": "From proconnect_manual_2026-10-16 dump",
       "ftusaId": "temp_local_winnings",
@@ -3161,7 +3161,7 @@
       "domain": "income"
     },
     "w2g.local_tax_withheld": {
-      "pcKey": "w2g.recipient_information.17_local_income_tax_withheld",
+      "pcKey": "w2g.13_payer_s_state.17_local_income_tax_withheld",
       "confidence": "high",
       "note": "From proconnect_manual_2026-10-16 dump",
       "ftusaId": "local_tax",
@@ -3169,7 +3169,7 @@
       "domain": "income"
     },
     "w2g.locality_name": {
-      "pcKey": "w2g.recipient_information.18_name_of_locality_click_on_arrow_to_select",
+      "pcKey": "w2g.13_payer_s_state.18_name_of_locality_click_on_arrow_to_select",
       "confidence": "medium",
       "transform": "selectCode",
       "note": "PC select display text vs FTUSA free text",
@@ -3186,7 +3186,7 @@
       "domain": "income"
     },
     "w2g.payer.address.city": {
-      "pcKey": "w2g.form_w_2g_gambling.city_state_zip_code.city",
+      "pcKey": "w2g.w_2g_payer_information.city_state_zip_code.city",
       "confidence": "high",
       "note": "From proconnect_manual_2026-10-16 dump",
       "ftusaId": "payer_city",
@@ -3194,7 +3194,7 @@
       "domain": "income"
     },
     "w2g.payer.address.state": {
-      "pcKey": "w2g.form_w_2g_gambling.city_state_zip_code.state",
+      "pcKey": "w2g.w_2g_payer_information.city_state_zip_code.state",
       "confidence": "high",
       "note": "From proconnect_manual_2026-10-16 dump",
       "ftusaId": "payer_state",
@@ -3202,7 +3202,7 @@
       "domain": "income"
     },
     "w2g.payer.address.zip_code": {
-      "pcKey": "w2g.recipient_information.city_state_zip_code.zip_code",
+      "pcKey": "w2g.w_2g_payer_information.city_state_zip_code.zip_code",
       "confidence": "high",
       "note": "From proconnect_manual_2026-10-16 dump",
       "ftusaId": "payer_zip",
@@ -3226,7 +3226,7 @@
       "domain": "income"
     },
     "w2g.payment_window": {
-      "pcKey": "w2g.recipient_information.10_window",
+      "pcKey": "w2g.3_type_of_wager.10_window",
       "confidence": "high",
       "note": "From proconnect_manual_2026-10-16 dump",
       "ftusaId": "payment_window",
@@ -3234,7 +3234,7 @@
       "domain": "income"
     },
     "w2g.race": {
-      "pcKey": "w2g.recipient_information.6_race",
+      "pcKey": "w2g.3_type_of_wager.6_race",
       "confidence": "high",
       "note": "From proconnect_manual_2026-10-16 dump",
       "ftusaId": "race",
@@ -3249,7 +3249,7 @@
       "domain": "income"
     },
     "w2g.second_id": {
-      "pcKey": "w2g.recipient_information.12_second_i_d",
+      "pcKey": "w2g.3_type_of_wager.12_second_i_d",
       "confidence": "high",
       "note": "From proconnect_manual_2026-10-16 dump",
       "ftusaId": "second_id_e",
@@ -3257,7 +3257,7 @@
       "domain": "income"
     },
     "w2g.state_amount": {
-      "pcKey": "w2g.recipient_information.14_state_winnings_if_different",
+      "pcKey": "w2g.13_payer_s_state.14_state_winnings_if_different",
       "confidence": "high",
       "note": "From proconnect_manual_2026-10-16 dump",
       "ftusaId": "temp_state_winnings",
@@ -3272,7 +3272,7 @@
       "domain": "income"
     },
     "w2g.transaction_number": {
-      "pcKey": "w2g.recipient_information.5_transaction",
+      "pcKey": "w2g.3_type_of_wager.5_transaction",
       "confidence": "high",
       "note": "From proconnect_manual_2026-10-16 dump",
       "ftusaId": "transaction_number",
@@ -3280,7 +3280,7 @@
       "domain": "income"
     },
     "w2g.wager_type": {
-      "pcKey": "w2g.recipient_information.3_type_of_wager",
+      "pcKey": "w2g.w_2g_gambling_winnings.3_type_of_wager",
       "confidence": "high",
       "note": "From proconnect_manual_2026-10-16 dump",
       "ftusaId": "wager_type",
@@ -4061,7 +4061,7 @@
             "score": 0.18
           },
           {
-            "pcKey": "f1099r.form_1099_r.recipient_information.11_first_year_of_designated_roth_contributions",
+            "pcKey": "f1099r.form_1099_r.9a_total_distribution.11_first_year_of_designated_roth_contributions",
             "score": 0.18
           },
           {
@@ -4939,6 +4939,10 @@
       {
         "concept": "f1099g.is_sp_other_unemp",
         "reason": "constant by design"
+      },
+      {
+        "concept": "f1099g.f1099g_state",
+        "reason": "FTUSA resolver"
       }
     ],
     "ssa1099": [
@@ -5165,44 +5169,6 @@
     ],
     "schedule_c": [
       {
-        "concept": "schedule_c.balance_sheet.asset_info.inventory.balance.balance_at_start",
-        "ftusaText": "balance_sheet asset_info inventory balance balance_at_start",
-        "reason": "no clear winner",
-        "candidates": [
-          {
-            "pcKey": "sch_c.business_information.change_in_inventory_balance_ma__joint",
-            "score": 0.22
-          },
-          {
-            "pcKey": "sch_c.business_information.other_inventory_method__joint",
-            "score": 0.05
-          },
-          {
-            "pcKey": "sch_c.business_information.change_in_inventory_method__joint",
-            "score": 0.05
-          }
-        ]
-      },
-      {
-        "concept": "schedule_c.balance_sheet.asset_info.inventory.balance.balance_at_end",
-        "ftusaText": "balance_sheet asset_info inventory balance balance_at_end",
-        "reason": "no clear winner",
-        "candidates": [
-          {
-            "pcKey": "sch_c.business_information.change_in_inventory_balance_ma__joint",
-            "score": 0.21
-          },
-          {
-            "pcKey": "sch_c.business_information.other_inventory_method__joint",
-            "score": 0.05
-          },
-          {
-            "pcKey": "sch_c.business_information.change_in_inventory_method__joint",
-            "score": 0.05
-          }
-        ]
-      },
-      {
         "concept": "taxpayer.life_events.sections_used.is_sep_simple_plan_selected",
         "ftusaText": "taxpayer life_events sections_used sep_simple_plan_selected",
         "reason": "no clear winner",
@@ -5279,25 +5245,6 @@
         ]
       },
       {
-        "concept": "schedule_c.income_statement.income.total_statutory_wages",
-        "ftusaText": "income_statement income total_statutory_wages",
-        "reason": "no clear winner",
-        "candidates": [
-          {
-            "pcKey": "sch_c.income_statement.expenses.total_wages",
-            "score": 0.55
-          },
-          {
-            "pcKey": "sch_c.income_statement.total_wages.total_wages.total_wages_3",
-            "score": 0.55
-          },
-          {
-            "pcKey": "sch_c.income_statement.w_2_earnings_as.other_income.other_income_3",
-            "score": 0.45
-          }
-        ]
-      },
-      {
         "concept": "schedule_c.is_tp_sep_adjust",
         "ftusaText": "tp_sep_adjust",
         "reason": "no clear winner",
@@ -5315,14 +5262,6 @@
             "score": -0.03
           }
         ]
-      },
-      {
-        "concept": "schedule_c.qbi_reit_loss_carry",
-        "reason": "not in fields.json"
-      },
-      {
-        "concept": "schedule_c.net_loss_qbi_carry",
-        "reason": "not in fields.json"
       },
       {
         "concept": "schedule_c.is_other_adj",
@@ -5437,39 +5376,7 @@
         "reason": "not in fields.json"
       },
       {
-        "concept": "schedule_c.rent_qbi",
-        "reason": "not in fields.json"
-      },
-      {
-        "concept": "schedule_c.royalty_qbi",
-        "reason": "not in fields.json"
-      },
-      {
-        "concept": "schedule_c.sec_1231_qbi",
-        "reason": "not in fields.json"
-      },
-      {
-        "concept": "schedule_c.other_inc_qbi",
-        "reason": "not in fields.json"
-      },
-      {
-        "concept": "schedule_c.sec_179_ded_qbi",
-        "reason": "not in fields.json"
-      },
-      {
-        "concept": "schedule_c.other_ded_qbi",
-        "reason": "not in fields.json"
-      },
-      {
-        "concept": "schedule_c.temp_qbi_reit_div",
-        "reason": "not in fields.json"
-      },
-      {
         "concept": "schedule_c.prior_179",
-        "reason": "not in fields.json"
-      },
-      {
-        "concept": "schedule_c.qbi_ubia",
         "reason": "not in fields.json"
       },
       {
@@ -5699,10 +5606,6 @@
         "reason": "not in fields.json"
       },
       {
-        "concept": "schedule_c_vehicle.description",
-        "reason": "not in fields.json"
-      },
-      {
         "concept": "schedule_c_vehicle.is_previous_under_50",
         "reason": "not in fields.json"
       },
@@ -5849,7 +5752,7 @@
         ]
       },
       {
-        "concept": "k1_s_corp.first_defined_at_paths",
+        "concept": "k1_s_corp.issuer_name",
         "reason": "FTUSA resolver"
       },
       {
@@ -5968,10 +5871,10 @@
       },
       {
         "concept": "k1_partnership.name",
-        "reason": "not in fields.json (same input as k1_partnership.first_defined_at_paths)"
+        "reason": "not in fields.json (same input as k1_partnership.issuer_name)"
       },
       {
-        "concept": "k1_partnership.first_defined_at_paths",
+        "concept": "k1_partnership.issuer_name",
         "reason": "FTUSA resolver"
       },
       {
@@ -6502,15 +6405,15 @@
         "reason": "no clear winner",
         "candidates": [
           {
-            "pcKey": "f2441_providers.details_care_providers.city_state_zip_code.state",
+            "pcKey": "f2441_providers.street_address.city_state_zip_code.state",
             "score": 0.33
           },
           {
-            "pcKey": "f2441_providers.persons_or.city_state_zip_code.zip_code",
+            "pcKey": "f2441_providers.street_address.city_state_zip_code.zip_code",
             "score": 0.33
           },
           {
-            "pcKey": "f2441_providers.name.city_state_zip_code.city",
+            "pcKey": "f2441_providers.street_address.city_state_zip_code.city",
             "score": 0.25
           }
         ]
@@ -6910,7 +6813,7 @@
             "score": 0.3
           },
           {
-            "pcKey": "f8283_b.foreign.first_name",
+            "pcKey": "f8283_b.part_iv_appraiser.first_name",
             "score": 0.3
           }
         ]
@@ -6925,7 +6828,7 @@
             "score": 0.97
           },
           {
-            "pcKey": "f8283_b.foreign.street_address",
+            "pcKey": "f8283_b.part_iv_appraiser.street_address",
             "score": 0.97
           },
           {
@@ -6944,7 +6847,7 @@
             "score": 0.52
           },
           {
-            "pcKey": "f8283_b.foreign.street_address",
+            "pcKey": "f8283_b.part_iv_appraiser.street_address",
             "score": 0.52
           },
           {
@@ -6963,7 +6866,7 @@
             "score": 0.55
           },
           {
-            "pcKey": "f8283_b.foreign.street_address",
+            "pcKey": "f8283_b.part_iv_appraiser.street_address",
             "score": 0.55
           },
           {
@@ -6978,7 +6881,7 @@
         "reason": "no clear winner",
         "candidates": [
           {
-            "pcKey": "f8283_donee.state_zip_code.state__noncash_contributions",
+            "pcKey": "f8283_donee.donee.state_zip_code.state",
             "score": 0.57
           },
           {
@@ -6986,7 +6889,7 @@
             "score": 0.57
           },
           {
-            "pcKey": "f8283_b.deduction_claimed_in.state_zip_code.state__organization_if",
+            "pcKey": "f8283_b.organization_if.state_zip_code.state",
             "score": 0.57
           }
         ]

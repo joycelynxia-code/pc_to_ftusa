@@ -7,12 +7,13 @@
 //   node mapping/match-pc-ftusa.js [--repeat k1_s_corp ...] [--dry-run]
 
 import { readFile, writeFile } from "node:fs/promises";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { fieldConcept, seedScreenRepeats } from "../ftusa/concept.js";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT = join(HERE, "pc-ftusa-matches.json");
+const FIELDS_PATH = join(resolve(process.env.FTUSA_DIR ?? join(HERE, "..", "..", "ftusa_automation")), "mapping", "fields.json");
 
 // FTUSA repeat -> PC dictionary forms that hold the same items.
 export const FORM_PAIRS = {
@@ -263,8 +264,8 @@ async function main() {
   const dryRun = argv.includes("--dry-run");
   const only = argv.flatMap((a, i) => (argv[i - 1] === "--repeat" ? [a] : []));
   const [pcDict, ftusaDict, bindings, existing, fieldsJson] = await Promise.all(
-    ["pc-federal-dictionary.json", "../ftusa/ftusa-dictionary.json", "bindings.json", "pc-ftusa-matches.json", "../ftusa/fields.json"].map(async (p) =>
-      JSON.parse(await readFile(join(HERE, p), "utf8"))
+    ["pc-federal-dictionary.json", "../ftusa/ftusa-dictionary.json", "bindings.json", "pc-ftusa-matches.json", FIELDS_PATH].map(async (p) =>
+      JSON.parse(await readFile(resolve(HERE, p), "utf8"))
     )
   );
   const sources = conceptSources(fieldsJson);

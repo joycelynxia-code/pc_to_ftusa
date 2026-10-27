@@ -79,6 +79,10 @@
         "OSIEdit19-141": { "to": "payer" },
         "OSIEdit10-139-taxid": { "to": "payer_tin" },
         "OSIEdit10-139-taxid_choice": { "to": "payer_tin_type" },
+        "OSIEdit4-129": { "to": "payer_address.street" },
+        "OSIEdit31-173": { "to": "payer_address.city" },
+        "OSIEdit32-175-176": { "to": "payer_address.state" },
+        "OSIEdit33-178": { "to": "payer_address.zip" },
         "OSIEdit121-313-314": { "to": "sch_c_activity", "decode": "code" },
         "field-OSIText56-347-402-403": { "to": "box3_other_income", "decode": "money" }
       }

@@ -7,16 +7,28 @@
  * (.flex-fill.column-direction.scrollable-content) to a JSON file.
  *
  * Prefers Details screens over Quick Entry grids. A Quick Entry screen is
- * dumped, then the title-bar "Details" icon (or, failing that, a row's
- * "Details" button) opens the Details view; from there it never goes
- * back. On a Details screen, for each chunk-bar section (e.g. Sch C
- * "Business Information", "Income Statement") it clicks through every entry
- * tab in `.tab-tabslist` (one tab per form/business) and dumps each, then
- * clicks the next section.
+ * dumped, then the title-bar hamburger (aria-label="Details",
+ * QuickEntry-title-composite-*-View-Icon-icon-control) switches to Details
+ * before any chunk/tab/header-link walk. A header link can return to Quick
+ * Entry; the walk keeps the current row index and clicks that grid's
+ * Details button on the next row. When Details tabs do not distinguish
+ * Quick Entry rows (same truncated tab for two 1099-DIV payers), it
+ * returns to the grid and opens the next row's Details. On a Details
+ * screen, for each entry it dumps every chunk-bar section and the header
+ * zero-prefix link. Entry tabs (payer / dependent names) are not walked
+ * again as chunks. After the last chunk of a tab it clicks the first
+ * chunk again, then the next entry. The blank "Add" tab is skipped.
+ *
+ * Before each dump it opens field-level `.pro-input-zero-return` toggles
+ * (hidden inputs). The header `.pro-input-zero-return` zero-prefix link
+ * (upper-right, e.g. "General Information") is only clicked after the
+ * screen is in Details — never from Quick Entry. After every chunk and tab
+ * is walked, the header link is clicked once (same as Schedule D/4797).
+ * Leftover "Back to …" links are followed after the Details walk.
  *
  * Read-only by design: it clicks left-nav items, Quick Entry "Details"
- * buttons, Details entry tabs and chunk-bar sections, and never types into
- * fields or presses any other button.
+ * buttons, zero-return toggles, Details entry tabs and chunk-bar sections,
+ * and never types into fields or presses any other button.
  *
  * Setup:
  *   npm i -D playwright
@@ -29,11 +41,15 @@
  *   node proconnect-dump.js --manual            # you navigate; Enter dumps the screen showing
  *   node proconnect-dump.js --manual --out ./output/proconnect_dump_X.json   # add/replace screens in an existing dump
  *   node proconnect-dump.js --april-id <id>     # the client's April ID (otherwise asked per return)
+ *   node proconnect-dump.js --section "State & Local"   # only that sidebar group (expands it)
+ *   node proconnect-dump.js --section "State & Local" --from "MA Income"  # start at that item (inclusive)
  *
  * Manual mode never clicks on its own except for "w" (walk the showing
- * Details screen's sections and entry tabs). Each record gets the same key and
- * path a full scrape would give it, read from the left-nav item you last
- * clicked, so extract-pc-dump.js and build-pc-dictionary.js treat it the same.
+ * Details screen's sections and entry tabs) and "s" (walk every left-nav
+ * item under a sidebar group such as State & Local). Each record gets the
+ * same key and path a full scrape would give it, read from the left-nav item
+ * you last clicked, so extract-pc-dump.js and build-pc-dictionary.js treat it
+ * the same.
  *
  * While it runs: the "Pause scraper" button (or p + Enter) pauses/resumes;
  * Ctrl-C stops the current scrape; q or Ctrl-C twice leaves Nightly open
@@ -70,10 +86,11 @@ const CONFIG = {
   navGroupSelector: 'li, [role="treeitem"]',
   // Loading indicators to wait out after each click.
   busySelector: '[aria-busy="true"], .spinner, .loading-spinner, [class*="Spinner"]',
-  navigationTimeoutMs: 15000,
-  maxWaitForChangeMs: 5000,
-  stableWindowMs: 600,
-  delayBetweenScreensMs: 200,
+  navigationTimeoutMs: 20000,
+  maxWaitForChangeMs: 8000,
+  stableWindowMs: 900,
+  postClickPauseMs: 450,
+  delayBetweenScreensMs: 150,
   maxItems: 1500, // safety cap on clicks
   // Per-row "Details" control on Quick Entry grids. The clickable node is often
   // id "...-idx-N-button"; labels are "...-label-idx-N" and are not matched.
@@ -87,19 +104,51 @@ const CONFIG = {
   // Inner label of an entry tab; clicked instead of the tab's center, which
   // can land on the tab's own action buttons.
   detailTabLabelSelector: '[data-testid$="-proActionTab-label"]',
-  // Quick Entry title-bar toggle (hamburger) that switches the grid to Details.
-  // e.g. <button aria-label="Details" data-testid="QuickEntry-title-composite-1-View-Icon-icon-control">
-  detailsViewToggleSelector:
-    'button[aria-label="Details"][data-testid$="-View-Icon-icon-control"], [data-testid^="QuickEntry-title-composite-"][data-testid$="-View-Icon-icon-control"]',
+  // Quick Entry title-bar hamburger. Click this — not a row Details button —
+  // to leave the grid before walking tabs/chunks/header links.
+  detailsViewToggleSelectors: [
+    'button[aria-label="Details"][data-testid="QuickEntry-title-composite-1-View-Icon-icon-control"]',
+    'button[aria-label="Details"][data-testid$="-View-Icon-icon-control"]',
+    'button[data-testid="QuickEntry-title-composite-1-View-Icon-icon-control"]',
+    '[data-testid^="QuickEntry-title-composite-"][data-testid$="-View-Icon-icon-control"]',
+  ],
+  // Opposite of the Details hamburger — used to reopen the grid so the next
+  // Quick Entry row can be opened when Details tabs don't distinguish rows.
+  quickEntryViewToggleSelectors: [
+    'button[aria-label="Quick Entry"][data-testid="QuickEntry-title-composite-1-List-Icon-icon-control"]',
+    'button[aria-label="Quick Entry"][data-testid$="-List-Icon-icon-control"]',
+    'button[aria-label="Quick Entry"]',
+    '[data-testid^="QuickEntry-title-composite-"][data-testid$="-List-Icon-icon-control"]',
+  ],
   // Chunk buttons whose section has data carry this span; others are skipped.
   applicableChunkSelector: '.applicable-chunk',
-  chunkItemSelector: '.chunk-bar-item, .applicable-chunk, li.nav-item, [class*="chunk-bar-item"]',
+  chunkItemSelector: '.chunk-bar-item, .applicable-chunk, .chunk-bar-container li.nav-item, [class*="chunk-bar-item"], [class*="ChunkBar"], [data-testid*="chunk-bar"], [data-testid*="ChunkBar"], ids-tab',
   // Walk every chunk-bar button, not only the ones marked applicable (empty sections still list their inputs).
   allChunks: true,
+  // Player-v2 often leaves .chunk-bar-container as an empty <ul> and paints the
+  // section buttons beside it. These labels are still chunks when that happens.
+  chunkLabelPattern: '^(Info|Lines \\d+-\\d+|State & Local|Basis|At-Risk|Passive C\\/O|QBI|Less Common Scenarios|Business Information|Income Statement|Federal & State|General Information)$',
   viewAllText: 'View All',
   // Section switcher at the top of some Details screens, e.g. Sch C's
   // "Business Information" / "Income Statement"; each shows different fields.
   chunkBarSelector: '.chunk-bar-container',
+  // Link/button that reveals a screen's hidden inputs (and sometimes its tabs / chunk bar).
+  zeroReturnSelector: '.pro-input-zero-return',
+  zeroReturnLinkSelector: '[data-testid="zero-prefix-button"], [data-testid*="zero-prefix-button"]',
+  // Intuit footer / privacy chrome reused the same Link + zero-prefix-button widget.
+  chromeLinkPattern: '^(Legal|Privacy|Security|Your Privacy Choices|Terms(?: of (?:Use|Service))?|Cookie(?:s| Settings)?)$',
+  maxZeroReturnClicks: 20,
+  zeroReturnRevealMs: 15000,
+  // Input-addon count badge (e.g. "3") beside a field; clicking it opens that field's itemized
+  // breakdown (multistate W-2 wages by source, …). Only badges showing a count are clicked.
+  addonButtonSelector: '[class*="Input-addon"] [data-testid$="-icon-control"]',
+  maxAddonClicks: 40,
+  addonRevealMs: 7500,
+  // PC's breakdown opens in data-testid="stacked-modal" (clicks_2026-10-26T13-05-11-259Z.json).
+  dialogSelector: '[data-testid="stacked-modal"], [role="dialog"], [aria-modal="true"]',
+  dialogCloseNames: ['cancel', 'close', 'done', 'x', '×'],
+  // The breakdown modal has only OK (expDetView-action1); with nothing typed it just closes.
+  dialogOkSelector: '[data-testid="expDetView-action1-button"], #expDetView-action1',
 };
 
 // ---------------------------------------------------------------------------
@@ -117,6 +166,42 @@ const OUT = outIdx >= 0 && args[outIdx + 1]
 // The client's April ID names the run folder downstream (runs/<aprilId>/, audit-pc.csv).
 const aprilIdx = args.findIndex((a) => a === '--april-id' || a.startsWith('--april-id='));
 const APRIL_ID_ARG = aprilIdx < 0 ? null : (args[aprilIdx].split('=')[1] || args[aprilIdx + 1] || null);
+const sectionIdx = args.findIndex((a) => a === '--section' || a.startsWith('--section='));
+const SECTION_ARG = sectionIdx < 0 ? null : (args[sectionIdx].split('=')[1] || args[sectionIdx + 1] || null);
+const fromIdx = args.findIndex((a) => a === '--from' || a.startsWith('--from='));
+const FROM_ARG = fromIdx < 0 ? null : (args[fromIdx].split('=')[1] || args[fromIdx + 1] || null);
+
+// Collapsible left-nav groups. Children often mount as siblings after expand,
+// so path[] may not include the group name — walk by expand-delta + position.
+const NAV_SECTIONS = new Set([
+  'Income', 'Deductions', 'Credits', 'Taxes', 'Other', 'State & Local',
+  'Miscellaneous Forms', 'Payments, Penalties & Extensions',
+]);
+
+function normSection(s) {
+  return String(s ?? '').toLowerCase().replace(/\s*&\s*/g, ' and ').replace(/\s+/g, ' ').trim();
+}
+
+function matchesSection(item, name) {
+  const want = normSection(name);
+  if (!want) return false;
+  return [item.label, item.key, ...(item.path ?? [])].some((s) => normSection(s) === want);
+}
+
+function matchesNavLabel(item, name) {
+  const want = normSection(name);
+  if (!want) return false;
+  const label = normSection(item.label);
+  const key = normSection(item.key);
+  return label === want || key === want || label.startsWith(want) || key.startsWith(want);
+}
+
+function isNavSection(item) {
+  // Level 0 = General / Income / State & Local / federal Other.
+  // Level 1 = child groups under those (State & Local > Other, > Income, …).
+  if (item.level != null) return item.level === 0;
+  return NAV_SECTIONS.has(item.label) || (item.path?.length === 1 && NAV_SECTIONS.has(item.path[0]));
+}
 
 // ---------------------------------------------------------------------------
 // Terminal: one readline for the whole run. A line answers a pending prompt;
@@ -296,14 +381,23 @@ async function collectNavItems(navFrame) {
       const nth = (seen.get(base) || 0) + 1;
       seen.set(base, nth);
 
-      const expanded =
-        el.getAttribute('aria-expanded') ??
-        el.closest(cfg.navGroupSelector)?.getAttribute('aria-expanded') ??
-        null;
+      const levelMatch = String(el.className || '').match(/leftnav-level-(\d+)/i);
+      const level = levelMatch ? Number(levelMatch[1]) : null;
+      const icon = el.querySelector('[class*="leftnav-expandable-icon"], [data-automation-id$="-collapsed"], [data-automation-id$="-expanded"]');
+      const iconAuto = icon?.getAttribute('data-automation-id') || '';
+      const iconText = `${icon?.textContent || ''} ${el.textContent || ''}`;
+      let expanded = el.getAttribute('aria-expanded');
+      if (expanded == null && (el.classList.contains('leftnav-expandable') || icon)) {
+        if (/-collapsed/i.test(iconAuto) || /chevron right/i.test(iconText)) expanded = 'false';
+        else if (/-expanded/i.test(iconAuto) || /chevron down/i.test(iconText)) expanded = 'true';
+      }
+      if (expanded == null) {
+        expanded = el.closest(cfg.navGroupSelector)?.getAttribute('aria-expanded') ?? null;
+      }
 
       const idx = items.length;
       el.setAttribute('data-pcx-idx', String(idx));
-      items.push({ idx, label, path: pathArr, key: nth > 1 ? `${base} #${nth}` : base, expanded });
+      items.push({ idx, label, path: pathArr, key: nth > 1 ? `${base} #${nth}` : base, expanded, level });
     }
     return items;
   }, CONFIG);
@@ -340,7 +434,6 @@ async function waitForContentChange(page, before) {
 }
 
 async function waitForSettled(page) {
-  await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});
   const deadline = Date.now() + CONFIG.navigationTimeoutMs;
   let last = null;
   let stableSince = Date.now();
@@ -623,6 +716,32 @@ function screenView(title) {
   return null;
 }
 
+async function currentScreenView(page) {
+  const title = await detailsHeading(page);
+  const fromTitle = screenView(title);
+  if (fromTitle) return fromTitle;
+  const frame = await findFrame(page, CONFIG.contentSelector, 800);
+  const qeRows = frame
+    ? await frame.evaluate((sel) => {
+        const root = document.querySelector(sel);
+        return root ? root.querySelectorAll('[id^="QuickEntry-row-action1-idx-"]').length : 0;
+      }, CONFIG.contentSelector).catch(() => 0)
+    : 0;
+  return qeRows > 0 ? 'quick-entry' : null;
+}
+
+async function waitForDetailsView(page, timeoutMs = CONFIG.navigationTimeoutMs) {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    if (await currentScreenView(page) === 'details') {
+      await waitForSettled(page);
+      return (await currentScreenView(page)) === 'details';
+    }
+    await page.waitForTimeout(200);
+  }
+  return (await currentScreenView(page)) === 'details';
+}
+
 // Rows on the current Quick Entry grid that have a Details button and hold
 // data. The grid always ends in a blank row for adding a new entry; checkboxes
 // don't count as data since flag columns (e.g. SPOUSE) can be pre-set.
@@ -650,32 +769,461 @@ async function quickEntryRows(frame) {
   }, CONFIG);
 }
 
-// A normal click first; if it times out (an overlay, toast or dialog over the page takes the
-// pointer), log why and click the element through the DOM instead.
-async function robustClick(locator, what = 'element') {
-  // Tagged nav items overlap each other (and a group's box covers its children), so a
-  // pointer click at center hits a sibling. Always dispatch on the tagged node itself.
-  if (await locator.evaluate((el) => el.hasAttribute('data-pcx-idx') || !!el.querySelector('[data-pcx-idx]')).catch(() => false)) {
-    await locator.evaluate((el) => el.click(), undefined, { timeout: 5000 });
-    return;
+async function listQuickEntryRows(page) {
+  const frame = await findFrame(page, CONFIG.quickEntryDetailsSelector, 2000)
+    || await findFrame(page, CONFIG.contentSelector, 1500);
+  if (!frame) return [];
+  const rows = await quickEntryRows(frame).catch(() => []);
+  return rows.filter((r) => r.hasData).sort((a, b) => a.row - b.row);
+}
+
+async function waitForQuickEntryView(page, timeoutMs = CONFIG.navigationTimeoutMs) {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    if (await currentScreenView(page) === 'quick-entry') {
+      await waitForSettled(page);
+      return (await currentScreenView(page)) === 'quick-entry';
+    }
+    await page.waitForTimeout(200);
   }
-  try {
-    await locator.click({ timeout: 5000 });
-  } catch (err) {
-    const why = String(err.message || err).split('\n').map((l) => l.trim())
-      .find((l) => /intercepts pointer events|not visible|not enabled|not stable|outside of the viewport|detached/i.test(l));
-    console.warn(`  ! click on ${what} timed out${why ? ` (${why})` : ''} — clicking through the DOM`);
-    await locator.evaluate((el) => el.click(), undefined, { timeout: 5000 });
+  return (await currentScreenView(page)) === 'quick-entry';
+}
+
+// Row-level Details on the Quick Entry grid (not the title-bar hamburger).
+async function openQuickEntryRowByIndex(page, index) {
+  if (!(await waitForQuickEntryView(page, 4000))) return false;
+  const rows = await listQuickEntryRows(page);
+  const row = rows.find((r) => r.row === index) || rows[index];
+  if (!row) {
+    console.warn(`  ! Quick Entry row ${index + 1} not found (${rows.length} data row(s))`);
+    return false;
   }
+  const frame = await findFrame(page, CONFIG.quickEntryDetailsSelector, 2000)
+    || await findFrame(page, CONFIG.contentSelector, 1500);
+  if (!frame) return false;
+  console.log(`  → Quick Entry: Details on row ${row.row + 1}/${rows.length}`);
+  const clicked = await frame.evaluate((id) => {
+    const el = document.querySelector(`[id="${id}"], [data-testid="${id}"]`);
+    if (!el) return false;
+    el.scrollIntoView({ block: 'center', inline: 'nearest' });
+    el.click();
+    return true;
+  }, row.id).catch(() => false);
+  if (!clicked) {
+    console.warn(`  ! Quick Entry Details button missing for row ${row.row + 1}`);
+    return false;
+  }
+  await page.waitForTimeout(CONFIG.postClickPauseMs);
+  await waitForSettled(page);
+  return waitForDetailsView(page);
+}
+
+// Native click: a pointer click at center is intercepted by the request-bar /
+// collection-header overlays (~5s timeout each time) and also hits the wrong
+// sibling on overlapping nav items.
+async function robustClick(locator) {
+  await locator.evaluate((el) => el.click(), undefined, { timeout: 3000 });
 }
 
 async function clickAndSettle(page, locator) {
   const before = await contentSignature(await findFrame(page, CONFIG.contentSelector, 1000));
   await locator.scrollIntoViewIfNeeded({ timeout: 5000 });
   await robustClick(locator);
+  await page.waitForTimeout(CONFIG.postClickPauseMs);
   const changed = await waitForContentChange(page, before);
   const settled = await waitForSettled(page);
   return { changed, settled };
+}
+
+// ---------------------------------------------------------------------------
+// Zero-return toggles (.pro-input-zero-return)
+// ---------------------------------------------------------------------------
+
+async function visibleControlCount(frame) {
+  return frame.evaluate((sel) => {
+    const root = document.querySelector(sel);
+    if (!root) return 0;
+    return Array.from(root.querySelectorAll('input, select, textarea')).filter((e) => {
+      const r = e.getBoundingClientRect();
+      return r.width > 0 && r.height > 0;
+    }).length;
+  }, CONFIG.contentSelector).catch(() => 0);
+}
+
+async function screenShape(page) {
+  const frame = await findFrame(page, CONFIG.contentSelector, 400);
+  const tabs = frame ? await detailTabs(frame).catch(() => []) : [];
+  let chunks = frame ? await chunkButtons(frame).catch(() => []) : [];
+  if (!chunks.length) {
+    for (const f of page.frames()) {
+      chunks = await chunkButtons(f).catch(() => []);
+      if (chunks.length) break;
+    }
+  }
+  return {
+    frame,
+    sig: await contentSignature(frame),
+    controls: frame ? await visibleControlCount(frame) : 0,
+    tabs: tabs.map((t) => t.label),
+    chunks: chunks.map((c) => c.label),
+  };
+}
+
+async function detailsHeading(page) {
+  for (const frame of page.frames()) {
+    const t = await frame.evaluate((sel) => {
+      const root = document.querySelector(sel);
+      if (!root) return '';
+      const h = root.querySelector('h1, h2, h3, h4, h5, h6, [role="heading"], legend');
+      return (h?.innerText || '').replace(/\s+/g, ' ').trim();
+    }, CONFIG.contentSelector).catch(() => '');
+    if (t) return t;
+  }
+  return '';
+}
+
+async function waitForZeroReturnReveal(page, before) {
+  const startTitle = await detailsHeading(page);
+  const deadline = Date.now() + CONFIG.zeroReturnRevealMs;
+  let logged = false;
+  while (Date.now() < deadline) {
+    await page.waitForTimeout(300);
+    const title = await detailsHeading(page);
+    const now = await screenShape(page);
+    const openedDetails = /^details:/i.test(title) && title !== startTitle;
+    const moreFields = now.controls > before.controls;
+    const moreTabs = now.tabs.length > before.tabs.length;
+    if (openedDetails || moreFields || moreTabs) {
+      if (!logged) {
+        logged = true;
+        console.log(`      revealed "${title || 'fields'}" (${before.controls} → ${now.controls} inputs)`);
+      }
+      await waitForSettled(page);
+      const settledTitle = await detailsHeading(page);
+      if (/^details:/i.test(settledTitle) || (await screenShape(page)).controls > before.controls) {
+        return { ...now, title: settledTitle };
+      }
+    }
+  }
+  return null;
+}
+
+// Tags the clickable inside each zero-return block with data-pcx-zr.
+// nav: a Link / "Back to …" / zero-prefix control that switches the pane
+// after the current tabs/chunks are done (not a same-screen show/hide toggle).
+async function zeroReturnToggles(frame) {
+  return frame.evaluate((cfg) => {
+    const clean = (s) => (s || '').replace(/\s+/g, ' ').trim();
+    const isVisible = (e) => {
+      if (!e) return false;
+      const r = e.getBoundingClientRect();
+      const s = getComputedStyle(e);
+      return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none';
+    };
+    const chromeRe = new RegExp(cfg.chromeLinkPattern, 'i');
+    const isNavBtn = (btn, text) => {
+      const testid = btn.getAttribute('data-testid') || '';
+      return testid.includes('zero-prefix-button') || /^back to /i.test(text);
+    };
+    const deepQuery = (root, sel) => {
+      const out = [];
+      const visit = (node) => {
+        if (!node?.querySelectorAll) return;
+        out.push(...node.querySelectorAll(sel));
+        for (const el of node.querySelectorAll('*')) if (el.shadowRoot) visit(el.shadowRoot);
+      };
+      visit(root);
+      return out;
+    };
+    document.querySelectorAll('[data-pcx-zr]').forEach((e) => e.removeAttribute('data-pcx-zr'));
+    const seen = {};
+    const root = document.querySelector(cfg.contentSelector) || document;
+    const rootBox = root.getBoundingClientRect?.() || { top: 0, height: innerHeight };
+    const inFormHeader = (btn) => {
+      const y = btn.getBoundingClientRect().top;
+      return y >= rootBox.top - 8 && y <= rootBox.top + Math.min(220, Math.max(120, rootBox.height * 0.25));
+    };
+    const blocks = deepQuery(root, cfg.zeroReturnSelector);
+    const loose = deepQuery(root, cfg.zeroReturnLinkSelector)
+      .filter((el) => !blocks.some((b) => b.contains(el)));
+    return [...blocks, ...loose].map((block, idx) => {
+      const btn = block.matches?.('button, a, [role="button"], [role="link"]') && isVisible(block)
+        ? block
+        : (deepQuery(block, 'button, a, [role="button"], [role="link"]').find(isVisible) || (isVisible(block) ? block : null));
+      if (!btn) return null;
+      const text = clean(btn.innerText || btn.textContent) || clean(block.innerText);
+      if (!text || chromeRe.test(text)) return null;
+      const testid = btn.getAttribute('data-testid') || '';
+      const isZeroPrefix = testid.includes('zero-prefix-button');
+      const inZeroWrap = !!(block.closest?.('.pro-input-zero-return') || block.matches?.('.pro-input-zero-return'));
+      const inStickyHeader = !!(btn.closest?.('[class*="stickyHeader"], [class*="sticky-header"], [class*="view-header"]'));
+      // Header .pro-input-zero-return + zero-prefix-button is a pane switch
+      // (e.g. "General Information"). Field-row toggles stay expand-only.
+      const headerNav = isZeroPrefix && (inFormHeader(btn) || inStickyHeader);
+      const nav = headerNav || (/^back to /i.test(text) && !inZeroWrap) || (isNavBtn(btn, text) && !inZeroWrap && inFormHeader(btn));
+      if (nav && !headerNav && !inFormHeader(btn) && !/^back to /i.test(text)) return null;
+      btn.setAttribute('data-pcx-zr', String(idx));
+      seen[text] = (seen[text] || 0) + 1;
+      return { idx, key: `${text}#${seen[text]}`, text, nav, testid: btn.getAttribute('data-testid') || '' };
+    }).filter(Boolean);
+  }, CONFIG).catch(() => []);
+}
+
+async function zeroReturnLinksOnPage(page) {
+  const out = [];
+  for (const frame of page.frames()) {
+    const items = await zeroReturnToggles(frame).catch(() => []);
+    for (const t of items) out.push({ ...t, frame });
+  }
+  return out;
+}
+
+async function clickZeroReturnLink(page, link) {
+  // One native click on the tagged button — the same path as left-nav items.
+  // A pointer retry (or a second click) closes the Details pane this opens.
+  return link.frame.evaluate((idx) => {
+    const el = document.querySelector(`[data-pcx-zr="${idx}"]`);
+    if (!el) return false;
+    el.scrollIntoView({ block: 'center', inline: 'nearest' });
+    el.click();
+    return true;
+  }, link.idx).catch(() => false);
+}
+
+// Clicks every zero-return toggle on the showing screen once so the fields it
+// reveals get dumped. A toggle that was already open hides fields when clicked,
+// so that click is undone. Returns the labels of the toggles left open.
+async function expandZeroReturn(page) {
+  const tried = new Set();
+  const opened = [];
+  for (let n = 0; n < CONFIG.maxZeroReturnClicks; n++) {
+    await waitIfPaused(page);
+    const frame = await findFrame(page, CONFIG.zeroReturnSelector, 300);
+    if (!frame) break;
+    const toggle = (await zeroReturnToggles(frame)).find((t) => !t.nav && !tried.has(t.key));
+    if (!toggle) break;
+    tried.add(toggle.key);
+    const loc = frame.locator(`[data-pcx-zr="${toggle.idx}"]`);
+    const before = await visibleControlCount(frame);
+    await clickAndSettle(page, loc);
+    const after = await visibleControlCount(frame);
+    if (after < before) {
+      const again = (await zeroReturnToggles(frame)).find((t) => t.key === toggle.key);
+      if (again) await clickAndSettle(page, frame.locator(`[data-pcx-zr="${again.idx}"]`));
+      continue;
+    }
+    opened.push(toggle.key);
+    console.log(`      opened zero-return "${toggle.key}" (${before} → ${after} inputs)`);
+  }
+  return opened;
+}
+
+// ---------------------------------------------------------------------------
+// Input-addon breakdowns (count badge beside a field)
+// ---------------------------------------------------------------------------
+
+// Tags each addon badge that shows a count with data-pcx-addon; returns { idx, fieldId, count }.
+async function addonBadges(frame) {
+  return frame.evaluate((cfg) => {
+    const root = document.querySelector(cfg.contentSelector);
+    if (!root) return [];
+    root.querySelectorAll('[data-pcx-addon]').forEach((e) => e.removeAttribute('data-pcx-addon'));
+    return Array.from(root.querySelectorAll(cfg.addonButtonSelector)).map((btn, idx) => {
+      const r = btn.getBoundingClientRect();
+      if (!(r.width > 0 && r.height > 0)) return null;
+      const count = Number((btn.innerText || '').trim());
+      if (!Number.isInteger(count) || count < 1) return null;
+      btn.setAttribute('data-pcx-addon', String(idx));
+      const fieldId = (btn.getAttribute('data-testid') || '').replace(/-icon-control$/, '');
+      return { idx, fieldId, count };
+    }).filter(Boolean);
+  }, CONFIG).catch(() => []);
+}
+
+// Marks every visible control and dialog on every frame, so a later snapshot can tell what a click revealed.
+async function markRevealBaseline(page) {
+  for (const frame of page.frames()) {
+    await frame.evaluate((cfg) => {
+      for (const e of document.querySelectorAll(`input, select, textarea, ${cfg.dialogSelector}`)) {
+        const r = e.getBoundingClientRect();
+        // Hidden inputs already in the DOM are what an inline breakdown reveals, so leave them unmarked.
+        if (r.width > 0 && r.height > 0) e.setAttribute('data-pcx-pre', '1');
+        else e.removeAttribute('data-pcx-pre');
+      }
+    }, CONFIG).catch(() => {});
+  }
+}
+
+// What appeared after the badge click: an open dialog (modal breakdown) and/or new visible controls (inline).
+async function revealedDetail(page) {
+  const out = { dialogs: [], inputs: [], rawText: '', debug: [] };
+  for (const frame of page.frames()) {
+    const part = await frame.evaluate((cfg) => {
+      const clean = (s) => (s || '').replace(/\s+/g, ' ').trim();
+      const visible = (e) => {
+        const r = e.getBoundingClientRect();
+        const s = getComputedStyle(e);
+        return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none';
+      };
+      // Modal wrappers (stacked-modal) can be 0×0 around fixed-position content, so look inside.
+      const visibleDeep = (e) => visible(e) || Array.from(e.querySelectorAll('*')).some(visible);
+      const labelOf = (e) => clean(
+        (e.id && document.querySelector(`label[for="${CSS.escape(e.id)}"]`)?.innerText) ||
+        e.getAttribute('aria-label') || e.closest('label')?.innerText || ''
+      );
+      const ctlValue = (ctl) => (ctl.tagName === 'SELECT' ? ctl.options[ctl.selectedIndex]?.text ?? ctl.value : ctl.value);
+      const rowOf = (e) => {
+        const row = e.closest('tr, [role="row"], [class*="Row"], [class*="row"]');
+        if (!row) return null;
+        const cells = Array.from(row.querySelectorAll('td, th, [role="cell"], [role="gridcell"], [role="columnheader"]'));
+        // Div-built grids have no cell elements; fall back to the row's controls in order.
+        if (!cells.length) return Array.from(row.querySelectorAll('input, select, textarea')).map(ctlValue);
+        return cells.map((c) => {
+          const ctl = c.querySelector('input, select, textarea');
+          return ctl ? ctlValue(ctl) : clean(c.innerText);
+        });
+      };
+      const describe = (e) => ({
+        id: e.id || null,
+        testid: e.getAttribute('data-testid') || null,
+        tag: e.tagName.toLowerCase(),
+        type: (e.type || '').toLowerCase(),
+        label: labelOf(e),
+        value: e.tagName === 'SELECT' ? e.value : e.value ?? null,
+        displayValue: e.tagName === 'SELECT' ? e.options[e.selectedIndex]?.text ?? null : undefined,
+        checked: e.type === 'checkbox' || e.type === 'radio' ? e.checked : undefined,
+        row: rowOf(e),
+      });
+      const okHosts = Array.from(document.querySelectorAll(cfg.dialogOkSelector)).filter(visible)
+        .map((b) => b.closest(cfg.dialogSelector) ?? b.closest('[class*="odal"]') ?? b.parentElement?.parentElement);
+      const open = [...new Set([
+        ...Array.from(document.querySelectorAll(cfg.dialogSelector)).filter((d) => !d.hasAttribute('data-pcx-pre') && visibleDeep(d)),
+        ...okHosts.filter(Boolean),
+      ])];
+      // A role="dialog" nested in stacked-modal is the same breakdown; keep the outermost.
+      const dialogs = open.filter((d) => !open.some((o) => o !== d && o.contains(d))).map((d) => ({
+        title: clean(d.querySelector('h1, h2, h3, h4, [role="heading"]')?.innerText || d.getAttribute('aria-label') || ''),
+        rawText: d.innerText,
+        headers: Array.from(d.querySelectorAll('th, [role="columnheader"]')).map((h) => clean(h.innerText)),
+        inputs: Array.from(d.querySelectorAll('input, select, textarea')).filter(visible).map(describe),
+      }));
+      const fresh = Array.from(document.querySelectorAll('input, select, textarea'))
+        .filter((e) => !e.hasAttribute('data-pcx-pre') && visible(e) && !open.some((d) => d.contains(e)))
+        .map(describe);
+      const debug = dialogs.length || fresh.length ? [] : Array.from(document.querySelectorAll('[data-testid*="modal" i], [data-testid*="expDetView"], [class*="odal"], [role="dialog"]'))
+        .slice(0, 15)
+        .map((e) => {
+          const r = e.getBoundingClientRect();
+          return { testid: e.getAttribute('data-testid'), cls: String(e.className || '').slice(0, 80), w: Math.round(r.width), h: Math.round(r.height), display: getComputedStyle(e).display, visibleInside: visibleDeep(e) };
+        });
+      return { dialogs, inputs: fresh, debug, url: location.href.slice(0, 80) };
+    }, CONFIG).catch(() => null);
+    if (!part) continue;
+    out.dialogs.push(...part.dialogs);
+    out.inputs.push(...part.inputs);
+    if (part.debug.length) out.debug.push({ frame: part.url, nodes: part.debug });
+  }
+  out.rawText = out.dialogs.map((d) => d.rawText).join('\n');
+  if (out.dialogs.length || out.inputs.length) delete out.debug;
+  return out;
+}
+
+// Closes a breakdown: a Cancel/Close-style button, else the breakdown modal's own OK (nothing was
+// typed, so OK only closes), then Escape.
+async function closeRevealedDetail(page) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    let open = false;
+    for (const frame of page.frames()) {
+      const closed = await frame.evaluate((cfg) => {
+        const visible = (e) => {
+          const r = e.getBoundingClientRect();
+          const s = getComputedStyle(e);
+          return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none';
+        };
+        const visibleDeep = (e) => visible(e) || Array.from(e.querySelectorAll('*')).some(visible);
+        const dialogs = Array.from(document.querySelectorAll(cfg.dialogSelector)).filter(visibleDeep);
+        const looseOk = Array.from(document.querySelectorAll(cfg.dialogOkSelector)).find(visible);
+        if (!dialogs.length && !looseOk) return null;
+        const isClose = (s) => cfg.dialogCloseNames.includes((s || '').trim().toLowerCase());
+        for (const d of dialogs) {
+          const btn = Array.from(d.querySelectorAll('button, [role="button"]')).filter(visible).find((b) =>
+            isClose(b.innerText) || isClose(b.getAttribute('aria-label')))
+            ?? Array.from(d.querySelectorAll(cfg.dialogOkSelector)).find(visible);
+          if (btn) { btn.click(); return true; }
+        }
+        if (looseOk) { looseOk.click(); return true; }
+        return false;
+      }, CONFIG).catch(() => null);
+      if (closed !== null) open = true;
+    }
+    if (!open) return true;
+    await page.keyboard.press('Escape').catch(() => {});
+    await page.waitForTimeout(300);
+  }
+  return false;
+}
+
+// Badge buttons (tabindex=-1 icon controls) may open on pointer/mouse down rather than click, and
+// Playwright's actionability wait timed out on them, so try a trusted forced click, then a dispatched
+// pointer/mouse sequence, then a bare DOM click — stopping at the first that opens something.
+const BADGE_CLICKS = [
+  ['mouse', (loc) => loc.click({ force: true, timeout: 3000 })],
+  ['pointer-events', (loc) => loc.evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    const at = { bubbles: true, cancelable: true, composed: true, button: 0, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 };
+    el.dispatchEvent(new PointerEvent('pointerdown', { ...at, pointerType: 'mouse', isPrimary: true, buttons: 1 }));
+    el.dispatchEvent(new MouseEvent('mousedown', { ...at, buttons: 1 }));
+    el.dispatchEvent(new PointerEvent('pointerup', { ...at, pointerType: 'mouse', isPrimary: true }));
+    el.dispatchEvent(new MouseEvent('mouseup', at));
+    el.dispatchEvent(new MouseEvent('click', at));
+  }, undefined, { timeout: 3000 })],
+  ['dom-click', (loc) => robustClick(loc)],
+];
+
+// Clicks every count badge on the showing screen, records what it reveals on the matching field
+// (field.addonDetail) and closes it again. Inline breakdowns are toggled closed with a second click.
+async function captureAddonDetails(page, frame, screen) {
+  if (!frame || !screen?.fields?.length) return;
+  const badges = (await addonBadges(frame)).slice(0, CONFIG.maxAddonClicks);
+  for (const badge of badges) {
+    await waitIfPaused(page);
+    const field = screen.fields.find((f) => f.attributes?.id === badge.fieldId || f.attributes?.id === `field-${badge.fieldId}-label`)
+      ?? screen.fields.find((f) => (f.attributes?.id ?? '').includes(badge.fieldId));
+    try {
+      await markRevealBaseline(page);
+      const loc = frame.locator(`[data-pcx-addon="${badge.idx}"]`);
+      await loc.scrollIntoViewIfNeeded({ timeout: 3000 }).catch(() => {});
+      let detail = null;
+      let clickedBy = null;
+      for (const [how, click] of BADGE_CLICKS) {
+        await click(loc).catch(() => {});
+        const deadline = Date.now() + CONFIG.addonRevealMs / BADGE_CLICKS.length;
+        while (Date.now() < deadline) {
+          await page.waitForTimeout(250);
+          detail = await revealedDetail(page);
+          if (detail.dialogs.length || detail.inputs.length) break;
+        }
+        if (detail.dialogs.length || detail.inputs.length) {
+          clickedBy = how;
+          break;
+        }
+      }
+      await waitForSettled(page);
+      detail = await revealedDetail(page);
+      const record = { fieldId: badge.fieldId, count: badge.count, clickedBy, ...detail };
+      if (field) field.addonDetail = record;
+      (screen.addonDetails ??= []).push(record);
+      console.log(`      addon "${badge.fieldId}" (${badge.count}): ${detail.dialogs.length} dialog(s), ${detail.inputs.length} new input(s)${clickedBy ? ` via ${clickedBy}` : ' — no click opened it'}`);
+      if (detail.debug) console.log(`      ! nothing detected; modal-like nodes: ${JSON.stringify(detail.debug).slice(0, 400)}`);
+      // Inline breakdowns toggle closed with the badge; anything else (incl. an undetected modal) gets the close pass.
+      if (detail.inputs.length && !detail.dialogs.length) await robustClick(frame.locator(`[data-pcx-addon="${badge.idx}"]`)).catch(() => {});
+      else await closeRevealedDetail(page);
+      await waitForSettled(page);
+    } catch (err) {
+      (screen.addonDetails ??= []).push({ fieldId: badge.fieldId, count: badge.count, error: String(err.message || err).split('\n')[0] });
+      await closeRevealedDetail(page);
+    }
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -696,22 +1244,35 @@ async function chunkButtons(frame) {
       return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none';
     };
     const clean = (s) => (s || '').replace(/\s+/g, ' ').trim();
-    const clickSel = 'button, [role="tab"], [role="button"], a, .chunk-bar-item';
+    const clickSel = 'button, [role="tab"], [role="button"], a, .chunk-bar-item, ids-tab, [class*="chunk-bar"], [data-testid*="chunk"]';
     const deepQuery = (root, sel) => {
       const out = [];
       const visit = (node) => {
         if (!node?.querySelectorAll) return;
-        out.push(...node.querySelectorAll(sel));
+        try { out.push(...node.querySelectorAll(sel)); } catch { /* invalid in some roots */ }
         for (const el of node.querySelectorAll('*')) if (el.shadowRoot) visit(el.shadowRoot);
       };
       visit(root);
       return out;
     };
+    const isZeroReturn = (e) => !!(e.closest?.('.pro-input-zero-return')
+      || String(e.getAttribute?.('data-testid') || '').includes('zero-prefix-button')
+      || e.querySelector?.('[data-testid="zero-prefix-button"], [data-testid*="zero-prefix-button"]'));
+    // Entry tabs (payer / dependent / K-1 name). Do not require "View All" —
+    // Dependents and 1099 lists often omit it, and those tabs are not chunks.
+    const inEntryTabs = (e) => {
+      if (e.closest?.(cfg.chunkBarSelector)) return false;
+      return !!e.closest?.(cfg.detailTabListSelector);
+    };
+    const skip = (e) => !e || !isVisible(e) || isZeroReturn(e)
+      || !!e.closest?.('.leftnav-container, footer, [role="contentinfo"], [class*="footer"], [data-testid*="footer"]')
+      || inEntryTabs(e);
     const clickables = (root) => {
-      let buttons = deepQuery(root, clickSel).filter(isVisible);
+      if (!root) return [];
+      let buttons = deepQuery(root, clickSel).filter((e) => !skip(e));
       buttons = buttons.filter((b) => !buttons.some((o) => o !== b && o.contains(b)));
       if (!buttons.length) {
-        buttons = deepQuery(root, '*').filter((e) => isVisible(e) && !e.children.length && clean(e.textContent));
+        buttons = deepQuery(root, '*').filter((e) => !skip(e) && !e.children.length && clean(e.textContent));
       }
       return buttons;
     };
@@ -723,14 +1284,48 @@ async function chunkButtons(frame) {
     let bar = (populated.find((x) => root && root.contains(x.bar)) || populated[0])?.bar;
     let buttons = populated.find((x) => x.bar === bar)?.buttons;
     if (!bar) bar = bars.find((b) => root && root.contains(b)) || bars[0];
-    if (!buttons?.length && bar) buttons = clickables(bar);
-    // v2 sometimes paints .chunk-bar-item outside the empty container.
+    // No chunk bar on the page means no chunks; the fallbacks below would otherwise turn every
+    // field label in the content pane (General > Client Information) into a "chunk".
+    if (!bar) return [];
+    if (!buttons?.length) buttons = clickables(bar);
+
+    const labelRe = new RegExp(cfg.chunkLabelPattern);
+    const hostOf = (el) => el.closest?.('button, [role="tab"], [role="button"], a, li, .chunk-bar-item, ids-tab') || el;
+    const addButton = (list, seen, el) => {
+      const host = hostOf(el);
+      if (skip(host) || seen.has(host)) return;
+      const label = clean(host.innerText || host.textContent);
+      if (!label || label === cfg.viewAllText || /^New Tab$/i.test(label)) return;
+      // Site chrome and the Details view toggle, not form sections.
+      if (new RegExp(cfg.chromeLinkPattern, 'i').test(label) || /^Details$/i.test(label)) return;
+      if (/^\d+$/.test(label) && !labelRe.test(label)) return;
+      if (label.length > 40 && !labelRe.test(label)) return;
+      seen.add(host);
+      list.push(host);
+    };
+
+    // v2 paints section buttons beside the empty <ul>, on the bar's parent, or
+    // in a header sibling of the scrollable content pane.
     if (!buttons?.length) {
-      buttons = Array.from(document.querySelectorAll(cfg.chunkItemSelector))
-        .filter(isVisible)
-        .map((e) => e.closest('button, [role="tab"], [role="button"], a, li, .chunk-bar-item') || e);
-      buttons = buttons.filter((b, i) => buttons.indexOf(b) === i && !buttons.some((o) => o !== b && o.contains(b)));
+      buttons = [];
+      const seen = new Set();
+      const scopes = [bar, bar?.parentElement, root].filter(Boolean);
+      for (const scope of scopes) {
+        for (const e of deepQuery(scope, cfg.chunkItemSelector)) addButton(buttons, seen, e);
+        for (const e of clickables(scope)) addButton(buttons, seen, e);
+      }
+      if (!buttons.length && root) {
+        for (const e of deepQuery(root, 'button, [role="tab"], [role="button"], a, ids-tab, .nav-link')) {
+          if (labelRe.test(clean(e.innerText || e.textContent))) addButton(buttons, seen, e);
+        }
+      }
     }
+
+    if (buttons?.length) {
+      const known = buttons.filter((b) => labelRe.test(clean(b.innerText || b.textContent)));
+      if (known.length >= 2) buttons = known;
+    }
+
     if (!bar && !buttons?.length) return [];
     const scope = bar || root || document.body;
     const isActive = (b) => {
@@ -782,18 +1377,58 @@ async function chunkBarDebug(page) {
   for (const frame of page.frames()) {
     const bars = await frame.evaluate((cfg) => {
       const root = document.querySelector(cfg.contentSelector);
+      const clean = (s) => (s || '').replace(/\s+/g, ' ').trim();
+      const labelRe = new RegExp(cfg.chunkLabelPattern);
+      const nearby = [];
+      for (const e of document.querySelectorAll('button, [role="tab"], [role="button"], a, ids-tab, .nav-link')) {
+        const t = clean(e.innerText || e.textContent);
+        if (t && (labelRe.test(t) || /chunk/i.test(`${e.className} ${e.getAttribute('data-testid') || ''}`))) {
+          nearby.push({ label: t.slice(0, 80), testid: e.getAttribute('data-testid'), className: String(e.className || '').slice(0, 120) });
+        }
+      }
       return Array.from(document.querySelectorAll(cfg.chunkBarSelector)).map((bar) => {
         const r = bar.getBoundingClientRect();
+        const parent = bar.parentElement;
         return {
           visible: r.width > 0 && r.height > 0,
           inContentPane: !!root && root.contains(bar),
           html: bar.outerHTML.slice(0, 1500),
+          parentHtml: parent ? parent.outerHTML.slice(0, 2000) : null,
+          nearby,
         };
       });
     }, CONFIG).catch(() => []);
     for (const b of bars) out.push({ frameUrl: frame.url(), ...b });
   }
   return out;
+}
+
+// Player-v2 mounts an empty <ul> first; a click (or its overflow control) is
+// sometimes what hydrates the section buttons.
+async function pokeEmptyChunkBar(page) {
+  for (const frame of page.frames()) {
+    const clicked = await frame.evaluate((cfg) => {
+      const isVisible = (e) => {
+        const r = e.getBoundingClientRect();
+        return r.width > 0 && r.height > 0;
+      };
+      const empty = Array.from(document.querySelectorAll(cfg.chunkBarSelector)).find((b) => {
+        if (!isVisible(b)) return false;
+        return !b.querySelector('button, [role="tab"], li, .chunk-bar-item, .applicable-chunk');
+      });
+      if (!empty) return false;
+      empty.click();
+      const more = empty.parentElement?.querySelector(
+        'button[aria-label*="more" i], button[aria-label*="overflow" i], [data-testid*="overflow"], [class*="overflow"]'
+      );
+      if (more && isVisible(more)) more.click();
+      return true;
+    }, CONFIG).catch(() => false);
+    if (clicked) {
+      await page.waitForTimeout(400);
+      break;
+    }
+  }
 }
 
 // Tags the Details screen's entry tabs with data-pcx-tab and returns
@@ -855,37 +1490,119 @@ async function detailsSectionKey(page, title, navLabel) {
   return JSON.stringify([base, tabs.map((t) => t.label), chunks.map((c) => c.label)]);
 }
 
-// From a Quick Entry grid to Details mode: the title-bar "Details" icon, else a
-// row's "Details" button. Always attempted — empty grids still have Details
-// fields. False only when neither control switched the title to Details:.
-async function switchToDetailsMode(page, gridFrame) {
-  const inDetails = async () => {
-    const f = await findFrame(page, CONFIG.contentSelector, 1000);
-    const screen = f ? await extractScreen(f) : null;
-    return screenView(screen?.title) === 'details';
-  };
-  if (await inDetails()) return true;
-  const toggleFrame = await findFrame(page, CONFIG.detailsViewToggleSelector, 2000);
-  if (toggleFrame) {
-    const byLabel = toggleFrame.locator('button[aria-label="Details"][data-testid$="-View-Icon-icon-control"]');
-    const toggle = (await byLabel.count()) ? byLabel.first()
-      : toggleFrame.locator(CONFIG.detailsViewToggleSelector).first();
-    if (await toggle.count()) {
-      await clickAndSettle(page, toggle);
-      if (await inDetails()) return true;
-    }
+// Title-bar hamburger (aria-label="Details") — the only control that leaves
+// Quick Entry before the chunk/tab/link walk. Searches every frame; the
+// button sits in the view header, not always inside the content scroller.
+async function clickDetailsViewToggle(page) {
+  for (const frame of page.frames()) {
+    const sel = await frame.evaluate((sels) => {
+      const visible = (e) => {
+        const r = e.getBoundingClientRect();
+        const s = getComputedStyle(e);
+        return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none';
+      };
+      for (const q of sels) {
+        const btn = document.querySelector(q);
+        if (!btn || !visible(btn)) continue;
+        btn.scrollIntoView({ block: 'center', inline: 'nearest' });
+        btn.click();
+        return q;
+      }
+      return null;
+    }, CONFIG.detailsViewToggleSelectors).catch(() => null);
+    if (sel) return sel;
   }
-  const rows = await quickEntryRows(gridFrame);
-  const firstRow = rows.find((r) => r.hasData) || rows[0];
-  if (!firstRow) return false;
-  const rowBtn = gridFrame.locator(`[id="${firstRow.id}"], [data-testid="${firstRow.id}"]`).first();
-  if (!(await rowBtn.count())) return false;
-  await clickAndSettle(page, rowBtn);
-  return inDetails();
+  return null;
+}
+
+async function switchToDetailsMode(page) {
+  if (await currentScreenView(page) === 'details') return true;
+  console.log('  → Quick Entry: clicking title-bar Details');
+  const sel = await clickDetailsViewToggle(page);
+  if (!sel) {
+    console.warn('  ! title-bar Details button not found');
+    return false;
+  }
+  await page.waitForTimeout(CONFIG.postClickPauseMs);
+  await waitForSettled(page);
+  if (await waitForDetailsView(page)) return true;
+  console.warn('  ! title-bar Details click did not switch the title');
+  return false;
+}
+
+async function clickQuickEntryViewToggle(page) {
+  for (const frame of page.frames()) {
+    const sel = await frame.evaluate((sels) => {
+      const visible = (e) => {
+        const r = e.getBoundingClientRect();
+        const s = getComputedStyle(e);
+        return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none';
+      };
+      for (const q of sels) {
+        const btn = document.querySelector(q);
+        if (!btn || !visible(btn)) continue;
+        btn.scrollIntoView({ block: 'center', inline: 'nearest' });
+        btn.click();
+        return q;
+      }
+      return null;
+    }, CONFIG.quickEntryViewToggleSelectors).catch(() => null);
+    if (sel) return sel;
+  }
+  return null;
+}
+
+async function returnToQuickEntry(page, base) {
+  if (await currentScreenView(page) === 'quick-entry') return true;
+  const sel = await clickQuickEntryViewToggle(page);
+  if (sel) {
+    await page.waitForTimeout(CONFIG.postClickPauseMs);
+    await waitForSettled(page);
+    if (await waitForQuickEntryView(page, 4000)) return true;
+  }
+  const navKey = base?.detailsOf;
+  if (!navKey) return false;
+  const navFrame = await findFrame(page, CONFIG.navSelector, 3000);
+  if (!navFrame) return false;
+  const items = await collectNavItems(navFrame);
+  const item = items.find((it) => it.key === navKey);
+  if (!item) return false;
+  console.log(`  → re-open Quick Entry via "${navKey}"`);
+  await robustClick(navFrame.locator(`[data-pcx-idx="${item.idx}"]`), `"${item.key}"`);
+  await page.waitForTimeout(CONFIG.postClickPauseMs);
+  await waitForSettled(page);
+  return waitForQuickEntryView(page, 4000);
+}
+
+async function recordDetailsScreen(page, rec, onRecord) {
+  if (await currentScreenView(page) === 'quick-entry') {
+    console.warn(`  ! skipped dump of ${rec.key} (still Quick Entry)`);
+    return 0;
+  }
+  const zeroReturnOpened = await expandZeroReturn(page);
+  if (await currentScreenView(page) === 'quick-entry') {
+    console.warn(`  ! skipped dump of ${rec.key} (Quick Entry after expand)`);
+    return 0;
+  }
+  const contentFrame = await findFrame(page, CONFIG.contentSelector, 3000);
+  const screen = contentFrame ? await extractScreen(contentFrame) : null;
+  await captureAddonDetails(page, contentFrame, screen);
+  const view = screen ? screenView(screen.title) : null;
+  if (view === 'quick-entry') {
+    console.warn(`  ! skipped dump of ${rec.key} (title is Quick Entry)`);
+    return 0;
+  }
+  onRecord({
+    ...rec,
+    ...(zeroReturnOpened.length ? { zeroReturnOpened } : {}),
+    ...(screen || { note: 'content container not found' }),
+    view,
+  });
+  return 1;
 }
 
 // Tab list can mount after a chunk click; wait briefly so we don't skip it.
-async function waitForDetailTabs(page, timeoutMs = 2500) {
+async function waitForDetailTabs(page, timeoutMs = 4000) {
   const start = Date.now();
   let frame = null;
   let tabs = [];
@@ -898,94 +1615,326 @@ async function waitForDetailTabs(page, timeoutMs = 2500) {
   return { frame, tabs };
 }
 
-// For each chunk-bar section in bar order, click every entry tab in
-// .tab-tabslist and dump it, then move to the next chunk. Clicking a chunk
-// resets the tabs to the first entry, so tabs are always finished first.
-// The bar is re-read after every section (it can fill in while tabs walk).
-async function walkDetails(page, base, onRecord) {
-  let { frame: chunkFrame, chunks } = await findChunkBar(page);
+// After the current tabs/chunks are dumped, a zero-return link (e.g. "Back to
+// Insurance Coverage") can switch the pane to another view that has its own
+// tabs and chunks. Walk those under the link's label so keys don't collide.
+async function followZeroReturnLinks(page, base, onRecord, seenNav, opts = {}) {
+  let extra = 0;
+  const entryKey = (t) => `${t.key}@${opts.tabIndex ?? 'root'}`;
+  for (let n = 0; n < CONFIG.maxZeroReturnClicks; n++) {
+    await waitIfPaused(page);
+    if (await currentScreenView(page) === 'quick-entry') {
+      return { extra, backToQuickEntry: true };
+    }
+    const links = (await zeroReturnLinksOnPage(page)).filter((t) => {
+      if (!t.nav || seenNav.has(entryKey(t))) return false;
+      if (opts.onlyZeroPrefix && !/zero-prefix-button/i.test(t.testid)) return false;
+      return true;
+    });
+    if (!links.length) break;
+    const link = links[0];
+    seenNav.add(entryKey(link));
+    const before = await screenShape(page);
+    console.log(`  → zero-return link "${link.text}": clicking once, then waiting`);
+    const ok = await clickZeroReturnLink(page, link);
+    await page.waitForTimeout(CONFIG.postClickPauseMs);
+    const view = await currentScreenView(page);
+    if (view === 'quick-entry') {
+      console.log(`  → header link "${link.text}" returned to Quick Entry (entry #${(opts.tabIndex ?? 0) + 1})`);
+      return { extra, backToQuickEntry: true };
+    }
+    const revealed = ok ? await waitForZeroReturnReveal(page, before) : null;
+    if (await currentScreenView(page) === 'quick-entry') {
+      console.log(`  → header link "${link.text}" returned to Quick Entry (entry #${(opts.tabIndex ?? 0) + 1})`);
+      return { extra, backToQuickEntry: true };
+    }
+    if (!revealed) {
+      console.warn(`  ! zero-return link "${link.text}" did not reveal new fields`);
+      continue;
+    }
+    await waitForSettled(page);
+    if (opts.onlyZeroPrefix) {
+      extra += await recordDetailsScreen(page, {
+        key: `${base.key} > ${link.text} > Entry #${(opts.tabIndex ?? 0) + 1}`,
+        path: [...base.path, link.text, `Entry #${(opts.tabIndex ?? 0) + 1}`],
+        navLabel: base.navLabel,
+        detailsOf: base.detailsOf,
+        detailsGroup: base.key,
+        detailsTab: opts.tabIndex ?? 0,
+        detailsTabLabel: opts.tabState?.tabLabel,
+        detailsTabName: opts.tabState?.tabName,
+        chunk: link.text,
+      }, onRecord);
+      continue;
+    }
+    extra += await walkDetails(page, {
+      ...base,
+      key: `${base.key} > ${link.text}`,
+      path: [...base.path, link.text],
+    }, onRecord, seenNav, opts);
+  }
+  return { extra, backToQuickEntry: await currentScreenView(page) === 'quick-entry' };
+}
+
+function tabLabelKey(s) {
+  return String(s ?? '').toLowerCase().replace(/(\.\.\.|…)$/g, '').replace(/\s+/g, ' ').trim();
+}
+
+// Person/payer tabs are entries, not chunk-bar sections (Business Information, …).
+function dropEntryTabChunks(chunks, tabs) {
+  const names = new Set((tabs ?? []).flatMap((t) => [tabLabelKey(t.label), tabLabelKey(t.name)].filter(Boolean)));
+  if (!names.size) return chunks ?? [];
+  return (chunks ?? []).filter((c) => !names.has(tabLabelKey(c.label)));
+}
+
+// For each entry tab, dump every chunk-bar section. After the last chunk of a
+// tab, click the first chunk again before the next tab. Keys stay
+// "{nav} > Details > {chunk} > Entry #n" so extract still merges by entry.
+async function walkDetails(page, base, onRecord, seenNav = new Set(), opts = {}) {
+  let qeRows = [...(opts.qeRows ?? [])];
+  if (await currentScreenView(page) === 'quick-entry') {
+    if (!qeRows.length) qeRows = await listQuickEntryRows(page);
+    const first = qeRows[opts.startRow ?? 0];
+    const opened = first
+      ? await openQuickEntryRowByIndex(page, first.row)
+      : await switchToDetailsMode(page);
+    if (!opened) {
+      console.log('  ! Details walk skipped (could not leave Quick Entry)');
+      return 0;
+    }
+  }
+  let { chunks } = await findChunkBar(page);
+  if (!chunks.length) {
+    await pokeEmptyChunkBar(page);
+    ({ chunks } = await findChunkBar(page, 2000, 15000));
+  }
   const chunkDebug = chunks.length ? null : (await chunkBarDebug(page)).filter((b) => b.visible);
-  const planned = chunks.map((c) => c.label);
-  if (!planned.length) planned.push(null);
-  console.log(`  → Details walk: ${planned.length} chunk(s); all tabs per chunk before the next`);
+  let attachedChunkDebug = false;
+  await expandZeroReturn(page);
+  if (await currentScreenView(page) === 'quick-entry') {
+    if (!qeRows.length) qeRows = await listQuickEntryRows(page);
+    const opened = await openQuickEntryRowByIndex(page, qeRows[opts.startRow ?? 0]?.row ?? 0);
+    if (!opened) {
+      console.log('  ! Details walk aborted (expand returned to Quick Entry)');
+      return 0;
+    }
+  }
+  const { tabs: rawTabs } = await waitForDetailTabs(page);
+  const initialTabs = rawTabs.filter((t) => !/^add$/i.test(String(t.label ?? '').trim()));
+  chunks = dropEntryTabChunks(chunks, initialTabs);
+  const tabCount = Math.max(initialTabs.length, qeRows.length, 1);
+  console.log(`  → Details walk: ${tabCount} entr${tabCount === 1 ? 'y' : 'ies'} (${initialTabs.length} tab(s), ${qeRows.length} Quick Entry row(s))`);
 
   let dumped = 0;
-  for (let ci = 0; ci < planned.length; ci++) {
+  for (let i = opts.startRow ?? 0; i < tabCount; i++) {
     await waitIfPaused(page);
-    const chunkLabel = planned[ci];
-    if (chunkLabel !== null) {
-      ({ frame: chunkFrame, chunks } = await findChunkBar(page, 1500));
-      for (const c of chunks) {
-        if (!planned.includes(c.label)) planned.push(c.label);
-      }
-      const current = chunkFrame
-        ? (await chunkButtons(chunkFrame).catch(() => [])).find((c) => c.label === chunkLabel)
-        : null;
-      if (!current) {
-        onRecord({ key: `${base.key} > ${chunkLabel}`, detailsGroup: base.key, chunk: chunkLabel, error: `chunk "${chunkLabel}" not found` });
-        continue;
-      }
-      if (!current.active) await clickAndSettle(page, chunkFrame.locator(`[data-pcx-chunk="${current.idx}"]`));
-    }
-    dumped += await walkTabs(chunkLabel);
-    if (chunkLabel === null) {
-      ({ chunks } = await findChunkBar(page, 500));
-      const active = chunks.find((c) => c.active);
-      for (const c of chunks) {
-        if (active && c.label === active.label) continue;
-        if (!planned.includes(c.label)) planned.push(c.label);
-      }
-    }
+    if (!(await ensureEntry(i))) continue;
+    const tabState = await tabStateFor(i, initialTabs.length);
+    const { count, backToQuickEntry } = await walkChunksOnTab(i, tabState);
+    dumped += count;
+    if (backToQuickEntry) continue;
+    if (await currentScreenView(page) !== 'quick-entry') await returnToFirstChunk();
+  }
+  const hasChunksOrTabs = initialTabs.length > 0 || qeRows.length > 0 || (chunks?.length ?? 0) > 0;
+  if (hasChunksOrTabs && await currentScreenView(page) === 'details') {
+    console.log('  → header link once after all chunks/tabs');
+    const followed = await followZeroReturnLinks(page, base, onRecord, seenNav, {
+      onlyZeroPrefix: true,
+      tabIndex: Math.max(0, tabCount - 1),
+    });
+    dumped += followed.extra;
   }
   return dumped;
 
-  // Stay on this chunk until every tab has been clicked and dumped.
-  async function walkTabs(chunkLabel) {
-    const { tabs: initial } = await waitForDetailTabs(page);
-    const n = Math.max(initial.length, 1);
-    console.log(`    ${chunkLabel ?? 'Details'}: ${initial.length} tab(s)`);
-    let count = 0;
-    for (let i = 0; i < n; i++) {
-      await waitIfPaused(page);
-      const key = `${base.key} > ${chunkLabel ?? 'Details'} > Entry #${i + 1}`;
-      try {
-        let changed = false;
-        let settled = true;
-        let tabLabel = null;
-        let tabName = null;
-        if (initial.length) {
-          const frame = await findFrame(page, CONFIG.contentSelector, 3000);
-          const tabs = frame ? await detailTabs(frame) : [];
-          const tab = tabs[i];
-          if (!tab) throw new Error(`entry tab #${i + 1} not found (${tabs.length} in list)`);
-          tabLabel = tab.label;
-          tabName = tab.name;
-          if (!tab.active) ({ changed, settled } = await clickAndSettle(page, frame.locator(`[data-pcx-tab="${tab.idx}"]`)));
-        }
-        const contentFrame = await findFrame(page, CONFIG.contentSelector, 3000);
-        const screen = contentFrame ? await extractScreen(contentFrame) : null;
-        onRecord({
-          key,
-          path: [...base.path, chunkLabel ?? 'Details', `Entry #${i + 1}`],
-          navLabel: base.navLabel,
-          detailsOf: base.detailsOf,
-          detailsGroup: base.key,
-          detailsTab: i,
-          detailsTabLabel: tabLabel,
-          detailsTabName: tabName,
-          chunk: chunkLabel,
-          contentChanged: changed,
-          settled,
-          ...(chunkDebug?.length && dumped + count === 0 ? { chunkBarDebug: chunkDebug } : {}),
-          ...(screen || { note: 'content container not found' }),
-          view: screen ? screenView(screen.title) : null,
-        });
-        count++;
-      } catch (err) {
-        onRecord({ key, detailsGroup: base.key, detailsTab: i, chunk: chunkLabel, error: String(err.message || err).split('\n')[0] });
+  async function ensureEntry(i) {
+    if (await currentScreenView(page) === 'quick-entry') {
+      if (!qeRows.length) qeRows = await listQuickEntryRows(page);
+      const rowNum = qeRows[i]?.row ?? i;
+      return openQuickEntryRowByIndex(page, rowNum);
+    }
+    const needQeRow = qeRows.length > 1 && i < qeRows.length && (initialTabs.length <= 1 || i >= initialTabs.length);
+    if (needQeRow && i > 0) {
+      console.log(`  → reopen Quick Entry for row ${i + 1}`);
+      if (await returnToQuickEntry(page, base)) {
+        return openQuickEntryRowByIndex(page, qeRows[i]?.row ?? i);
       }
     }
-    return count;
+    if (!initialTabs.length) return true;
+    const tabState = await activateTab(i, initialTabs.length);
+    if (await currentScreenView(page) === 'quick-entry') {
+      if (!qeRows.length) qeRows = await listQuickEntryRows(page);
+      return openQuickEntryRowByIndex(page, qeRows[i]?.row ?? i);
+    }
+    return !tabState.missing;
+  }
+
+  async function tabStateFor(i, hasTabs) {
+    if (await currentScreenView(page) === 'quick-entry') {
+      return { changed: true, settled: true, tabLabel: qeRows[i] ? `row ${qeRows[i].row + 1}` : null, tabName: null, missing: false };
+    }
+    const frame = await findFrame(page, CONFIG.contentSelector, 2000);
+    const tabs = (frame ? await detailTabs(frame).catch(() => []) : []).filter((t) => !/^add$/i.test(String(t.label ?? '').trim()));
+    const tab = tabs[i];
+    return {
+      changed: true,
+      settled: true,
+      tabLabel: tab?.label ?? (qeRows[i] ? `row ${qeRows[i].row + 1}` : null),
+      tabName: tab?.name ?? null,
+      missing: false,
+    };
+  }
+
+  async function activateTab(i, hasTabs) {
+    let changed = false;
+    let settled = true;
+    let tabLabel = null;
+    let tabName = null;
+    if (!hasTabs) return { changed, settled, tabLabel, tabName, missing: false };
+    const frame = await findFrame(page, CONFIG.contentSelector, 3000);
+    const tabs = (frame ? await detailTabs(frame) : []).filter((t) => !/^add$/i.test(String(t.label ?? '').trim()));
+    const tab = tabs[i];
+    if (!tab) {
+      onRecord({
+        key: `${base.key} > Entry #${i + 1}`,
+        detailsGroup: base.key,
+        detailsTab: i,
+        error: `entry tab #${i + 1} not found`,
+      });
+      return { missing: true };
+    }
+    tabLabel = tab.label;
+    tabName = tab.name;
+    const alreadyActive = !!tab.active;
+    const prevSig = alreadyActive ? null : await contentSignature(frame);
+    if (!alreadyActive) ({ changed, settled } = await clickAndSettle(page, frame.locator(`[data-pcx-tab="${tab.idx}"]`)));
+    await waitForTabReady(page, tab, prevSig, alreadyActive);
+    return { changed, settled, tabLabel, tabName, missing: false };
+  }
+
+  async function waitForTabReady(page, tab, prevSig, alreadyActive) {
+    const deadline = Date.now() + CONFIG.navigationTimeoutMs;
+    const short = String(tab.label || '').replace(/\.\.\.\s*$/, '').trim();
+    while (Date.now() < deadline) {
+      if (await currentScreenView(page) === 'quick-entry') return false;
+      const frame = await findFrame(page, CONFIG.contentSelector, 800);
+      const title = await detailsHeading(page);
+      const tabs = frame ? await detailTabs(frame).catch(() => []) : [];
+      const active = tabs.find((t) => t.active);
+      const sig = await contentSignature(frame);
+      const tabOk = !tab.label
+        || (active && (active.idx === tab.idx || active.label === tab.label))
+        || (short && title.includes(short));
+      if (tabOk && (alreadyActive || !prevSig || sig !== prevSig)) {
+        await waitForSettled(page);
+        return true;
+      }
+      await page.waitForTimeout(200);
+    }
+    await waitForSettled(page);
+    return false;
+  }
+
+  async function listChunks() {
+    let found = await findChunkBar(page, 1500);
+    if (!found.chunks.length) {
+      await pokeEmptyChunkBar(page);
+      found = await findChunkBar(page, 2000, 15000);
+    }
+    return { ...found, chunks: dropEntryTabChunks(found.chunks, initialTabs) };
+  }
+
+  async function activateChunk(label, planned) {
+    const { frame, chunks: now } = await listChunks();
+    for (const c of now) {
+      if (!planned.includes(c.label)) planned.push(c.label);
+    }
+    const current = frame
+      ? (await chunkButtons(frame).catch(() => [])).find((c) => c.label === label)
+      : null;
+    if (!current) return false;
+    if (!current.active) await clickAndSettle(page, frame.locator(`[data-pcx-chunk="${current.idx}"]`));
+    return true;
+  }
+
+  async function returnToFirstChunk() {
+    const { chunks: now } = await listChunks();
+    const first = now[0];
+    if (!first || first.active) return;
+    await activateChunk(first.label, [first.label]);
+  }
+
+  async function walkChunksOnTab(tabIndex, tabState) {
+    const { chunks: now } = await listChunks();
+    const planned = now.map((c) => c.label);
+    if (!planned.length) planned.push(null);
+    console.log(`    Entry #${tabIndex + 1}${tabState.tabLabel ? ` (${tabState.tabLabel})` : ''}: ${planned.filter(Boolean).length || 1} chunk(s)`);
+    let count = 0;
+    for (let ci = 0; ci < planned.length; ci++) {
+      await waitIfPaused(page);
+      if (await currentScreenView(page) === 'quick-entry') return { count, backToQuickEntry: true };
+      const chunkLabel = planned[ci];
+      if (chunkLabel !== null && !(await activateChunk(chunkLabel, planned))) {
+        if (await currentScreenView(page) === 'quick-entry') return { count, backToQuickEntry: true };
+        onRecord({
+          key: `${base.key} > ${chunkLabel} > Entry #${tabIndex + 1}`,
+          detailsGroup: base.key,
+          detailsTab: tabIndex,
+          chunk: chunkLabel,
+          error: `chunk "${chunkLabel}" not found`,
+        });
+        continue;
+      }
+      const { dumped, backToQuickEntry } = await dumpChunk(chunkLabel, tabIndex, tabState);
+      count += dumped;
+      if (backToQuickEntry) return { count, backToQuickEntry: true };
+      if (tabState.tabLabel != null && await currentScreenView(page) !== 'quick-entry') {
+        await activateTab(tabIndex, true);
+      }
+    }
+    return { count, backToQuickEntry: await currentScreenView(page) === 'quick-entry' };
+  }
+
+  async function dumpChunk(chunkLabel, tabIndex, tabState) {
+    const key = `${base.key} > ${chunkLabel ?? 'Details'} > Entry #${tabIndex + 1}`;
+    try {
+      const rec = {
+        key,
+        path: [...base.path, chunkLabel ?? 'Details', `Entry #${tabIndex + 1}`],
+        navLabel: base.navLabel,
+        detailsOf: base.detailsOf,
+        detailsGroup: base.key,
+        detailsTab: tabIndex,
+        detailsTabLabel: tabState.tabLabel,
+        detailsTabName: tabState.tabName,
+        chunk: chunkLabel,
+        contentChanged: tabState.changed,
+        settled: tabState.settled,
+      };
+      const dumped = await recordDetailsScreen(page, rec, (record) => {
+        if (!attachedChunkDebug && chunkDebug?.length) {
+          record.chunkBarDebug = chunkDebug;
+          attachedChunkDebug = true;
+        }
+        onRecord(record);
+      });
+      if (!dumped) {
+        return { dumped: 0, backToQuickEntry: await currentScreenView(page) === 'quick-entry' };
+      }
+      return { dumped, backToQuickEntry: false };
+    } catch (err) {
+      if (err instanceof ScrapeStopped) throw err;
+      onRecord({
+        key,
+        path: [...base.path, chunkLabel ?? 'Details', `Entry #${tabIndex + 1}`],
+        detailsGroup: base.key,
+        detailsTab: tabIndex,
+        detailsTabLabel: tabState.tabLabel,
+        detailsTabName: tabState.tabName,
+        chunk: chunkLabel,
+        error: String(err.message || err).split('\n')[0],
+      });
+      return { dumped: 0, backToQuickEntry: await currentScreenView(page) === 'quick-entry' };
+    }
   }
 }
 
@@ -1139,132 +2088,291 @@ async function openInputReturn(page) {
   await waitForSettled(page);
 }
 
+// Items that belong to `section` after it has been expanded. Children often
+// appear as new siblings (path stays ["MA Schedule HC"]), so "newly visible
+// after expand" counts, as does a path that names the group.
+function underSection(item, section, items, beforeKeys) {
+  if (!item || !section || item.key === section.key) return false;
+  if ((item.path ?? []).some((p) => normSection(p) === normSection(section.label))) return true;
+  if (beforeKeys && !beforeKeys.has(item.key) && !isNavSection(item)) return true;
+  const start = items.findIndex((it) => it.key === section.key);
+  if (start < 0) return false;
+  const end = items.findIndex((it, i) => i > start && isNavSection(it) && it.key !== section.key);
+  const at = items.findIndex((it) => it.key === item.key);
+  return at > start && (end < 0 || at < end);
+}
+
+function upsertScreen(result, r, save) {
+  const i = result.screens.findIndex((s) => s.key === r.key);
+  if (i >= 0) result.screens[i] = r;
+  else result.screens.push(r);
+  console.log(`[${result.screens.length}] ${r.key}  (${r.fields ? r.fields.length + ' fields' : r.error || r.note})`);
+  if (save) save();
+  return r;
+}
+
+// Click one left-nav item, dump it, and walk its Details tabs/chunks.
+async function visitNavItem(page, item, navFrame, { walkedSections, onRecord }) {
+  const before = await contentSignature(await findFrame(page, CONFIG.contentSelector, 1000));
+  const loc = navFrame.locator(`[data-pcx-idx="${item.idx}"]`);
+  await loc.scrollIntoViewIfNeeded({ timeout: 5000 });
+  await robustClick(loc, `"${item.key}"`);
+  await page.waitForTimeout(CONFIG.postClickPauseMs);
+
+  const changed = await waitForContentChange(page, before);
+  const settled = await waitForSettled(page);
+  const record = { key: item.key, path: item.path, navLabel: item.label, contentChanged: changed, settled };
+
+  let frame = null;
+  if (changed || item.expanded === null) {
+    if (await currentScreenView(page) !== 'quick-entry') {
+      const zeroReturnOpened = await expandZeroReturn(page);
+      if (zeroReturnOpened.length) record.zeroReturnOpened = zeroReturnOpened;
+    }
+    frame = await findFrame(page, CONFIG.contentSelector, 3000);
+    const screen = frame ? await extractScreen(frame) : null;
+    await captureAddonDetails(page, frame, screen);
+    if (screen) Object.assign(record, screen, { view: screenView(screen.title) });
+    else record.note = 'content container not found after click';
+  } else {
+    record.note = 'content did not change; likely a group toggle';
+  }
+  onRecord(record);
+
+  // A leaf nav item (expanded === null) is a real screen even when it was already showing
+  // (contentChanged false), so it still gets its tabs, chunks and links walked.
+  const fresh = frame && (changed || item.expanded === null);
+  const walkBase = { key: `${item.key} > Details`, path: [...item.path, 'Details'], navLabel: item.label };
+  const seenNav = new Set();
+  let viewNow = await currentScreenView(page) ?? record.view;
+  let qeRows = [];
+  if (viewNow === 'quick-entry') {
+    const gridKey = `grid:${record.title || item.key}`;
+    if (!walkedSections.has(gridKey)) walkedSections.add(gridKey);
+    walkBase.detailsOf = item.key;
+    qeRows = await listQuickEntryRows(page);
+    viewNow = (await switchToDetailsMode(page)) ? 'details' : viewNow;
+  }
+  const onDetails = viewNow === 'details' || (fresh && record.view === 'details');
+  let walkedDetails = false;
+  if (onDetails) {
+    const detailsFrame = await findFrame(page, CONFIG.contentSelector, 3000);
+    const title = detailsFrame ? (await extractScreen(detailsFrame))?.title : '';
+    const sectionKey = (await detailsSectionKey(page, title, item.label))
+      ?? (walkBase.detailsOf ? `from-grid:${walkBase.detailsOf}` : null)
+      ?? (qeRows.length ? `from-grid-rows:${item.key}` : null);
+    if (sectionKey && !walkedSections.has(sectionKey)) {
+      walkedSections.add(sectionKey);
+      walkedDetails = true;
+      const n = await walkDetails(page, walkBase, onRecord, seenNav, { qeRows, startRow: 0 });
+      if (n > 0 && record.view !== 'quick-entry') record.supersededBy = walkBase.key;
+    } else if (sectionKey) {
+      record.supersededBy = 'Details section already walked from another nav item';
+    }
+  }
+  if (!walkedDetails && (changed || item.expanded === null) && await currentScreenView(page) === 'details') {
+    await followZeroReturnLinks(page, walkBase, onRecord, seenNav, { onlyZeroPrefix: true });
+  }
+
+  // A group must end expanded so its children get walked, whether the click collapsed it or
+  // only opened its landing page (General → Client Information) while it stayed collapsed.
+  if (item.expanded !== null) {
+    const after = (await collectNavItems(navFrame)).find((it) => it.key === item.key);
+    if (after && after.expanded === 'false') {
+      await robustClick(navFrame.locator(`[data-pcx-idx="${after.idx}"]`), `"${after.key}"`);
+      await waitForSettled(page);
+    }
+  }
+  return record;
+}
+
+function findSectionChild(items, section, _beforeKeys, name) {
+  const start = items.findIndex((it) => it.key === section.key);
+  const after = start < 0 ? items : items.slice(start + 1);
+  const want = normSection(name);
+  return after.find((it) => normSection(it.label) === want || normSection(it.key) === want)
+    || after.find((it) => matchesNavLabel(it, name))
+    || null;
+}
+
+async function scrollNavToEnd(navFrame) {
+  await navFrame.evaluate((sel) => {
+    const nav = document.querySelector(sel);
+    if (!nav) return;
+    let el = nav;
+    while (el && el !== document.documentElement) {
+      const s = getComputedStyle(el);
+      if (/(auto|scroll)/.test(s.overflowY) && el.scrollHeight > el.clientHeight + 8) {
+        el.scrollTop = el.scrollHeight;
+        return;
+      }
+      el = el.parentElement;
+    }
+  }, CONFIG.navSelector).catch(() => {});
+}
+
+// Expand a sidebar group (e.g. State & Local) and walk every item under it.
+// `from` skips earlier siblings and starts at that left-nav label (inclusive).
+async function walkNavSection(page, context, sectionName, { onRecord, errors, from } = {}) {
+  await openInputReturn(page);
+  let navFrame = await findFrame(page, CONFIG.navSelector, 5000);
+  if (!navFrame) throw new Error('left nav not found');
+
+  let items = await collectNavItems(navFrame);
+  const beforeKeys = new Set(items.map((it) => it.key));
+  let section = items.find((it) => matchesSection(it, sectionName));
+  if (!section) {
+    console.warn(`  ! sidebar section "${sectionName}" not found`);
+    return { visited: 0 };
+  }
+
+  const startAt = (from || '').trim() || null;
+  console.log(`  → walking sidebar section "${section.label}"${startAt ? ` from "${startAt}"` : ''}`);
+  const visited = new Set();
+  const walkedSections = new Set();
+  visited.add(section.key);
+  if (startAt) {
+    if (section.expanded === 'false') {
+      await robustClick(navFrame.locator(`[data-pcx-idx="${section.idx}"]`), `"${section.key}"`);
+      await waitForSettled(page);
+    }
+    navFrame = (await findFrame(page, CONFIG.navSelector, 5000)) || navFrame;
+    await scrollNavToEnd(navFrame);
+    items = await collectNavItems(navFrame);
+    section = items.find((it) => matchesSection(it, sectionName)) ?? section;
+    const start = findSectionChild(items, section, beforeKeys, startAt);
+    if (!start) {
+      const after = items.slice(items.findIndex((it) => it.key === section.key) + 1)
+        .filter((it) => !isNavSection(it))
+        .map((it) => it.label);
+      console.warn(`  ! --from "${startAt}" not found under "${section.label}"`);
+      if (after.length) console.warn(`    visible children: ${after.join(', ')}`);
+      return { visited: 0 };
+    }
+    for (const it of items) {
+      if (it.key === start.key) break;
+      if (underSection(it, section, items, beforeKeys)) visited.add(it.key);
+    }
+    console.log(`  → starting at "${start.label}"`);
+  } else {
+    try {
+      await visitNavItem(page, section, navFrame, { walkedSections, onRecord });
+    } catch (err) {
+      if (err instanceof ScrapeStopped) throw err;
+      errors.push({ key: section.key, message: String(err.message || err).split('\n')[0] });
+      console.warn(`  ! ${section.key}: ${String(err.message || err).split('\n')[0]}`);
+    }
+  }
+
+  for (let n = 0; n < CONFIG.maxItems; n++) {
+    await waitIfPaused(page);
+    navFrame = (await findFrame(page, CONFIG.navSelector, 5000)) || navFrame;
+    items = await collectNavItems(navFrame);
+    section = items.find((it) => matchesSection(it, sectionName)) ?? section;
+    if (section.expanded === 'false') {
+      await robustClick(navFrame.locator(`[data-pcx-idx="${section.idx}"]`), `"${section.key}"`);
+      await waitForSettled(page);
+      continue;
+    }
+    const item = items.find((it) => !visited.has(it.key) && underSection(it, section, items, beforeKeys));
+    if (!item) break;
+    visited.add(item.key);
+    try {
+      await visitNavItem(page, item, navFrame, { walkedSections, onRecord });
+    } catch (err) {
+      if (err instanceof ScrapeStopped) throw err;
+      errors.push({ key: item.key, message: String(err.message || err).split('\n')[0] });
+      console.warn(`  ! ${item.key}: ${String(err.message || err).split('\n')[0]}`);
+    }
+    await saveSession(context, page);
+    await page.waitForTimeout(CONFIG.delayBetweenScreensMs);
+  }
+  return { visited: visited.size };
+}
+
 // Scrapes the return open in `page` into outPath. `run.save` is exposed so a
 // Ctrl-C mid-scrape can still write what was collected.
 async function scrapeReturn(page, context, navFrame, outPath, run, aprilId) {
-  const result = {
-    meta: {
-      source: 'Intuit ProConnect',
-      scriptVersion: '0.7.0',
-      extractedAt: new Date().toISOString(),
-      pageTitle: await page.title(),
-      url: page.url(),
-      ...(aprilId ? { aprilId } : {}),
-    },
-    screens: [],
-    errors: [],
-  };
+  const existing = SECTION_ARG && fs.existsSync(outPath)
+    ? (() => { try { return JSON.parse(fs.readFileSync(outPath, 'utf8')); } catch { return null; } })()
+    : null;
+  const result = existing?.screens
+    ? existing
+    : {
+      meta: {
+        source: 'Intuit ProConnect',
+        scriptVersion: '0.7.0',
+        extractedAt: new Date().toISOString(),
+        pageTitle: await page.title(),
+        url: page.url(),
+        ...(aprilId ? { aprilId } : {}),
+      },
+      screens: [],
+      errors: [],
+    };
+  result.meta ??= {};
+  result.screens ??= [];
+  result.errors ??= [];
+  if (aprilId) result.meta.aprilId = aprilId;
+  if (SECTION_ARG) result.meta.section = SECTION_ARG;
   const save = () => fs.writeFileSync(outPath, JSON.stringify(result, null, 2));
   run.save = () => {
     result.meta.interruptedAt = new Date().toISOString();
     save();
   };
+  const onRecord = (r) => upsertScreen(result, r, save);
 
   await openInputReturn(page);
   navFrame = (await findFrame(page, CONFIG.navSelector, 5000)) || navFrame;
-  const visited = new Set();
-  const walkedSections = new Set(); // Details sections (and Quick Entry grids) already walked
-  for (let n = 0; n < CONFIG.maxItems; n++) {
-    await waitIfPaused(page);
-    navFrame = (await findFrame(page, CONFIG.navSelector, 5000)) || navFrame;
-    const items = await collectNavItems(navFrame);
-    const item = items.find((it) => !visited.has(it.key));
-    if (!item) break;
-    visited.add(item.key);
-
-    try {
-      const before = await contentSignature(await findFrame(page, CONFIG.contentSelector, 1000));
-      const loc = navFrame.locator(`[data-pcx-idx="${item.idx}"]`);
-      await loc.scrollIntoViewIfNeeded({ timeout: 5000 });
-      await robustClick(loc, `"${item.key}"`);
-
-      const changed = await waitForContentChange(page, before);
-      const settled = await waitForSettled(page);
-      const record = { key: item.key, path: item.path, navLabel: item.label, contentChanged: changed, settled };
-
-      // Group toggles (expand/collapse) usually don't change the content pane; skip dumping those.
-      let frame = null;
-      if (changed || item.expanded === null) {
-        frame = await findFrame(page, CONFIG.contentSelector, 3000);
-        const screen = frame ? await extractScreen(frame) : null;
-        if (screen) Object.assign(record, screen, { view: screenView(screen.title) });
-        else record.note = 'content container not found after click';
-      } else {
-        record.note = 'content did not change; likely a group toggle';
+  let visited = 0;
+  if (SECTION_ARG) {
+    const walked = await walkNavSection(page, context, SECTION_ARG, { onRecord, errors: result.errors, from: FROM_ARG });
+    visited = walked.visited;
+  } else {
+    const seen = new Set();
+    const walkedSections = new Set();
+    const expandTried = new Set();
+    for (let n = 0; n < CONFIG.maxItems; n++) {
+      await waitIfPaused(page);
+      navFrame = (await findFrame(page, CONFIG.navSelector, 5000)) || navFrame;
+      const items = await collectNavItems(navFrame);
+      const item = items.find((it) => !seen.has(it.key));
+      if (!item) {
+        // Groups still collapsed hide their children (General > Dependents); open each once and keep walking.
+        const collapsed = items.find((it) => it.expanded === 'false' && !expandTried.has(it.key));
+        if (!collapsed) break;
+        expandTried.add(collapsed.key);
+        console.log(`  → expanding collapsed "${collapsed.key}"`);
+        await robustClick(navFrame.locator(`[data-pcx-idx="${collapsed.idx}"]`), `"${collapsed.key}"`).catch(() => {});
+        await waitForSettled(page);
+        continue;
       }
-      result.screens.push(record);
-      console.log(`[${result.screens.length}] ${item.key}  (${record.fields ? record.fields.length + ' fields' : record.note})`);
-
-      const pushRecord = (r) => {
-        result.screens.push(r);
-        console.log(`[${result.screens.length}] ${r.key}  (${r.fields ? r.fields.length + ' fields' : r.error || r.note})`);
-        save();
-      };
-      // Entry tabs / chunk sections are walked from wherever the nav item
-      // lands: any screen that has them (a Details screen, or an untitled one
-      // like Adjustments to Income with only a chunk bar), or a Quick Entry
-      // grid switched to Details mode (never back to the grid after that).
-      // Parent nav items re-show the previous screen unchanged, so only walk
-      // on a real change.
-      const fresh = changed && frame;
-      const walkBase = { key: `${item.key} > Details`, path: [...item.path, 'Details'], navLabel: item.label };
-      let onDetails = fresh && record.view !== 'quick-entry';
-      if (fresh && record.view === 'quick-entry' && !walkedSections.has(`grid:${record.title}`)) {
-        walkedSections.add(`grid:${record.title}`);
-        console.log('  → Quick Entry: switching to Details');
-        if (await switchToDetailsMode(page, frame)) {
-          walkBase.detailsOf = item.key; // the grid is only a fallback for these
-          onDetails = true;
-        } else {
-          console.log('  ! stayed on Quick Entry; Details walk skipped');
-        }
+      seen.add(item.key);
+      try {
+        await visitNavItem(page, item, navFrame, { walkedSections, onRecord });
+      } catch (err) {
+        if (err instanceof ScrapeStopped) throw err;
+        result.errors.push({ key: item.key, message: String(err.message || err).split('\n')[0] });
+        console.warn(`  ! ${item.key}: ${String(err.message || err).split('\n')[0]}`);
       }
-      if (onDetails) {
-        const detailsFrame = await findFrame(page, CONFIG.contentSelector, 3000);
-        const title = detailsFrame ? (await extractScreen(detailsFrame))?.title : '';
-        // After a QE→Details switch the nav dump is the grid, so still walk even
-        // when there is only one view (no tabs / no chunk bar).
-        const sectionKey = (await detailsSectionKey(page, title, item.label))
-          ?? (walkBase.detailsOf ? `from-grid:${walkBase.detailsOf}` : null);
-        if (sectionKey === null) {
-          // Landed on Details with nothing to walk; the nav-level dump has it.
-        } else if (!walkedSections.has(sectionKey)) {
-          walkedSections.add(sectionKey);
-          const n = await walkDetails(page, walkBase, pushRecord);
-          // This entry was dumped again, with all its sections, by the walk.
-          if (n > 0 && record.view !== 'quick-entry') record.supersededBy = walkBase.key;
-        } else {
-          record.supersededBy = 'Details section already walked from another nav item';
-        }
-      }
-
-      // If clicking collapsed an expanded section, re-expand it so its children stay reachable.
-      if (item.expanded === 'true') {
-        const after = (await collectNavItems(navFrame)).find((it) => it.key === item.key);
-        if (after && after.expanded === 'false') {
-          await robustClick(navFrame.locator(`[data-pcx-idx="${after.idx}"]`), `"${after.key}"`);
-          await waitForSettled(page);
-        }
-      }
-    } catch (err) {
-      if (err instanceof ScrapeStopped) throw err;
-      result.errors.push({ key: item.key, message: String(err.message || err).split('\n')[0] });
-      console.warn(`  ! ${item.key}: ${String(err.message || err).split('\n')[0]}`);
+      save();
+      await saveSession(context, page);
+      await page.waitForTimeout(CONFIG.delayBetweenScreensMs);
     }
-
-    save(); // write after every screen so partial progress survives a crash
-    await saveSession(context, page); // and the login, in case the browser gets killed
-    await page.waitForTimeout(CONFIG.delayBetweenScreensMs);
+    visited = seen.size;
   }
 
-  try {
-    result.checkReturn = await dumpCheckReturn(page);
-  } catch (err) {
-    result.checkReturn = { error: String(err.message || err).split('\n')[0] };
-    console.warn(`  ! Check return: ${result.checkReturn.error}`);
+  if (!SECTION_ARG) {
+    try {
+      result.checkReturn = await dumpCheckReturn(page);
+    } catch (err) {
+      result.checkReturn = { error: String(err.message || err).split('\n')[0] };
+      console.warn(`  ! Check return: ${result.checkReturn.error}`);
+    }
   }
   result.meta.finishedAt = new Date().toISOString();
-  result.meta.navItemsVisited = visited.size;
+  result.meta.navItemsVisited = visited;
+  result.meta.updatedAt = new Date().toISOString();
   run.save = null;
   save();
   console.log(`\nDone: ${result.screens.length} screens, ${result.errors.length} errors -> ${outPath}`);
@@ -1318,6 +2426,7 @@ async function manualRecord(page, item) {
   const frame = await findFrame(page, CONFIG.contentSelector, 3000);
   const screen = frame ? await extractScreen(frame) : null;
   if (!screen) return null;
+  await captureAddonDetails(page, frame, screen);
   const view = screenView(screen.title);
   const tabs = await detailTabs(frame);
   const { chunks } = await findChunkBar(page, 500, 1500);
@@ -1371,12 +2480,45 @@ async function manualDump(page, context, outPath, aprilId) {
   console.log('Click a left-nav item in Firefox, open the section/entry you want, then:');
   console.log('  Enter      dump the screen showing');
   console.log('  w + Enter  walk every section and entry tab of the Details screen showing');
+  console.log('  s + Enter  walk every left-nav item under the current sidebar group (or State & Local)');
+  console.log('  s <name>   walk that sidebar group (e.g. s State & Local)');
+  console.log('  s from <item>   start that walk at a left-nav label (e.g. s from MA Income)');
+  console.log('  s <name> from <item>   same, for a named group');
   console.log('  c + Enter  open Check return and dump every Tax summary item (federal + states)');
   console.log('  f + Enter  on Check return already: dump every Tax summary item (federal + states)');
   console.log('  q + Enter  finish this return');
   for (;;) {
-    const cmd = (await ask('> ')).toLowerCase();
+    const raw = await ask('> ');
+    const cmd = raw.toLowerCase();
     if (cmd === 'q') break;
+    if (cmd === 's' || cmd.startsWith('s ')) {
+      const named = raw.slice(1).trim();
+      const fromOnly = named.match(/^from\s+(.+)$/i);
+      const fromSplit = !fromOnly && named.match(/^(.*?)\s+from\s+(.+)$/i);
+      const sectionPart = fromOnly ? '' : (fromSplit ? fromSplit[1].trim() : named);
+      const fromPart = fromOnly ? fromOnly[1].trim() : (fromSplit ? fromSplit[2].trim() : FROM_ARG);
+      const navFrame = await findFrame(page, CONFIG.navSelector, 3000);
+      const current = navFrame ? await currentNavItem(navFrame) : null;
+      const sectionName = sectionPart
+        || SECTION_ARG
+        || (current && isNavSection(current) ? current.label : null)
+        || current?.path?.find((p) => NAV_SECTIONS.has(p))
+        || 'State & Local';
+      try {
+        await walkNavSection(page, context, sectionName, {
+          onRecord: (r) => upsert({ ...r, manual: true }),
+          errors: result.errors,
+          from: fromPart,
+        });
+      } catch (err) {
+        const message = String(err.message || err).split('\n')[0];
+        result.errors.push({ at: new Date().toISOString(), message });
+        console.warn(`  ! ${message}`);
+      }
+      save();
+      await saveSession(context, page);
+      continue;
+    }
     if (cmd === 'c' || cmd === 'f') {
       try {
         if (cmd === 'f') await waitForPageStable(page);
@@ -1390,7 +2532,7 @@ async function manualDump(page, context, outPath, aprilId) {
       save();
       continue;
     }
-    if (cmd && cmd !== 'w') { console.log('  Enter, w, c, f or q.'); continue; }
+    if (cmd && cmd !== 'w') { console.log('  Enter, w, s, c, f or q.'); continue; }
     try {
       const navFrame = await findFrame(page, CONFIG.navSelector, 3000);
       const item = navFrame ? await currentNavItem(navFrame) : null;
@@ -1399,8 +2541,16 @@ async function manualDump(page, context, outPath, aprilId) {
         continue;
       }
       if (cmd === 'w') {
+        let qeRows = [];
+        if (await currentScreenView(page) === 'quick-entry') {
+          qeRows = await listQuickEntryRows(page);
+          if (!(await switchToDetailsMode(page))) {
+            console.warn('  ! still Quick Entry; click the title-bar Details hamburger and try w again.');
+            continue;
+          }
+        }
         const n = await walkDetails(page, { key: `${item.key} > Details`, path: [...item.path, 'Details'], navLabel: item.label },
-          (r) => upsert({ ...r, manual: true }));
+          (r) => upsert({ ...r, manual: true }), new Set(), { qeRows, startRow: 0 });
         if (!n) console.log('  nothing to walk (no sections or entry tabs); press Enter to dump the screen instead.');
       } else {
         await waitForSettled(page);
@@ -1546,7 +2696,11 @@ async function askAprilId(outPath) {
   return answer || prior;
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+if (require.main === module) {
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}
+
+module.exports = { CONFIG, captureAddonDetails, chunkButtons };

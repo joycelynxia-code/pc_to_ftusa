@@ -52,12 +52,15 @@ function clickHook() {
     for (let a = target; a && testidChain.length < 6; a = a.parentElement) {
       if (a.getAttribute?.('data-testid')) testidChain.push(a.getAttribute('data-testid'));
     }
+    const zero = target?.closest?.('.pro-input-zero-return, [data-testid="zero-prefix-button"], [data-testid*="zero-prefix"]');
     window.__pcxClick?.({
       at: new Date().toISOString(),
       frameUrl: location.href,
       target: describe(target),
       actionable: actionable && actionable !== target ? describe(actionable) : null,
       testidChain,
+      zeroReturn: zero ? describe(zero) : null,
+      zeroReturnParent: zero?.parentElement ? describe(zero.parentElement) : null,
     });
   }, true);
 }
@@ -121,6 +124,14 @@ async function main() {
     open = { entry, timer };
   });
   await context.addInitScript(clickHook);
+  const hookAll = async () => {
+    for (const frame of page.frames()) {
+      await frame.evaluate(clickHook).catch(() => {});
+    }
+  };
+  await hookAll();
+  page.on('framenavigated', (frame) => { frame.evaluate(clickHook).catch(() => {}); });
+  page.on('frameattached', (frame) => { frame.evaluate(clickHook).catch(() => {}); });
 
   if (!alreadyInApp(page)) {
     await restoreSession(context);

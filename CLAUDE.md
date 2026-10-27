@@ -3,17 +3,23 @@
 - No comments restating what the code already says
 - Limit comments to 1-2 lines maximum
 
-## ProConnect payloads (`"source": "proconnect"`)
-Made by `scrape/normalize-proconnect.js` or `lib/extract-pc-dump.js`, keyed by IRS form/line (`client.*`, `f1099r[]`, `sch_c[]`, ...). `mapping/pc-source.js` rebinds FTUSA's `ftusa/fields.json` at load: `pc` / `pcTransform` / `pcDerivedFrom` / `pcConstant` / `pcEnumMap` replace the April source, `pcItems` / `pcCondition` / `pcLoop` / `pcNavButton` the screen-level ones, `pcArrayPath` a subRepeat's. April-only fields resolve to nothing (FTUSA's default stays) and April-only lists get no items.
-- Bindings go in `mapping/bindings.json`, keyed by FTUSA concept (`ftusa/ftusa-dictionary.json`). Never add `pc*` keys to `ftusa/fields.json`.
-- No-source Yes/No placeholders are `"pcConstant": false` + `"_pcNeedsMapping": true`.
-- If a needed value isn't in the payload at all, the fix is in `scrape/pc-map.json` (or the scraper), then re-run the normalizer — or bind the dictionary key with `pcKey`.
-- Never rewrite `bindings.json` or `ftusa/fields.json` with a JSON round-trip: edit in place (`fields.json` mixes escaped and literal unicode).
+## ProConnect → April (`lib/pc-to-april`)
+Default fill converts an extracted PC profile to April shape and runs stock `../ftusa_automation` (no overlay, no loader).
+- Input is the extractor profile: `_keyed` / `pc_items` plus hand-built arrays (`w2[]`, `sch_c[]`, …) for structure and anonymized identity. Never read the raw dump to work around a missing key.
+- Declarative 1:1 rules live in `mapping/pc-to-april.json` as `april path ← (form, dumpId) + transform`. Resolve the key at load from `mapping/pc-federal-dictionary.json`; never match by key string. Regenerate with `node scripts/seed-pc-to-april.mjs`.
+- Reviewed rules that don't come from `fields.json`/`bindings.json` go in `mapping/pc-to-april-extra.json` (same shape, loaded after the seeded file, not touched by the seed). Candidates: `mapping/april-unmatched-pc-classified.json`.
+- List/owner/flag/default logic lives in `lib/pc-to-april/<form>.js`. Derived/constant/gate bindings that the seed skipped are rebuilt there.
+- Extractor gaps (missing dump values): fix `scrape/pc-map.json` / the scraper / `lib/extract-pc-dump.js` or rebuild the dictionary — not the converter.
+- April gaps (PC value, no April path): add an optional April-style path, record it in `mapping/april-gaps.json`, map it in `ftusa_automation/mapping/fields.json`. No `pc*` keys on that file. Recheck `april-gaps.json` against `april-diy-filer-profile-fields-2025.json` on schema updates.
+- Anonymization happens only in `anonymizeExtract`. The converter must not invent identity data. `lib/pc-to-april/identity.js` lists the identity paths.
+
+## Bindings (`mapping/bindings.json`)
+Seed input for `mapping/pc-to-april.json` (`scripts/seed-pc-to-april.mjs`); nothing reads it at fill time. Keyed by FTUSA concept. Never add `pc*` keys to `fields.json`. Edit `fields.json` only in `../ftusa_automation/mapping/` (no local copy; April→FTUSA fills share it), and check edits don't change existing April paths, concepts or resolver names. Never JSON-round-trip `bindings.json` or `fields.json` (unicode mix).
 
 ## Dictionary keys (`mapping/pc-federal-dictionary.json`)
-- `pcKey` / `pcKeys` + `pcKeyTransform` bind a concept to dictionary keys; `pc-source.js` only uses them when no hand-written `pc` / `pcDerivedFrom` / `pcConstant` exists, and only for transforms implemented in `ftusa/resolvers.js` (`PC_KEY_TRANSFORMS`).
-- Keys are slugs and change when the builder's labeling changes. Track matches by `(form, dumpId)` and re-resolve keys after a rebuild; never by key string.
-- Only high-confidence matches go into `bindings.json`; medium ones stay in `mapping/pc-ftusa-matches.json` until checked.
+- Track matches by `(form, dumpId)` and re-resolve keys after a rebuild.
+- State residency details (county, school district, NYC/Yonkers, …) live in each state's section of PC General > Client Information (`XX-nnn-*` ids, form `client`, keys `client.<state>_information.*`). They come into the dictionary from an all-states Client Information dump (`--extend scrape/output/proconnect_dump_2026-10-22T19-40-20-429Z.json`); read them with `keyedByDumpId(pc, "client", id)`, not hand-picked extractor fields.
+- High-confidence PC↔April label matches go in `mapping/pc-april-matches.json` (`node mapping/match-pc-april.js`); review before seeding.
 
 ## Privacy
-Dumps, runs, `scrape/output/` and `mapping/pc-dictionary.json` hold client PII; `scrape/.pc-session.json` and `scrape/.pc-firefox-profile/` hold live login tokens. Keep them git-ignored and never copy raw values into the dictionary or bindings.
+Dumps, runs, `baselines/`, `scrape/output/` and `mapping/pc-dictionary.json` hold client PII; `scrape/.pc-session.json` and `scrape/.pc-firefox-profile/` hold live login tokens. Keep them git-ignored and never copy raw values into the dictionary or bindings.

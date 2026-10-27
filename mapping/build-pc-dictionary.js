@@ -42,7 +42,7 @@ export const FORMS = {
   "Pensions, IRAs (1099-R)": { form: "f1099r", pcForm: "f1099r" },
   "Gambling Winnings / Losses (W-2G)": { form: "w2g" },
   "SS Benefits, Alimony, Misc. Income": { form: "ss_misc", pcForm: "f1099misc" },
-  "Tax Refund, Unempl. Comp. (1099-G)": { form: "f1099g" },
+  "Tax Refund, Unempl. Comp. (1099-G)": { form: "f1099g", pcForm: "f1099g" },
   "Education Distributions (1099-Q)": { form: "f1099q" },
   "ABLE Distributions (1099-QA)": { form: "f1099qa" },
   "Business Income (Sch C)": { form: "sch_c", pcForm: "sch_c" },
@@ -65,6 +65,35 @@ export const FORMS = {
   "Form 1095-A - Health Insurance Marketplace Statement": { form: "f1095a" },
   "Children, Dependents": { form: "f2441_dependents" },
   "Care Providers": { form: "f2441_providers" },
+  "MA Schedule HC": { form: "ma_hc" },
+  "Alt. ID for the Exemp. Credit": { form: "alt_id_exemp_credit" },
+  "GAForm 500-NOL": { form: "ga_form_500_nol" },
+  "Kentucky Inventory Tax Credit": { form: "ky_inventory_tax_credit" },
+  "Kentucky Inventory Tax Credit Worksheet (WKS INV)": { form: "ky_inventory_tax_wks" },
+  "Michigan": { form: "michigan" },
+  "Michigan Net Operatiing Loss Schedule MI-1045": { form: "mi_1045_nol" },
+  "Missouri Form MO-2ENT (E-file only)": { form: "mo_2ent" },
+  "New York EZ ITC & EIC Credits (Form IT-603)": { form: "ny_it603_ez_itc_eic" },
+  "Ohio Credits": { form: "ohio_credits" },
+  "CA Form 3805Z - Wks I, Sec B, Part I": { form: "ca_3805z_wks_i_b_i" },
+  "CA Form 3805Z- Wks I, Sec B, Part II": { form: "ca_3805z_wks_i_b_ii" },
+  "CA Form 3805Z - Wks I, Sec B, Part III": { form: "ca_3805z_wks_i_b_iii" },
+  "HI Credit for Renewable Energy Technologies": { form: "hi_renewable_energy" },
+  "HI Credit for Renewable Energy Technologies (N-342A e-File Only)": { form: "hi_renewable_energy_n342a" },
+  "NY Conservation Easement Credit (IT-242) Easement Identity Info.": { form: "ny_it242_easement_id" },
+  "NY Conservation Easement Credit (IT-242) Individual": { form: "ny_it242_individual" },
+  "NY Conservation Easement Credit (IT-242) Passthrough": { form: "ny_it242_passthrough" },
+  "IL Cred for Qualified Ed - Children": { form: "il_cred_qual_ed_children" },
+  "IL Cred for Qualified Ed - Schools": { form: "il_cred_qual_ed_schools" },
+  "MA Lead Paint Credit": { form: "ma_lead_paint_credit" },
+  "MA Lead Paint Credit for Passthru Entities": { form: "ma_lead_paint_passthru" },
+  "ME 1099ME Withholding from Pship": { form: "me_1099me_pship" },
+  "ME 1099ME Withholding from Scorp": { form: "me_1099me_scorp" },
+  "ME 1099ME Withholding from Trust": { form: "me_1099me_trust" },
+  "MI First-Time Home Buyer Savings": { form: "mi_home_buyer_savings" },
+  "MI First-Time Home Buyer Withdrawals": { form: "mi_home_buyer_withdrawals" },
+  "NY Mortgage Credit (IT-256) - Ind": { form: "ny_it256_ind" },
+  "NY Mortgage Credit (IT-256) - K-1": { form: "ny_it256_k1" },
   "CTC, EIC, Oth Credits": { form: "credits" },
   "Credit to Holders of Tax Credit Bonds (8912)": { form: "f8912" },
   "Alternative Minimum Tax (6251)": { form: "f6251" },
@@ -185,7 +214,7 @@ export const SINGLE_INSTANCE = new Set([
 
 // Nav nodes that don't navigate: section headers and collapsible groups re-capture the prior page.
 export const SKIP_SCREEN =
-  /^Chevron |^Select form$|^Manual Entry Forms$|^Paid Preparer's Due Diligence|^(Income|Deductions|Credits|Taxes|Other|State & Local|Miscellaneous Forms|Payments, Penalties & Extensions)$/;
+  /^Chevron |^Select form$|^Manual Entry Forms$|^Paid Preparer's Due Diligence|^(Income|Deductions|Credits|Taxes|Other|State & Local|Miscellaneous Forms|Payments, Penalties & Extensions|Modifications|Contributions|Other Credits|Other State Tax Credit|Part-Yr\.\/Nonres\. Information)$/;
 // Newer scrapes record collapsible groups without the "Chevron" prefix; they still re-capture
 // the page before them, so a non-tab screen whose inputs equal the previous screen's is skipped.
 export function recapturedScreens(dump) {
@@ -245,7 +274,11 @@ function slug(s, max = 48) {
 
 export function formOf(screen) {
   const title = screen.path?.[0] ?? screen.key;
-  return FORMS[title] ?? { form: slug(title, 24), unknownForm: true };
+  if (FORMS[title]) return FORMS[title];
+  // State & Local screens: "AL Income", "WI Sch. VC". Keep slugs unique enough
+  // that two titles don't collapse (overrides live in FORMS).
+  if (/^[A-Z]{2}\s/.test(title)) return { form: slug(title, 40) };
+  return { form: slug(title, 24), unknownForm: true };
 }
 
 function tabOf(screen) {
@@ -268,23 +301,29 @@ function defaultOf(f) {
   return v;
 }
 
+// All-caps lines are column headers (TAXPAYER, SPOUSE) except form-number sub-headers like "1099-NEC" / "1099-MISC".
+const FORM_HEADING = /^(?=.*-)(?=.*[A-Z])(?:[A-Z]{1,4}-)?\d{1,4}(?:-[A-Z0-9]+)?$/;
+
 // Section headings aren't on the fields; they're the rawText lines skipped between consecutive labels.
 function headingsFromRawText(screen, screenLabels) {
   const lines = String(screen.rawText ?? "").split("\n").map(cleanText).filter(Boolean);
   const out = new Map();
   let ptr = 0;
   let heading = null;
+  let lastText = null;
   for (const f of screen.fields ?? []) {
     const text = cleanText(f.grid?.row ?? (JUNK_LABEL.test(f.label ?? "") ? "" : f.label));
-    if (!text) {
+    // City / State / ZIP cells share one line; matching again would jump to the next section's copy.
+    if (!text || (/ \/ /.test(text) && text === lastText)) {
       out.set(f, heading);
       continue;
     }
+    lastText = text;
     const j = lines.findIndex((l, i) => i >= ptr && (l === text || l.startsWith(text)));
     if (j >= 0) {
       const skipped = lines
         .slice(ptr, j)
-        .filter((l) => l.length <= 60 && l !== l.toUpperCase() && !/^Details: |^NOTE/i.test(l) && !screenLabels?.has(l));
+        .filter((l) => l.length <= 60 && (l !== l.toUpperCase() || FORM_HEADING.test(l)) && !/^Details: |^NOTE/i.test(l) && !screenLabels?.has(l));
       if (skipped.length) heading = skipped[skipped.length - 1];
       ptr = j + 1;
     }
@@ -419,9 +458,12 @@ function resolveLabels(screen, screenLabels, primary) {
       rowCtx = null;
     }
     const parts = row && / \/ /.test(row) ? row.split(" / ").map((s) => s.trim()) : null;
-    const info = row && g ? rowInfo.get(row) : null;
+    // PC lays out City / State / ZIP like a grid row, so its grid section/column are whatever heading
+    // sits above; rowInfo is shared by every address block on the screen. The screen text has the real one.
+    const addressRow = !!(g && parts);
+    const info = row && g && !addressRow ? rowInfo.get(row) : null;
     let column = g?.column && !NOISE_COLUMN.test(g.column) && g.column.length <= 60 ? cleanText(g.column) : null;
-    if (column && !primary && !KNOWN_COLUMN.test(column)) column = null;
+    if (column && (!primary || addressRow) && !KNOWN_COLUMN.test(column)) column = null;
     if (!column && info && g && !PRIOR_YEAR.test(g.column ?? "")) {
       const k = primarySeen.get(row) ?? 0;
       primarySeen.set(row, k + 1);
@@ -429,7 +471,7 @@ function resolveLabels(screen, screenLabels, primary) {
       if (named.length === info.primary && named.length > 1) column = named[k] ?? null;
     }
     const gridSection = g?.section && !NOISE_SECTION.test(g.section) ? cleanText(g.section) : null;
-    const section = g ? gridSection ?? info?.section ?? null : headings.get(f) ?? null;
+    const section = g && !addressRow ? gridSection ?? info?.section ?? null : headings.get(f) ?? null;
     let label = rawLabel ?? row ?? f.attributes?.["aria-label"] ?? "";
     if (!rawLabel && parts && part != null && parts[part]) label = parts[part];
     else if (!rawLabel && row && part > 0 && !column) label = `${row} (${part + 1})`;
@@ -486,18 +528,17 @@ async function loadJson(p) {
 
 async function main() {
   const argv = process.argv.slice(2);
-  const supplements = [];
-  const extensions = [];
+  // Command-line order is claim order: the first dump to see a field names its key, so new dumps go last.
+  const added = [];
   const positional = [];
   for (let i = 0; i < argv.length; i++) {
-    if (argv[i] === "--supplement") supplements.push(argv[++i]);
-    else if (argv[i] === "--extend") extensions.push(argv[++i]);
+    if (argv[i] === "--supplement") added.push({ path: argv[++i], primary: false });
+    else if (argv[i] === "--extend") added.push({ path: argv[++i], primary: true, extend: true });
     else positional.push(argv[i]);
   }
   const primaryPath = positional[0] ?? "dumps/empty_pc_dump.json";
   const dumps = [{ path: primaryPath, dump: await loadJson(primaryPath), primary: true }];
-  for (const p of supplements) dumps.push({ path: p, dump: await loadJson(p), primary: false });
-  for (const p of extensions) dumps.push({ path: p, dump: await loadJson(p), primary: true, extend: true });
+  for (const d of added) dumps.push({ ...d, dump: await loadJson(d.path) });
   for (const d of dumps) d.recaptured = recapturedScreens(d.dump);
 
   const pcToConcepts = invertBindings();
@@ -516,80 +557,83 @@ async function main() {
   const unknownForms = new Set();
   const visitedForms = new Map();
 
-  for (const { dump, primary, extend, recaptured } of dumps) {
+  // Supplement entries #2+ mostly repeat entry #1's ids; they run after every dump so they only add ids
+  // nothing else has (NY W-2 "New York City income tax withheld") and never rename existing keys.
+  const work = [];
+  const deferred = [];
+  for (const d of dumps) {
     // Tabbed entry screens first so a form's landing page (same fields, no tab) doesn't claim them.
-    const screens = [...(dump.screens ?? [])].sort((a, b) => Number(!a.detailsGroup) - Number(!b.detailsGroup));
-    for (const s of screens) {
-      if (SKIP_SCREEN.test(s.key) || !s.fields?.length || recaptured.has(s)) {
-        skippedScreens.push(s.key);
-        continue;
-      }
-      const { form, pcForm, unknownForm } = formOf(s);
-      if (unknownForm) unknownForms.add(s.path?.[0] ?? s.key);
-      const tab = tabOf(s);
-      const entry = entryOf(s);
-      const title = s.path?.[0] ?? s.key;
-      const fv = visitedForms.get(form) ?? { title, tabs: new Set(), views: new Set(), sources: new Set() };
-      if (tab) fv.tabs.add(tab);
-      if (s.view) fv.views.add(s.view);
-      fv.sources.add(primary ? "empty" : "supplement");
-      visitedForms.set(form, fv);
-      // Supplement entries #2+ repeat entry #1's ids; one row per id is enough.
-      if (entry && entry > 1 && !primary) continue;
+    const screens = [...(d.dump.screens ?? [])].sort((a, b) => Number(!a.detailsGroup) - Number(!b.detailsGroup));
+    for (const s of screens) (!d.primary && entryOf(s) > 1 ? deferred : work).push({ ...d, s });
+  }
+  for (const { primary, extend, recaptured, s } of [...work, ...deferred]) {
+    if (SKIP_SCREEN.test(s.key) || !s.fields?.length || recaptured.has(s)) {
+      skippedScreens.push(s.key);
+      continue;
+    }
+    const { form, pcForm, unknownForm } = formOf(s);
+    if (unknownForm) unknownForms.add(s.path?.[0] ?? s.key);
+    const tab = tabOf(s);
+    const entry = entryOf(s);
+    const title = s.path?.[0] ?? s.key;
+    const fv = visitedForms.get(form) ?? { title, tabs: new Set(), views: new Set(), sources: new Set() };
+    if (tab) fv.tabs.add(tab);
+    if (s.view) fv.views.add(s.view);
+    fv.sources.add(primary ? "empty" : "supplement");
+    visitedForms.set(form, fv);
 
-      for (const r of resolveLabels(s, labelsByScreen.get(s.key), primary)) {
-        const { f, label, column, section } = r;
-        const row = r.row && r.row !== label ? r.row : null;
-        const id = f.attributes?.id;
-        if (!id || /_choice$|QuickEntry-grid-search/.test(id)) continue;
-        if (/QuickEntry-.*idx-[1-9]/.test(id) || /^Filter by |^QuickEntry-.*placeholder/.test(f.label ?? "")) continue;
-        if (f.type === "hidden" || f.visible === false) continue;
-        if (PRIOR_YEAR.test(f.grid?.column ?? "")) continue;
-        const rowKey = `${form}|${id}`;
-        const unlabeled = !label || JUNK_LABEL.test(label) || label === id;
-        // Labeled keys never move; an id-slug key gives way when a newer empty scrape labels the field.
-        const prev = rows.get(rowKey);
-        if (prev && !(extend && prev.unlabeled && !unlabeled)) continue;
-        if (prev) keys.delete(prev.key);
-        const quick = s.view === "quick-entry" || /^QuickEntry-/.test(id);
-        let base = [form, tab && slug(tab, 24), quick && "quick_entry", section && slug(section, 24), slug(relativeYear(row), 40), unlabeled ? slug(id) : slug(relativeYear(label))]
-          .filter(Boolean)
-          .join(".");
-        if (column) base += `__${slug(relativeYear(column), 24)}`;
-        let key = base || `${form}.${slug(id)}`;
-        for (let n = 2; keys.has(key); n++) key = `${base}_${n}`;
-        keys.add(key);
+    for (const r of resolveLabels(s, labelsByScreen.get(s.key), primary)) {
+      const { f, label, column, section } = r;
+      const row = r.row && r.row !== label ? r.row : null;
+      const id = f.attributes?.id;
+      if (!id || /_choice$|QuickEntry-grid-search/.test(id)) continue;
+      if (/QuickEntry-.*idx-[1-9]/.test(id) || /^Filter by |^QuickEntry-.*placeholder/.test(f.label ?? "")) continue;
+      if (f.type === "hidden" || f.visible === false) continue;
+      if (PRIOR_YEAR.test(f.grid?.column ?? "")) continue;
+      const rowKey = `${form}|${id}`;
+      const unlabeled = !label || JUNK_LABEL.test(label) || label === id;
+      // Labeled keys never move; an id-slug key gives way when a newer empty scrape labels the field.
+      const prev = rows.get(rowKey);
+      if (prev && !(extend && prev.unlabeled && !unlabeled)) continue;
+      if (prev) keys.delete(prev.key);
+      const quick = s.view === "quick-entry" || /^QuickEntry-/.test(id);
+      let base = [form, tab && slug(tab, 24), quick && "quick_entry", section && slug(section, 24), slug(relativeYear(row), 40), unlabeled ? slug(id) : slug(relativeYear(label))]
+        .filter(Boolean)
+        .join(".");
+      if (column) base += `__${slug(relativeYear(column), 24)}`;
+      let key = base || `${form}.${slug(id)}`;
+      for (let n = 2; keys.has(key); n++) key = `${base}_${n}`;
+      keys.add(key);
 
-        const line = lineOf(unlabeled ? "" : label, r.row ?? "");
-        const pc = pcPathFor({ pcForm, id, row: r.row, column, tab });
-        const ftusa = ftusaFor(pc ? pcToConcepts.get(pc) : null);
-        const def = primary ? defaultOf(f) : undefined;
-        rows.set(rowKey, {
-          key,
-          form,
-          formTitle: title,
-          ...(tab ? { tab } : {}),
-          ...(section ? { section } : {}),
-          ...(row ? { row } : {}),
-          label: unlabeled ? null : label,
-          ...(line ? { line } : {}),
-          ...(unlabeled ? { unlabeled: true } : {}),
-          ...(column ? { column } : r.federal ? { column: "Federal" } : {}),
-          ...(STATE_COLUMN.test(column ?? "") ? { scope: "state" } : {}),
-          type: f.type,
-          ...(quick ? { quickEntry: true } : {}),
-          ...(entry && !SINGLE_INSTANCE.has(form) ? { repeat: true } : {}),
-          ...(f.disabled ? { disabled: true } : {}),
-          ...(def !== undefined ? { default: def } : {}),
-          ...(f.attributes?.name && f.type === "radio" ? { radioGroup: f.attributes.name } : {}),
-          dumpId: id,
-          screen: s.key,
-          ...(prev ? (prev.source ? { source: prev.source } : {}) : primary ? (extend ? { source: "extend" } : {}) : { source: "supplement" }),
-          ...(prev ? { relabeledFrom: prev.key } : {}),
-          ...(pc ? { pc } : {}),
-          ...(ftusa ? { ftusa } : {}),
-        });
-      }
+      const line = lineOf(unlabeled ? "" : label, r.row ?? "");
+      const pc = pcPathFor({ pcForm, id, row: r.row, column, tab });
+      const ftusa = ftusaFor(pc ? pcToConcepts.get(pc) : null);
+      const def = primary ? defaultOf(f) : undefined;
+      rows.set(rowKey, {
+        key,
+        form,
+        formTitle: title,
+        ...(tab ? { tab } : {}),
+        ...(section ? { section } : {}),
+        ...(row ? { row } : {}),
+        label: unlabeled ? null : label,
+        ...(line ? { line } : {}),
+        ...(unlabeled ? { unlabeled: true } : {}),
+        ...(column ? { column } : r.federal ? { column: "Federal" } : {}),
+        ...(STATE_COLUMN.test(column ?? "") ? { scope: "state" } : {}),
+        type: f.type,
+        ...(quick ? { quickEntry: true } : {}),
+        ...(entry && !SINGLE_INSTANCE.has(form) ? { repeat: true } : {}),
+        ...(f.disabled ? { disabled: true } : {}),
+        ...(def !== undefined ? { default: def } : {}),
+        ...(f.attributes?.name && f.type === "radio" ? { radioGroup: f.attributes.name } : {}),
+        dumpId: id,
+        screen: s.key,
+        ...(prev ? (prev.source ? { source: prev.source } : {}) : primary ? (extend ? { source: "extend" } : {}) : { source: "supplement" }),
+        ...(prev ? { relabeledFrom: prev.key } : {}),
+        ...(pc ? { pc } : {}),
+        ...(ftusa ? { ftusa } : {}),
+      });
     }
   }
 

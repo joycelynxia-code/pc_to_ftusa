@@ -42,7 +42,7 @@ const REPEAT_FROM_ITEMS = [
   [/f1099gForms/, "f1099g"],
   [/home_mortgage_interest/, "f1098"],
   [/groupInvestmentAccountVisits/, "investment_account"],
-  [/k1FormsWithPositiveAmount|k1FormsSplitByIncomeBox/, "k1"],
+  [/k1FormsWithPositiveAmount/, "k1"],
   [/f1099div/, "f1099div"],
 ];
 
@@ -60,7 +60,7 @@ const REPEAT_FROM_TITLE = [
   [/1098-E|Student Loan Interest/, "f1098e"],
   [/Form 1099-NEC|Form 1099-MISC|Type of 1099|1099-NEC Entry|1099-Misc Entry|Your 1099-NEC/, "f1099nec_misc"],
   [/Child Care Provider|Child Care Dependent|Child Care Expenses/, "childcare"],
-  [/Schedule C|Business Income \(Schedule C\)|Your Business$|Basic Business Information|Business Expenses|Home Office|Entire Home|Multiple Offices|Section 179|Self-Employ|Inventory and Cost/, "schedule_c"],
+  [/Schedule C|Business Income \(Schedule C\)|Your Business$|Basic Business Information|Business Expenses|Home Office|Entire Home|Multiple Offices|Section 179|Self-Employ|Inventory and Cost|Qualified Business Income/, "schedule_c"],
   [/Vehicle|Car Loan Interest/, "schedule_c_vehicle"],
   [/Depreciable Asset|Asset Depreciation|Prior Depreciation|Bonus Depreciation/, "depreciable_asset"],
   [/Schedule E|Rental Income|Rental Expenses|Days Rented|Real Estate Professional|Personal Use of Rental|Vacation Home/, "schedule_e"],

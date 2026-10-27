@@ -12,13 +12,15 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseAmount } from "../lib/pc-federal-summary.js";
 import { parseCsv } from "./compare-pc-federal.mjs";
-import { US_STATE_CODE_TO_NAME } from "../ftusa/resolvers.js";
+import { US_STATE_CODE_TO_NAME } from "../lib/us-states.js";
 
 // [FTUSA title (state name removed), PC label] — first rule matching the FTUSA title wins; most specific first.
 const RULES = [
   [/^federal adjusted gross income/i, /federal adjusted gross income|^federal agi/i],
-  [/additions to income|^total additions/i, /additions to income|^additions$/i],
-  [/subtractions from income|^total subtractions/i, /subtractions from income|^subtractions$/i],
+  [/additions to income|^total additions/i, /additions to income|^additions$|^total additions/i],
+  [/subtractions from income|^total subtractions/i, /subtractions from income|^subtractions$|^total subtractions/i],
+  // CA lists the SS subtraction on its own line (PC: CALIFORNIA SUBTRACTIONS > Social security benefits).
+  [/^taxable social security/i, /^social security benefits/i],
   [/^adjusted gross income/i, /^(?!federal).*adjusted gross income|^agi$/i],
   [/^total .*deductions (&|and) exemptions/i, /deductions (&|and) exemptions|total deductions/i],
   [/standard or itemized|standard\/itemized/i, /standard or itemized|standard deduction|itemized deduction/i],
@@ -43,16 +45,25 @@ function stripState(title, name) {
   return String(title).replace(new RegExp(`\\b${name}\\b`, "i"), "").replace(/\(AGI\)/i, "").replace(/\s+/g, " ").trim();
 }
 
-async function compareState(runDir, code) {
+// A missing side (fill stopped before the state summary, or no PC state summary) still yields a CSV.
+async function compareState(runDir, code, ftusaFile) {
   const name = US_STATE_CODE_TO_NAME[code] ?? code;
-  const ftusa = parseCsv(await readFile(path.join(runDir, `state-tax-summary-${code}.csv`), "utf8")).map(([title, amount]) => ({ title, amount: parseAmount(amount) ?? 0 }));
-  const pc = parseCsv(await readFile(path.join(runDir, `pc-state-summary-${code}.csv`), "utf8"))
+  const ftusaRows = ftusaFile ? parseCsv(await readFile(path.join(runDir, ftusaFile), "utf8")) : null;
+  const pcPath = path.join(runDir, `pc-state-summary-${code}.csv`);
+  const pcRows = await readFile(pcPath, "utf8").then(parseCsv, () => null);
+  const ftusa = (ftusaRows ?? []).map(([title, amount]) => ({ title, amount: parseAmount(amount) ?? 0 }));
+  const pc = (pcRows ?? [])
     .map(([section, title, amount]) => ({ section, title, amount: Number(amount), used: false }))
     .filter((r) => !PC_INFO.some((re) => re.test(r.title)));
   const label = (r) => (r.section ? `${r.section} > ${r.title}` : r.title);
+  const pcOnly = ftusaRows ? "pc-only" : "no-ftusa-summary";
 
   const out = [];
   for (const { title, amount } of ftusa) {
+    if (!pcRows) {
+      if (amount) out.push({ state: code, title, ftusa: amount, proconnect: "", diff: "", status: "no-pc-summary", pc_label: "" });
+      continue;
+    }
     const rule = RULES.find(([ft]) => ft.test(stripState(title, name)));
     const hits = rule ? pc.filter((r) => !r.used && rule[1].test(stripState(r.title, name))) : [];
     const hit = hits.find((r) => r.amount === amount) ?? hits[0];
@@ -62,7 +73,7 @@ async function compareState(runDir, code) {
     const status = !hit ? "no-pc-line" : Math.abs(diff) < 0.5 ? "match" : Math.abs(diff) <= 1 ? "rounding" : "DIFF";
     out.push({ state: code, title, ftusa: amount, proconnect: hit?.amount ?? "", diff, status, pc_label: hit ? label(hit) : "" });
   }
-  for (const r of pc) if (!r.used && r.amount && !/rate|bracket/i.test(r.title)) out.push({ state: code, title: "", ftusa: "", proconnect: r.amount, diff: "", status: "pc-only", pc_label: label(r) });
+  for (const r of pc) if (!r.used && r.amount && !/rate|bracket/i.test(r.title)) out.push({ state: code, title: "", ftusa: "", proconnect: r.amount, diff: "", status: pcOnly, pc_label: label(r) });
 
   const cols = ["state", "title", "ftusa", "proconnect", "diff", "status", "pc_label"];
   const outPath = path.join(runDir, `state-compare-${code}.csv`);
@@ -88,20 +99,32 @@ async function compareState(runDir, code) {
   };
 }
 
-/** Compares every state with both an FTUSA and a ProConnect summary in runDir. */
+export async function comparePcState(runDir, code) {
+  const files = await readdir(runDir).catch(() => []);
+  const named = `state-tax-summary-${code}.csv`;
+  const ftusaFile = files.includes(named) ? named : null;
+  if (!ftusaFile || !files.includes(`pc-state-summary-${code}.csv`)) {
+    console.log(`  ! ${path.basename(runDir)} ${code}: missing ${ftusaFile ? `pc-state-summary-${code}.csv` : named} — writing a one-sided state compare`);
+  }
+  return compareState(runDir, code, ftusaFile);
+}
+
+/** Compares every state that has an FTUSA and/or ProConnect summary in runDir. */
 export async function comparePcStates(runDir) {
   const files = await readdir(runDir).catch(() => []);
-  const ftusaStates = new Set(files.map((f) => f.match(/^state-tax-summary-([A-Z]{2})\.csv$/)?.[1]).filter(Boolean));
+  const ftusaFiles = new Map(files.map((f) => [f.match(/^state-tax-summary-([A-Z]{2})\.csv$/)?.[1], f]).filter(([c]) => c));
   const pcStates = new Set(files.map((f) => f.match(/^pc-state-summary-([A-Z]{2})\.csv$/)?.[1]).filter(Boolean));
+  // The fill also saves the first state as plain state-tax-summary.csv; older runs only have that.
+  const unclaimed = [...pcStates].filter((c) => !ftusaFiles.has(c));
+  if (files.includes("state-tax-summary.csv") && unclaimed.length === 1 && ftusaFiles.size === 0) ftusaFiles.set(unclaimed[0], "state-tax-summary.csv");
   const results = [];
-  for (const code of new Set([...ftusaStates, ...pcStates])) {
-    if (!ftusaStates.has(code) || !pcStates.has(code)) {
-      console.log(`  ! ${path.basename(runDir)} ${code}: missing ${ftusaStates.has(code) ? `pc-state-summary-${code}.csv` : `state-tax-summary-${code}.csv`} — skipping state compare`);
-      continue;
+  for (const code of new Set([...ftusaFiles.keys(), ...pcStates])) {
+    if (!ftusaFiles.has(code) || !pcStates.has(code)) {
+      console.log(`  ! ${path.basename(runDir)} ${code}: missing ${ftusaFiles.has(code) ? `pc-state-summary-${code}.csv` : `state-tax-summary-${code}.csv`} — writing a one-sided state compare`);
     }
-    results.push(await compareState(runDir, code));
+    results.push(await compareState(runDir, code, ftusaFiles.get(code)));
   }
-  if (!results.length && !ftusaStates.size && !pcStates.size) console.log(`  ! ${path.basename(runDir)}: no state summaries — skipping state compare`);
+  if (!results.length) console.log(`  ! ${path.basename(runDir)}: no state summaries — skipping state compare`);
   return results;
 }
 
