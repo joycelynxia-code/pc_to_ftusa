@@ -1,0 +1,552 @@
+{
+  "_comment": "PC dropdown ↔ April SINGLE_CHOICE pairs found by matching their choices, with proposed valueMap (PC code → April value). Review, then add as rules with `valueMap` in pc-to-april-extra.json. Regenerate: node mapping/match-pc-april-choices.mjs",
+  "_meta": {
+    "generatedAt": "2026-10-27T20:55:22.212Z",
+    "counts": {
+      "high": 8,
+      "medium": 8,
+      "alreadyRuled": 8
+    }
+  },
+  "matches": [
+    {
+      "april": "household.filing_status.federal",
+      "data_key": "choice_filing_status_dependents_nonexisting_pro",
+      "aprilLabel": "How will you be filing for ${TAX_YEAR}$?",
+      "confidence": "high",
+      "score": 0.9,
+      "coverage": 1,
+      "labelScore": 0.67,
+      "form": "client",
+      "dumpId": "US-201-11-271",
+      "pcLabel": "Filing Status",
+      "valueMap": {
+        "1": "SINGLE",
+        "2": "MFJ",
+        "3": "MFS"
+      },
+      "aprilOptions": [
+        "SINGLE = Single",
+        "MFJ = Married filing jointly",
+        "MFS = Married filing separately"
+      ],
+      "pcOptions": [
+        "1 = Single",
+        "2 = Married filing jointly",
+        "3 = Married filing separately",
+        "4 = Head of household",
+        "5 = Qualifying surviving spouse"
+      ],
+      "existingRule": {
+        "form": "client",
+        "dumpId": "US-201-11-271",
+        "transform": "selectCode"
+      }
+    },
+    {
+      "april": "primary.basic_info.tax_situation_indicators.is_married_on_final_day_of_tax_year",
+      "data_key": "choice_filing_status_dependents_nonexisting_pro",
+      "aprilLabel": "How will you be filing for ${TAX_YEAR}$?",
+      "confidence": "high",
+      "score": 0.9,
+      "coverage": 1,
+      "labelScore": 0.67,
+      "form": "client",
+      "dumpId": "US-201-11-271",
+      "pcLabel": "Filing Status",
+      "valueMap": {
+        "1": "SINGLE",
+        "2": "MFJ",
+        "3": "MFS"
+      },
+      "aprilOptions": [
+        "SINGLE = Single",
+        "MFJ = Married filing jointly",
+        "MFS = Married filing separately"
+      ],
+      "pcOptions": [
+        "1 = Single",
+        "2 = Married filing jointly",
+        "3 = Married filing separately",
+        "4 = Head of household",
+        "5 = Qualifying surviving spouse"
+      ]
+    },
+    {
+      "april": "primary.basic_info.tax_situation_indicators.is_planning_to_file_joint_return",
+      "data_key": "choice_filing_status_dependents_nonexisting_pro",
+      "aprilLabel": "How will you be filing for ${TAX_YEAR}$?",
+      "confidence": "high",
+      "score": 0.9,
+      "coverage": 1,
+      "labelScore": 0.67,
+      "form": "client",
+      "dumpId": "US-201-11-271",
+      "pcLabel": "Filing Status",
+      "valueMap": {
+        "1": "SINGLE",
+        "2": "MFJ",
+        "3": "MFS"
+      },
+      "aprilOptions": [
+        "SINGLE = Single",
+        "MFJ = Married filing jointly",
+        "MFS = Married filing separately"
+      ],
+      "pcOptions": [
+        "1 = Single",
+        "2 = Married filing jointly",
+        "3 = Married filing separately",
+        "4 = Head of household",
+        "5 = Qualifying surviving spouse"
+      ]
+    },
+    {
+      "april": "household.filing_status.federal",
+      "data_key": "returning_choice_filing_status2",
+      "aprilLabel": "What's your filing status for ${TAX_YEAR}$?",
+      "confidence": "high",
+      "score": 0.9,
+      "coverage": 1,
+      "labelScore": 0.67,
+      "form": "client",
+      "dumpId": "US-201-11-271",
+      "pcLabel": "Filing Status",
+      "valueMap": {
+        "1": "SINGLE",
+        "2": "MFJ",
+        "3": "MFS"
+      },
+      "aprilOptions": [
+        "SINGLE = Single",
+        "MFJ = Married filing jointly",
+        "MFS = Married filing separately"
+      ],
+      "pcOptions": [
+        "1 = Single",
+        "2 = Married filing jointly",
+        "3 = Married filing separately",
+        "4 = Head of household",
+        "5 = Qualifying surviving spouse"
+      ],
+      "existingRule": {
+        "form": "client",
+        "dumpId": "US-201-11-271",
+        "transform": "selectCode"
+      }
+    },
+    {
+      "april": "household.filing_status.federal",
+      "data_key": "choice_filing_status2",
+      "aprilLabel": "How will you be filing for ${TAX_YEAR}$?",
+      "confidence": "high",
+      "score": 0.8,
+      "coverage": 1,
+      "labelScore": 0.33,
+      "form": "client",
+      "dumpId": "US-201-11-271",
+      "pcLabel": "Filing Status",
+      "valueMap": {
+        "1": "SINGLE",
+        "2": "MFJ",
+        "3": "MFS"
+      },
+      "aprilOptions": [
+        "SINGLE = Single",
+        "MFJ = Married filing jointly",
+        "MFS = Married filing separately"
+      ],
+      "pcOptions": [
+        "1 = Single",
+        "2 = Married filing jointly",
+        "3 = Married filing separately",
+        "4 = Head of household",
+        "5 = Qualifying surviving spouse"
+      ],
+      "existingRule": {
+        "form": "client",
+        "dumpId": "US-201-11-271",
+        "transform": "selectCode"
+      }
+    },
+    {
+      "april": "primary.basic_info.tax_situation_indicators.is_married_on_final_day_of_tax_year",
+      "data_key": "choice_filing_status2",
+      "aprilLabel": "How will you be filing for ${TAX_YEAR}$?",
+      "confidence": "high",
+      "score": 0.8,
+      "coverage": 1,
+      "labelScore": 0.33,
+      "form": "client",
+      "dumpId": "US-201-11-271",
+      "pcLabel": "Filing Status",
+      "valueMap": {
+        "1": "SINGLE",
+        "2": "MFJ",
+        "3": "MFS"
+      },
+      "aprilOptions": [
+        "SINGLE = Single",
+        "MFJ = Married filing jointly",
+        "MFS = Married filing separately"
+      ],
+      "pcOptions": [
+        "1 = Single",
+        "2 = Married filing jointly",
+        "3 = Married filing separately",
+        "4 = Head of household",
+        "5 = Qualifying surviving spouse"
+      ]
+    },
+    {
+      "april": "primary.basic_info.tax_situation_indicators.is_planning_to_file_joint_return",
+      "data_key": "choice_filing_status2",
+      "aprilLabel": "How will you be filing for ${TAX_YEAR}$?",
+      "confidence": "high",
+      "score": 0.8,
+      "coverage": 1,
+      "labelScore": 0.33,
+      "form": "client",
+      "dumpId": "US-201-11-271",
+      "pcLabel": "Filing Status",
+      "valueMap": {
+        "1": "SINGLE",
+        "2": "MFJ",
+        "3": "MFS"
+      },
+      "aprilOptions": [
+        "SINGLE = Single",
+        "MFJ = Married filing jointly",
+        "MFS = Married filing separately"
+      ],
+      "pcOptions": [
+        "1 = Single",
+        "2 = Married filing jointly",
+        "3 = Married filing separately",
+        "4 = Head of household",
+        "5 = Qualifying surviving spouse"
+      ]
+    },
+    {
+      "april": "form_staging_data.k1_related.k1_forms.partnership.partner_type",
+      "data_key": "k1_partner_type",
+      "aprilLabel": "General or limited partner?",
+      "confidence": "high",
+      "score": 0.62,
+      "coverage": 0.67,
+      "labelScore": 0.5,
+      "form": "k1_partnership",
+      "dumpId": "OSIEdit828-3535-3536",
+      "pcLabel": "Type of partner#9",
+      "valueMap": {
+        "GP": "GENERAL",
+        "LP": "LIMITED"
+      },
+      "aprilOptions": [
+        "GENERAL = General partner or LLC member-manager",
+        "LIMITED = Limited partner or other LLC member",
+        "NONE = Neither"
+      ],
+      "pcOptions": [
+        "GP = General Partner",
+        "LP = Limited Partner",
+        "LM = LLC Member"
+      ],
+      "existingRule": {
+        "form": "k1_partnership"
+      }
+    },
+    {
+      "april": "spouse.basic_info.drivers_license_or_state_id.id_type",
+      "data_key": "id_type",
+      "aprilLabel": "ID Type",
+      "confidence": "medium",
+      "score": 1,
+      "coverage": 1,
+      "labelScore": 1,
+      "form": "client",
+      "dumpId": "US-201-71-279",
+      "pcLabel": "ID Type",
+      "valueMap": {
+        "3": "DRIVERS_LICENSE",
+        "4": "STATE_ID"
+      },
+      "aprilOptions": [
+        "DRIVERS_LICENSE = Driver's License",
+        "STATE_ID = State-issued ID"
+      ],
+      "pcOptions": [
+        "1 = Did not provide Driver's License or State ID",
+        "2 = Does not have Driver's License or State ID",
+        "3 = Driver's License",
+        "4 = State-Issued ID"
+      ],
+      "existingRule": {
+        "form": "client",
+        "dumpId": "US-201-81-281",
+        "valueMap": true
+      },
+      "runnerUp": {
+        "form": "client",
+        "dumpId": "US-201-81-281",
+        "pcLabel": "ID Type",
+        "score": 1
+      }
+    },
+    {
+      "april": "primary.basic_info.drivers_license_or_state_id.id_type",
+      "data_key": "primary_id_type",
+      "aprilLabel": "ID type",
+      "confidence": "medium",
+      "score": 0.9,
+      "coverage": 1,
+      "labelScore": 0.67,
+      "form": "client",
+      "dumpId": "US-201-71-279",
+      "pcLabel": "ID Type",
+      "valueMap": {
+        "3": "DRIVERS_LICENSE",
+        "4": "STATE_ID"
+      },
+      "aprilOptions": [
+        "DRIVERS_LICENSE = Driver's License",
+        "STATE_ID = State-issued ID"
+      ],
+      "pcOptions": [
+        "1 = Did not provide Driver's License or State ID",
+        "2 = Does not have Driver's License or State ID",
+        "3 = Driver's License",
+        "4 = State-Issued ID"
+      ],
+      "existingRule": {
+        "form": "client",
+        "dumpId": "US-201-71-279",
+        "valueMap": true
+      },
+      "runnerUp": {
+        "form": "client",
+        "dumpId": "US-201-81-281",
+        "pcLabel": "ID Type",
+        "score": 0.9
+      }
+    },
+    {
+      "april": "primary.basic_info.drivers_license_or_state_id.id_type",
+      "data_key": "id_type_IL1040_8200_1",
+      "aprilLabel": "ID type",
+      "confidence": "medium",
+      "score": 0.85,
+      "coverage": 1,
+      "labelScore": 0.5,
+      "form": "client",
+      "dumpId": "US-201-71-279",
+      "pcLabel": "ID Type",
+      "valueMap": {
+        "3": "DRIVERS_LICENSE",
+        "4": "STATE_ID"
+      },
+      "aprilOptions": [
+        "DRIVERS_LICENSE = Driver's License",
+        "STATE_ID = State-issued ID"
+      ],
+      "pcOptions": [
+        "1 = Did not provide Driver's License or State ID",
+        "2 = Does not have Driver's License or State ID",
+        "3 = Driver's License",
+        "4 = State-Issued ID"
+      ],
+      "existingRule": {
+        "form": "client",
+        "dumpId": "US-201-71-279",
+        "valueMap": true
+      },
+      "runnerUp": {
+        "form": "client",
+        "dumpId": "US-201-81-281",
+        "pcLabel": "ID Type",
+        "score": 0.85
+      }
+    },
+    {
+      "april": "primary.basic_info.drivers_license_or_state_id.id_type",
+      "data_key": "primary_id_type_il1040_8000_3",
+      "aprilLabel": "ID type",
+      "confidence": "medium",
+      "score": 0.85,
+      "coverage": 1,
+      "labelScore": 0.5,
+      "form": "client",
+      "dumpId": "US-201-71-279",
+      "pcLabel": "ID Type",
+      "valueMap": {
+        "3": "DRIVERS_LICENSE",
+        "4": "STATE_ID"
+      },
+      "aprilOptions": [
+        "DRIVERS_LICENSE = Driver's License",
+        "STATE_ID = State-issued ID"
+      ],
+      "pcOptions": [
+        "1 = Did not provide Driver's License or State ID",
+        "2 = Does not have Driver's License or State ID",
+        "3 = Driver's License",
+        "4 = State-Issued ID"
+      ],
+      "existingRule": {
+        "form": "client",
+        "dumpId": "US-201-71-279",
+        "valueMap": true
+      },
+      "runnerUp": {
+        "form": "client",
+        "dumpId": "US-201-81-281",
+        "pcLabel": "ID Type",
+        "score": 0.85
+      }
+    },
+    {
+      "april": "form_staging_data.k1_related.k1_forms.k1_type",
+      "data_key": "k1_type",
+      "aprilLabel": "What type of K-1 is this?",
+      "confidence": "medium",
+      "score": 0.77,
+      "coverage": 1,
+      "labelScore": 0.25,
+      "form": "k1_partnership",
+      "dumpId": "OSIEdit829-3538-3539",
+      "pcLabel": "Type of Pass-through entity#9",
+      "valueMap": {
+        "PT": "PARTNERSHIP",
+        "SC": "S_CORPORATION"
+      },
+      "aprilOptions": [
+        "PARTNERSHIP = Partnership",
+        "S_CORPORATION = S Corporation"
+      ],
+      "pcOptions": [
+        "ET = Estate",
+        "NT = Nonresident Trust",
+        "PT = Partnership",
+        "QP = Qualified Investment Partnership",
+        "RT = Resident Trust",
+        "SC = S Corporation"
+      ],
+      "runnerUp": {
+        "form": "k1_partnership",
+        "dumpId": "OSIEdit548-5158-5159",
+        "pcLabel": "IN Entity Type",
+        "score": 0.77
+      }
+    },
+    {
+      "april": "form_staging_data.k1_related.k1_forms.amt_adjustments.code",
+      "data_key": "k1_amt_adjustment_code",
+      "aprilLabel": "Code",
+      "confidence": "medium",
+      "score": 0.54,
+      "coverage": 0.67,
+      "labelScore": 0.25,
+      "form": "k1_s_corp",
+      "dumpId": "OSIInPlaceGrid3-2280-idx-0",
+      "pcLabel": "Code",
+      "valueMap": {
+        "A": "CODE_A",
+        "C": "CODE_C"
+      },
+      "aprilOptions": [
+        "CODE_A = Code A Post-1986 depreciation adjustment",
+        "CODE_B = Code B Adjusted gain or loss",
+        "CODE_C = Code C Depletion (other than oil & gas)"
+      ],
+      "pcOptions": [
+        "A = A - Post 1986 depreciation adjustment",
+        "C = C - Depletion (Other than oil and gas)",
+        "D = D - Oil, gas, & geothermal properties - gross income",
+        "E = E - Oil, gas, & geothermal properties - deductions"
+      ],
+      "runnerUp": {
+        "form": "k1_partnership",
+        "dumpId": "OSIInPlaceGrid3-2703-idx-0",
+        "pcLabel": "K-1 Code",
+        "score": 0.54
+      }
+    },
+    {
+      "april": "primary.other_deductions_and_credits.energy_credit.energy_efficiency.improvement.improvement_type",
+      "data_key": "improvement_type",
+      "aprilLabel": "Improvement type",
+      "confidence": "medium",
+      "score": 0.53,
+      "coverage": 0.33,
+      "labelScore": 1,
+      "form": "credits",
+      "dumpId": "OSIInPlaceGrid10-1289-idx-0",
+      "pcLabel": "Improvement Type",
+      "valueMap": {
+        "1": "CENTRAL_AIR",
+        "2": "WATER_HEATER"
+      },
+      "aprilOptions": [
+        "CENTRAL_AIR = Central air conditioner",
+        "BIOMASS_STOVE_BOILER = Biomass stove boiler",
+        "ELECTRIC_GAS_HEAT_PUMP = Electric gas heat pump",
+        "ELECTRIC_GAS_WATER_HEATER = Electric gas water heater",
+        "HOT_WATER_BOILER = Hot water boiler",
+        "WATER_HEATER = Natural gas, propane, or oil water heater heater"
+      ],
+      "pcOptions": [
+        "1 = Central air conditioner",
+        "2 = Natural gas, propane, or oil water heater",
+        "3 = Natural gas, propane, or oil furnace or hot water boiler"
+      ],
+      "runnerUp": {
+        "form": "credits",
+        "dumpId": "OSIInPlaceGrid11-1312-idx-0",
+        "pcLabel": "Improvement Type",
+        "score": 0.53
+      }
+    },
+    {
+      "april": "business_returns.llc_tax_determination.return_type_choice",
+      "data_key": "breturn_mm_llc_taxation_determination_choice",
+      "aprilLabel": "How is your LLC taxed?",
+      "confidence": "medium",
+      "score": 0.28,
+      "coverage": 0.4,
+      "labelScore": 0,
+      "form": "k1_partnership",
+      "dumpId": "OSIEdit548-5158-5159",
+      "pcLabel": "IN Entity Type",
+      "valueMap": {
+        "Partnership": "PARTNERSHIP",
+        "Disregarded Entity": "DISREGARDED_ENTITY_SCHEDULE_C"
+      },
+      "aprilOptions": [
+        "PARTNERSHIP = Partnership",
+        "DISREGARDED_ENTITY_SCHEDULE_C = Disregarded entity (Schedule C)",
+        "S_CORP = S-Corp",
+        "C_CORP = C-Corp",
+        "UNKNOWN = I’m not sure"
+      ],
+      "pcOptions": [
+        "Individual",
+        "Corporation",
+        "Estate",
+        "Trust",
+        "Partnership",
+        "Disregarded Entity",
+        "Exempt Organization",
+        "Retirement Accounts (Box I-2)",
+        "Foreign Government",
+        "Nominee I",
+        "Nominee C",
+        "Nominee F",
+        "Nominee P",
+        "Nominee DE",
+        "Nominee E",
+        "Nominee IRA",
+        "Nominee FGOV"
+      ]
+    }
+  ]
+}

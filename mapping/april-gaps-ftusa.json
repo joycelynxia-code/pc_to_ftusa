@@ -1,0 +1,3390 @@
+{
+  "_comment": "Gap paths that already have an FTUSA id/screen from pc-ftusa-matches. Apply as in-place fields.json april paths.",
+  "count": 376,
+  "fields": [
+    {
+      "april": "form_staging_data.jobs[*].w2_info.w_2.b_employer_identification_number_ein__employer_information",
+      "form": "w2",
+      "dumpId": "OSIEdit44-39-taxid",
+      "pc": "w2.w_2.b_employer_identification_number_ein__employer_information",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "emp_id_e",
+      "ftusaScreen": "Wages (Form W-2)"
+    },
+    {
+      "april": "form_staging_data.jobs[*].w2_info.w_2.employer_information.c_name_of_employer",
+      "form": "w2",
+      "dumpId": "OSIEdit135-37",
+      "pc": "w2.w_2.employer_information.c_name_of_employer",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "emp_name",
+      "ftusaScreen": "Wages (Form W-2)"
+    },
+    {
+      "april": "form_staging_data.jobs[*].w2_info.w_2.employer_information.street_address",
+      "form": "w2",
+      "dumpId": "OSIEdit2-52",
+      "pc": "w2.w_2.employer_information.street_address",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "emp_address",
+      "ftusaScreen": "Wages (Form W-2)"
+    },
+    {
+      "april": "form_staging_data.jobs[*].w2_info.w_2.employer_information.city_state_zip_code.city",
+      "form": "w2",
+      "dumpId": "OSIEdit140-54",
+      "pc": "w2.w_2.employer_information.city_state_zip_code.city",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "emp_city",
+      "ftusaScreen": "Wages (Form W-2)"
+    },
+    {
+      "april": "form_staging_data.jobs[*].w2_info.w_2.employer_information.city_state_zip_code.state",
+      "form": "w2",
+      "dumpId": "OSIEdit138-56",
+      "pc": "w2.w_2.employer_information.city_state_zip_code.state",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "emp_state",
+      "ftusaScreen": "Wages (Form W-2)"
+    },
+    {
+      "april": "form_staging_data.jobs[*].w2_info.w_2.employer_information.city_state_zip_code.zip_code",
+      "form": "w2",
+      "dumpId": "OSIEdit139-58",
+      "pc": "w2.w_2.employer_information.city_state_zip_code.zip_code",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "emp_zip",
+      "ftusaScreen": "Wages (Form W-2)"
+    },
+    {
+      "april": "form_staging_data.jobs[*].w2_info.w_2.wages.1_wages_tips_etc",
+      "form": "w2",
+      "dumpId": "field-OSICtrlE235-555-label",
+      "pc": "w2.w_2.wages.1_wages_tips_etc",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "wages",
+      "ftusaScreen": "Wages (Form W-2)"
+    },
+    {
+      "april": "form_staging_data.jobs[*].w2_info.w_2.wages.2_federal_income_tax_withheld",
+      "form": "w2",
+      "dumpId": "field-OSICtrlE236-558-label",
+      "pc": "w2.w_2.wages.2_federal_income_tax_withheld",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "fed_tax",
+      "ftusaScreen": "Wages (Form W-2)"
+    },
+    {
+      "april": "form_staging_data.jobs[*].w2_info.w_2.wages.3_social_security_wages",
+      "form": "w2",
+      "dumpId": "field-OSICtrlE237-561-label",
+      "pc": "w2.w_2.wages.3_social_security_wages",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "ss_wages",
+      "ftusaScreen": "Wages (Form W-2)"
+    },
+    {
+      "april": "form_staging_data.jobs[*].w2_info.w_2.wages.4_social_security_tax_withheld",
+      "form": "w2",
+      "dumpId": "field-OSICtrlE238-564-label",
+      "pc": "w2.w_2.wages.4_social_security_tax_withheld",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "ss_tax",
+      "ftusaScreen": "Wages (Form W-2)"
+    },
+    {
+      "april": "form_staging_data.jobs[*].w2_info.w_2.wages.5_medicare_wages_and_tips",
+      "form": "w2",
+      "dumpId": "field-OSICtrlE239-567-label",
+      "pc": "w2.w_2.wages.5_medicare_wages_and_tips",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "mc_wages",
+      "ftusaScreen": "Wages (Form W-2)"
+    },
+    {
+      "april": "form_staging_data.jobs[*].w2_info.w_2.wages.6_medicare_tax_withheld",
+      "form": "w2",
+      "dumpId": "field-OSICtrlE240-570-label",
+      "pc": "w2.w_2.wages.6_medicare_tax_withheld",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "mc_tax",
+      "ftusaScreen": "Wages (Form W-2)"
+    },
+    {
+      "april": "form_staging_data.jobs[*].w2_info.w_2.wages.7_social_security_tips",
+      "form": "w2",
+      "dumpId": "field-OSICtrlE241-573-label",
+      "pc": "w2.w_2.wages.7_social_security_tips",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "ss_tips",
+      "ftusaScreen": "Wages (Form W-2)"
+    },
+    {
+      "april": "form_staging_data.jobs[*].w2_info.w_2.wages.8_allocated_tips",
+      "form": "w2",
+      "dumpId": "field-OSICtrlE242-576-label",
+      "pc": "w2.w_2.wages.8_allocated_tips",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "alloc_tips",
+      "ftusaScreen": "Wages (Form W-2)"
+    },
+    {
+      "april": "form_staging_data.jobs[*].w2_info.w_2.wages.10_dependent_care_benefits",
+      "form": "w2",
+      "dumpId": "field-OSICtrlE243-579-label",
+      "pc": "w2.w_2.wages.10_dependent_care_benefits",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "dep_care_bene",
+      "ftusaScreen": "Wages (Form W-2)"
+    },
+    {
+      "april": "form_staging_data.jobs[*].w2_info.w_2.wages.11_nonqualified_plans",
+      "form": "w2",
+      "dumpId": "field-OSICtrlE244-582-label",
+      "pc": "w2.w_2.wages.11_nonqualified_plans",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "nq_plans",
+      "ftusaScreen": "Wages (Form W-2)"
+    },
+    {
+      "april": "form_staging_data.jobs[*].w2_info.w_2.box_12.12a__code",
+      "form": "w2",
+      "dumpId": "OSIEdit60-455-456",
+      "pc": "w2.w_2.box_12.12a__code",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "emp_use_c{i1}",
+      "ftusaScreen": "Wages (Form W-2)"
+    },
+    {
+      "april": "form_staging_data.jobs[*].w2_info.w_2.box_12.12a__amount",
+      "form": "w2",
+      "dumpId": "field-OSICtrlE61-458-label",
+      "pc": "w2.w_2.box_12.12a__amount",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "emp_use_a{i1}",
+      "ftusaScreen": "Wages (Form W-2)"
+    },
+    {
+      "april": "form_staging_data.jobs[*].w2_info.w_2.box_12.12b__code",
+      "form": "w2",
+      "dumpId": "OSIEdit57-447-448",
+      "pc": "w2.w_2.box_12.12b__code",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "emp_use_c{i1}",
+      "ftusaScreen": "Wages (Form W-2)"
+    },
+    {
+      "april": "form_staging_data.jobs[*].w2_info.w_2.box_12.12b__amount",
+      "form": "w2",
+      "dumpId": "field-OSICtrlE58-450-label",
+      "pc": "w2.w_2.box_12.12b__amount",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "emp_use_a{i1}",
+      "ftusaScreen": "Wages (Form W-2)"
+    },
+    {
+      "april": "form_staging_data.jobs[*].w2_info.w_2.box_12.12c__code",
+      "form": "w2",
+      "dumpId": "OSIEdit28-439-440",
+      "pc": "w2.w_2.box_12.12c__code",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "emp_use_c{i1}",
+      "ftusaScreen": "Wages (Form W-2)"
+    },
+    {
+      "april": "form_staging_data.jobs[*].w2_info.w_2.box_12.12c__amount",
+      "form": "w2",
+      "dumpId": "field-OSICtrlE38-442-label",
+      "pc": "w2.w_2.box_12.12c__amount",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "emp_use_a{i1}",
+      "ftusaScreen": "Wages (Form W-2)"
+    },
+    {
+      "april": "form_staging_data.jobs[*].w2_info.w_2.box_12.12d__code",
+      "form": "w2",
+      "dumpId": "OSIEdit25-431-432",
+      "pc": "w2.w_2.box_12.12d__code",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "emp_use_c{i1}",
+      "ftusaScreen": "Wages (Form W-2)"
+    },
+    {
+      "april": "form_staging_data.jobs[*].w2_info.w_2.box_12.12d__amount",
+      "form": "w2",
+      "dumpId": "field-OSICtrlE26-434-label",
+      "pc": "w2.w_2.box_12.12d__amount",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "emp_use_a{i1}",
+      "ftusaScreen": "Wages (Form W-2)"
+    },
+    {
+      "april": "form_staging_data.jobs[*].w2_info.w_2.box_13.statutory_employee",
+      "form": "w2",
+      "dumpId": "OSICheckBox3-506",
+      "pc": "w2.w_2.box_13.statutory_employee",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_temp_statutory_emp_0",
+      "ftusaScreen": "Wages (Form W-2)"
+    },
+    {
+      "april": "form_staging_data.jobs[*].w2_info.w_2.box_13.retirement_plan",
+      "form": "w2",
+      "dumpId": "OSICheckBox13-510",
+      "pc": "w2.w_2.box_13.retirement_plan",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_ret_plan_1",
+      "ftusaScreen": "Wages (Form W-2)"
+    },
+    {
+      "april": "form_staging_data.jobs[*].w2_info.w_2.box_13.third_party_sick_pay",
+      "form": "w2",
+      "dumpId": "OSICheckBox15-514",
+      "pc": "w2.w_2.box_13.third_party_sick_pay",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_third_party_sick_2",
+      "ftusaScreen": "Wages (Form W-2)"
+    },
+    {
+      "april": "form_staging_data.jobs[*].w2_info.w_2.union_dues.other",
+      "form": "w2",
+      "dumpId": "field-OSICtrlE20-148-label",
+      "pc": "w2.w_2.union_dues.other",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "other_t{i1}",
+      "ftusaScreen": "Wages (Form W-2)"
+    },
+    {
+      "april": "form_staging_data.jobs[*].w2_info.w_2.state_and_local.15_st",
+      "form": "w2",
+      "dumpId": "OSIInPlaceGrid4-1862-input-idx-0",
+      "pc": "w2.w_2.state_and_local.15_st",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_local_state_{i}",
+      "ftusaScreen": "Wages (Form W-2)"
+    },
+    {
+      "april": "form_staging_data.jobs[*].w2_info.w_2.state_and_local.15_employer_s_state_id_number",
+      "form": "w2",
+      "dumpId": "OSIInPlaceGrid4-1865-input-idx-0",
+      "pc": "w2.w_2.state_and_local.15_employer_s_state_id_number",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "state_emp_id_{i}",
+      "ftusaScreen": "Wages (Form W-2)"
+    },
+    {
+      "april": "form_staging_data.jobs[*].w2_info.w_2.state_and_local.16_state_wages_tips_etc",
+      "form": "w2",
+      "dumpId": "OSIInPlaceGrid4-1868-input-idx-0",
+      "pc": "w2.w_2.state_and_local.16_state_wages_tips_etc",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "state_wages_{i}",
+      "ftusaScreen": "Wages (Form W-2)"
+    },
+    {
+      "april": "form_staging_data.jobs[*].w2_info.w_2.state_and_local.17_state_income_tax",
+      "form": "w2",
+      "dumpId": "OSIInPlaceGrid4-1871-input-idx-0",
+      "pc": "w2.w_2.state_and_local.17_state_income_tax",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "state_tax_{i}",
+      "ftusaScreen": "Wages (Form W-2)"
+    },
+    {
+      "april": "form_staging_data.jobs[*].w2_info.w_2.state_and_local.18_local_wages_tips_etc",
+      "form": "w2",
+      "dumpId": "OSIInPlaceGrid4-1874-input-idx-0",
+      "pc": "w2.w_2.state_and_local.18_local_wages_tips_etc",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "local_wages_{i}",
+      "ftusaScreen": "Wages (Form W-2)"
+    },
+    {
+      "april": "form_staging_data.jobs[*].w2_info.w_2.state_and_local.19_local_income_tax",
+      "form": "w2",
+      "dumpId": "OSIInPlaceGrid4-1877-input-idx-0",
+      "pc": "w2.w_2.state_and_local.19_local_income_tax",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "local_tax_{i}",
+      "ftusaScreen": "Wages (Form W-2)"
+    },
+    {
+      "april": "form_staging_data.jobs[*].w2_info.w_2.state_and_local.20_locality_name",
+      "form": "w2",
+      "dumpId": "OSIInPlaceGrid4-1880-input-idx-0",
+      "pc": "w2.w_2.state_and_local.20_locality_name",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_ny_local_name_{i}",
+      "ftusaScreen": "Wages (Form W-2)"
+    },
+    {
+      "april": "primary.government_payments.f1099g_forms[*].view_all.name_of_payer",
+      "form": "f1099g",
+      "dumpId": "OSIEdit33-367",
+      "pc": "f1099g.view_all.name_of_payer",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "payer_name",
+      "ftusaScreen": "Form 1099-G Unemployment Compensation Income"
+    },
+    {
+      "april": "primary.government_payments.f1099g_forms[*].additional_payer.identification_number",
+      "form": "f1099g",
+      "dumpId": "OSIEdit14-389-taxid",
+      "pc": "f1099g.additional_payer.identification_number",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "payer_id",
+      "ftusaScreen": "Additional Form 1099-G Unemployment Information"
+    },
+    {
+      "april": "primary.government_payments.f1099g_forms[*].additional_payer.address",
+      "form": "f1099g",
+      "dumpId": "OSIEdit16-393",
+      "pc": "f1099g.additional_payer.address",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "payer_address",
+      "ftusaScreen": "Additional Form 1099-G Unemployment Information"
+    },
+    {
+      "april": "primary.government_payments.f1099g_forms[*].additional_payer.city",
+      "form": "f1099g",
+      "dumpId": "OSIEdit17-395",
+      "pc": "f1099g.additional_payer.city",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "payer_city",
+      "ftusaScreen": "Additional Form 1099-G Unemployment Information"
+    },
+    {
+      "april": "primary.government_payments.f1099g_forms[*].additional_payer.state",
+      "form": "f1099g",
+      "dumpId": "OSIEdit18-397",
+      "pc": "f1099g.additional_payer.state",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "payer_state",
+      "ftusaScreen": "Additional Form 1099-G Unemployment Information"
+    },
+    {
+      "april": "primary.government_payments.f1099g_forms[*].additional_payer.zip_code",
+      "form": "f1099g",
+      "dumpId": "OSIEdit19-399",
+      "pc": "f1099g.additional_payer.zip_code",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "payer_zip",
+      "ftusaScreen": "Additional Form 1099-G Unemployment Information"
+    },
+    {
+      "april": "primary.government_payments.f1099g_forms[*].unemployment.total_received_1",
+      "form": "f1099g",
+      "dumpId": "field-OSIText3-63-81-82",
+      "pc": "f1099g.unemployment.total_received_1",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "unemp_comp",
+      "ftusaScreen": "Form 1099-G Unemployment Compensation Income"
+    },
+    {
+      "april": "primary.government_payments.f1099g_forms[*].unemployment.cy_overpayment_repaid",
+      "form": "f1099g",
+      "dumpId": "field-OSIText4-61-83-84",
+      "pc": "f1099g.unemployment.cy_overpayment_repaid",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_rep_unemp_comp",
+      "ftusaScreen": "Form 1099-G Unemployment Compensation Income"
+    },
+    {
+      "april": "primary.government_payments.f1099g_forms[*].state_and_local_refunds.income_tax_refunds_credits_or_offsets_2",
+      "form": "f1099g",
+      "dumpId": "field-OSIText33-150-185-186",
+      "pc": "f1099g.state_and_local_refunds.income_tax_refunds_credits_or_offsets_2",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "refund_amt",
+      "ftusaScreen": "State or Local Tax Refund"
+    },
+    {
+      "april": "primary.government_payments.f1099g_forms[*].state_and_local_refunds.tax_year_for_box_2_if_not_2024_3",
+      "form": "f1099g",
+      "dumpId": "field-OSIText11-144-193-194",
+      "pc": "f1099g.state_and_local_refunds.tax_year_for_box_2_if_not_2024_3",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_earlier_year_taxable_st_refund",
+      "ftusaScreen": "Taxable State Refund (Form 1099-G, Box 2)"
+    },
+    {
+      "april": "primary.government_payments.f1099g_forms[*].state_and_local_refunds.federal_income_tax_withheld_4",
+      "form": "f1099g",
+      "dumpId": "field-OSIText6-43-195-196",
+      "pc": "f1099g.state_and_local_refunds.federal_income_tax_withheld_4",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "unemp_fed_tax",
+      "ftusaScreen": "Form 1099-G Unemployment Compensation Income"
+    },
+    {
+      "april": "primary.government_payments.f1099g_forms[*].farm_amounts.state_income_tax_withheld",
+      "form": "f1099g",
+      "dumpId": "field-OSIText2-219-267-268",
+      "pc": "f1099g.farm_amounts.state_income_tax_withheld",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_state_tax_2",
+      "ftusaScreen": "Form 1099-G Unemployment Compensation Income"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].business_information.business_income.principal_business_or_profession",
+      "form": "sch_c",
+      "dumpId": "OSIEdit1-26",
+      "pc": "sch_c.business_information.business_income.principal_business_or_profession",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_bus_desc",
+      "ftusaScreen": "Basic Business Information"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].business_information.business_income.principal_business_code_click_on_arrow_to",
+      "form": "sch_c",
+      "dumpId": "OSIEdit2-28",
+      "pc": "sch_c.business_information.business_income.principal_business_code_click_on_arrow_to",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "bus_code-999000",
+      "ftusaScreen": "Basic Business Information"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].business_information.business_address_if.street_address",
+      "form": "sch_c",
+      "dumpId": "OSIEdit4-55",
+      "pc": "sch_c.business_information.business_address_if.street_address",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_diff_address",
+      "ftusaScreen": "Basic Business Information"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].business_information.business_address_if.city",
+      "form": "sch_c",
+      "dumpId": "OSIEdit5-53",
+      "pc": "sch_c.business_information.business_address_if.city",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "bus_city",
+      "ftusaScreen": "Basic Business Information"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].business_information.business_address_if.state",
+      "form": "sch_c",
+      "dumpId": "OSIEdit112-79-80",
+      "pc": "sch_c.business_information.business_address_if.state",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "bus_state",
+      "ftusaScreen": "Basic Business Information"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].business_information.business_address_if.zip",
+      "form": "sch_c",
+      "dumpId": "OSIEdit239-82",
+      "pc": "sch_c.business_information.business_address_if.zip",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "bus_zip",
+      "ftusaScreen": "Basic Business Information"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].business_information.business_information.employer_id_number__details_business_income",
+      "form": "sch_c",
+      "dumpId": "OSIEdit6-32-taxid",
+      "pc": "sch_c.business_information.business_information.employer_id_number__details_business_income",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "emp_id_e",
+      "ftusaScreen": "Basic Business Information"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].business_information.general_information.accounting_method_1_cash_2_accrual",
+      "form": "sch_c",
+      "dumpId": "OSIEdit8-139",
+      "pc": "sch_c.business_information.general_information.accounting_method_1_cash_2_accrual",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "accounting_method-C",
+      "ftusaScreen": "Basic Business Information"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].business_information.general_information.taxpayer",
+      "form": "sch_c",
+      "dumpId": "OSIRadioButton7-195",
+      "pc": "sch_c.business_information.general_information.taxpayer",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_ts_flag-T",
+      "ftusaScreen": "Basic Business Information"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].business_information.general_information.spouse",
+      "form": "sch_c",
+      "dumpId": "OSIRadioButton8-198",
+      "pc": "sch_c.business_information.general_information.spouse",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_ts_flag-T",
+      "ftusaScreen": "Basic Business Information"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].business_information.general_information.joint",
+      "form": "sch_c",
+      "dumpId": "OSIRadioButton9-201",
+      "pc": "sch_c.business_information.general_information.joint",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_ts_flag-T",
+      "ftusaScreen": "Basic Business Information"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].business_information.general_information.if_required_to_file_form_s_1099_did_you_or_will",
+      "form": "sch_c",
+      "dumpId": "OSIEdit19-166",
+      "pc": "sch_c.business_information.general_information.if_required_to_file_form_s_1099_did_you_or_will",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_file_1099",
+      "ftusaScreen": "Basic Business Information"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].business_information.other_information.minister_s_schedule_c",
+      "form": "sch_c",
+      "dumpId": "OSICheckBox30-341",
+      "pc": "sch_c.business_information.other_information.minister_s_schedule_c",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_minister",
+      "ftusaScreen": "Self-Employment Tax Adjustments"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.gross_receipts_or_sales",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE253-469-label",
+      "pc": "sch_c.income_statement.gross_receipts_or_sales",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "other_receipts_non_1099k",
+      "ftusaScreen": "Other Income and Returns Expense"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.returns_and_allowances",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE330-472-label",
+      "pc": "sch_c.income_statement.returns_and_allowances",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_returns",
+      "ftusaScreen": "Other Income and Returns Expense"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.other_income",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE35-459-label",
+      "pc": "sch_c.income_statement.other_income",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "misc_inc",
+      "ftusaScreen": "Other Income and Returns Expense"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.cost_of_goods_sold.purchases",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE37-550-label",
+      "pc": "sch_c.income_statement.cost_of_goods_sold.purchases",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_inventory",
+      "ftusaScreen": "Basic Business Information"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.cost_of_goods_sold.cost_of_items_for_personal_use",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE38-553-label",
+      "pc": "sch_c.income_statement.cost_of_goods_sold.cost_of_items_for_personal_use",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_cogs_goods_withdrawn",
+      "ftusaScreen": "Inventory and Cost of Goods Sold"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.cost_of_goods_sold.cost_of_labor",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE39-556-label",
+      "pc": "sch_c.income_statement.cost_of_goods_sold.cost_of_labor",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_inventory",
+      "ftusaScreen": "Basic Business Information"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.cost_of_goods_sold.materials_and_supplies",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE40-559-label",
+      "pc": "sch_c.income_statement.cost_of_goods_sold.materials_and_supplies",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_inventory",
+      "ftusaScreen": "Basic Business Information"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.cost_of_goods_sold.other_costs",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE41-562-label",
+      "pc": "sch_c.income_statement.cost_of_goods_sold.other_costs",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_inventory",
+      "ftusaScreen": "Basic Business Information"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.expenses.accounting",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE121-688-label",
+      "pc": "sch_c.income_statement.expenses.accounting",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "legal",
+      "ftusaScreen": "Business Expenses"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.expenses.advertising",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE43-691-label",
+      "pc": "sch_c.income_statement.expenses.advertising",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "advertising",
+      "ftusaScreen": "Business Expenses"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.expenses.answering_service",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE122-694-label",
+      "pc": "sch_c.income_statement.expenses.answering_service",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "misc_desc_0",
+      "ftusaScreen": "Business Expenses"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.expenses.bad_debts_from_sales_or_service",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE44-697-label",
+      "pc": "sch_c.income_statement.expenses.bad_debts_from_sales_or_service",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "misc_desc_0",
+      "ftusaScreen": "Business Expenses"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.expenses.bank_charges",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE123-700-label",
+      "pc": "sch_c.income_statement.expenses.bank_charges",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "misc_desc_0",
+      "ftusaScreen": "Business Expenses"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.expenses.commissions",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE46-706-label",
+      "pc": "sch_c.income_statement.expenses.commissions",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "commissions",
+      "ftusaScreen": "Business Expenses"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.expenses.contract_labor",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE145-775-label",
+      "pc": "sch_c.income_statement.expenses.contract_labor",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "contract",
+      "ftusaScreen": "Business Expenses"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.expenses.delivery_and_freight",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE124-709-label",
+      "pc": "sch_c.income_statement.expenses.delivery_and_freight",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "misc_desc_0",
+      "ftusaScreen": "Business Expenses"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.expenses.dues_and_subscriptions",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE125-712-label",
+      "pc": "sch_c.income_statement.expenses.dues_and_subscriptions",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "misc_desc_0",
+      "ftusaScreen": "Business Expenses"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.expenses.employee_benefit_programs",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE47-715-label",
+      "pc": "sch_c.income_statement.expenses.employee_benefit_programs",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "benefits",
+      "ftusaScreen": "Business Expenses"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.expenses.health_insurance_premiums_reduction_for_form",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE114-839-label",
+      "pc": "sch_c.income_statement.expenses.health_insurance_premiums_reduction_for_form",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_health_ins",
+      "ftusaScreen": "Self-Employed Health Care Insurance"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.expenses.insurance_other_than_health",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE48-718-label",
+      "pc": "sch_c.income_statement.expenses.insurance_other_than_health",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "insurance",
+      "ftusaScreen": "Business Expenses"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.expenses.mortgage_banks_etc_1098",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE49-883-label",
+      "pc": "sch_c.income_statement.expenses.mortgage_banks_etc_1098",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "mortgage",
+      "ftusaScreen": "Business Expenses"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.expenses.other",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE50-886-label",
+      "pc": "sch_c.income_statement.expenses.other",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "other_interest",
+      "ftusaScreen": "Business Expenses"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.expenses.janitorial",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE126-721-label",
+      "pc": "sch_c.income_statement.expenses.janitorial",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "misc_desc_0",
+      "ftusaScreen": "Business Expenses"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.expenses.laundry_and_cleaning",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE127-724-label",
+      "pc": "sch_c.income_statement.expenses.laundry_and_cleaning",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "misc_desc_0",
+      "ftusaScreen": "Business Expenses"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.expenses.legal_and_professional",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE51-727-label",
+      "pc": "sch_c.income_statement.expenses.legal_and_professional",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "legal",
+      "ftusaScreen": "Business Expenses"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.expenses.miscellaneous",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE128-730-label",
+      "pc": "sch_c.income_statement.expenses.miscellaneous",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "misc_desc_0",
+      "ftusaScreen": "Business Expenses"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.expenses.office_expense",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE52-733-label",
+      "pc": "sch_c.income_statement.expenses.office_expense",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "office",
+      "ftusaScreen": "Business Expenses"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.expenses.outside_services",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE129-736-label",
+      "pc": "sch_c.income_statement.expenses.outside_services",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "misc_desc_0",
+      "ftusaScreen": "Business Expenses"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.expenses.parking_and_tolls",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE130-739-label",
+      "pc": "sch_c.income_statement.expenses.parking_and_tolls",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "misc_desc_0",
+      "ftusaScreen": "Business Expenses"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.expenses.administrative_and_education_costs",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE83-1149-label",
+      "pc": "sch_c.income_statement.expenses.administrative_and_education_costs",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "misc_desc_0",
+      "ftusaScreen": "Business Expenses"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.expenses.postage",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE131-742-label",
+      "pc": "sch_c.income_statement.expenses.postage",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "misc_desc_0",
+      "ftusaScreen": "Business Expenses"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.expenses.printing",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE132-745-label",
+      "pc": "sch_c.income_statement.expenses.printing",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "misc_desc_0",
+      "ftusaScreen": "Business Expenses"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.expenses.vehicles_machinery_equipment",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE54-920-label",
+      "pc": "sch_c.income_statement.expenses.vehicles_machinery_equipment",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "equip_rent",
+      "ftusaScreen": "Business Expenses"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.expenses.other_2",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE55-923-label",
+      "pc": "sch_c.income_statement.expenses.other_2",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "other_rent",
+      "ftusaScreen": "Business Expenses"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.expenses.repairs",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE56-748-label",
+      "pc": "sch_c.income_statement.expenses.repairs",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "repairs",
+      "ftusaScreen": "Business Expenses"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.expenses.research_and_experimental_expenditures_irc_174a",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE79-861-label",
+      "pc": "sch_c.income_statement.expenses.research_and_experimental_expenditures_irc_174a",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "misc_desc_0",
+      "ftusaScreen": "Business Expenses"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.expenses.security",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE133-751-label",
+      "pc": "sch_c.income_statement.expenses.security",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "misc_desc_0",
+      "ftusaScreen": "Business Expenses"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.expenses.start_up_costs_irc_195_5_000_maximum",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE369-853-label",
+      "pc": "sch_c.income_statement.expenses.start_up_costs_irc_195_5_000_maximum",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "misc_desc_0",
+      "ftusaScreen": "Business Expenses"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.expenses.supplies",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE57-754-label",
+      "pc": "sch_c.income_statement.expenses.supplies",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "supplies",
+      "ftusaScreen": "Business Expenses"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.expenses.real_estate_taxes",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE58-967-label",
+      "pc": "sch_c.income_statement.expenses.real_estate_taxes",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "taxes",
+      "ftusaScreen": "Business Expenses"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.expenses.payroll_taxes",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE141-970-label",
+      "pc": "sch_c.income_statement.expenses.payroll_taxes",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "taxes",
+      "ftusaScreen": "Business Expenses"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.expenses.sales_tax_included_in_gross_receipts",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE142-973-label",
+      "pc": "sch_c.income_statement.expenses.sales_tax_included_in_gross_receipts",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "taxes",
+      "ftusaScreen": "Business Expenses"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.expenses.other_3",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE59-976-label",
+      "pc": "sch_c.income_statement.expenses.other_3",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "taxes",
+      "ftusaScreen": "Business Expenses"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.expenses.telephone",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE134-757-label",
+      "pc": "sch_c.income_statement.expenses.telephone",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "misc_desc_0",
+      "ftusaScreen": "Business Expenses"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.expenses.tools",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE135-760-label",
+      "pc": "sch_c.income_statement.expenses.tools",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "misc_desc_0",
+      "ftusaScreen": "Business Expenses"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.expenses.travel",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE60-1058-label",
+      "pc": "sch_c.income_statement.expenses.travel",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "travel",
+      "ftusaScreen": "Business Expenses"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.expenses.meals_in_full_50",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE61-1061-label",
+      "pc": "sch_c.income_statement.expenses.meals_in_full_50",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "meals",
+      "ftusaScreen": "Business Expenses"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.expenses.uniforms",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE136-763-label",
+      "pc": "sch_c.income_statement.expenses.uniforms",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "misc_desc_0",
+      "ftusaScreen": "Business Expenses"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.expenses.utilities",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE63-766-label",
+      "pc": "sch_c.income_statement.expenses.utilities",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "utilities",
+      "ftusaScreen": "Business Expenses"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.expenses.total_wages",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE332-1121-label",
+      "pc": "sch_c.income_statement.expenses.total_wages",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "wages",
+      "ftusaScreen": "Business Expenses"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.expenses.other_expenses",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE66-769-label",
+      "pc": "sch_c.income_statement.expenses.other_expenses",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "misc_amt_0",
+      "ftusaScreen": "Business Expenses"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].income_statement.depreciation_depletion.section_179_carryover",
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE70-1371-label",
+      "pc": "sch_c.income_statement.depreciation_depletion.section_179_carryover",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "prior_179_carryover",
+      "ftusaScreen": "Section 179 Carryover"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].qual_bus_inc_deduction.qualified_business.specified_service_trade_or_business_sstb",
+      "form": "sch_c",
+      "dumpId": "OSICheckBox9-2485",
+      "pc": "sch_c.qual_bus_inc_deduction.qualified_business.specified_service_trade_or_business_sstb",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_qbi_sstb",
+      "ftusaScreen": "Qualified Business Income Deduction"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].qual_bus_inc_deduction.qualified_business.qualified_business_income_qbi_loss",
+      "form": "sch_c",
+      "dumpId": "field-OSIText223-2475-2514-2515",
+      "pc": "sch_c.qual_bus_inc_deduction.qualified_business.qualified_business_income_qbi_loss",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_qbi_keep",
+      "ftusaScreen": "Qualified Business Income Adjustment"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].qual_bus_inc_deduction.qualified_business.w_2_wages_allocable_to_qualified_business_income",
+      "form": "sch_c",
+      "dumpId": "field-OSIText206-2477-2516-2517",
+      "pc": "sch_c.qual_bus_inc_deduction.qualified_business.w_2_wages_allocable_to_qualified_business_income",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_qbi_wages",
+      "ftusaScreen": "Qualified Business Income Deduction"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].qual_bus_inc_deduction.qualified_business.unadjusted_basis_immediately_after_acquisition",
+      "form": "sch_c",
+      "dumpId": "field-OSIText91-2479-2518-2519",
+      "pc": "sch_c.qual_bus_inc_deduction.qualified_business.unadjusted_basis_immediately_after_acquisition",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_qbi_ubia",
+      "ftusaScreen": "Qualified Business Income Deduction"
+    },
+    {
+      "april": "primary.itemized_deductions.taxes.1_force_actual_2_force.other_taxes",
+      "form": "sch_a",
+      "dumpId": "field-OSICtrlE20-316-label",
+      "pc": "sch_a.taxes.1_force_actual_2_force.other_taxes",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "other_tax_amt",
+      "ftusaScreen": "Deductible Taxes Paid"
+    },
+    {
+      "april": "primary.itemized_deductions.interest.interest.taxpayer_did_not_use_all_mortgages_to_buy_build",
+      "form": "sch_a",
+      "dumpId": "OSICheckBox3-762",
+      "pc": "sch_a.interest.interest.taxpayer_did_not_use_all_mortgages_to_buy_build",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_for_home",
+      "ftusaScreen": "Mortgage Interest Information (Form 1098)"
+    },
+    {
+      "april": "primary.itemized_deductions.interest.investment_interest",
+      "form": "sch_a",
+      "dumpId": "field-OSICtrlE24-744-label",
+      "pc": "sch_a.interest.investment_interest",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "investment_interest",
+      "ftusaScreen": "Deductible Investment Interest"
+    },
+    {
+      "april": "primary.itemized_deductions.interest.loan_1.lender_s_name",
+      "form": "sch_a",
+      "dumpId": "OSIEdit355-968",
+      "pc": "sch_a.interest.loan_1.lender_s_name",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "name",
+      "ftusaScreen": "Mortgage Interest Information (Form 1098)"
+    },
+    {
+      "april": "primary.itemized_deductions.interest.loan_1.lump_sum_principal_payment_if_paid_off",
+      "form": "sch_a",
+      "dumpId": "field-OSICtrlE294-1034-label",
+      "pc": "sch_a.interest.loan_1.lump_sum_principal_payment_if_paid_off",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_form_for_refinanced_or_sold",
+      "ftusaScreen": "Mortgage Interest Information (Form 1098)"
+    },
+    {
+      "april": "primary.itemized_deductions.interest.1_suppress_months.beginning_of_year",
+      "form": "sch_a",
+      "dumpId": "field-OSICtrlE369-1208-label",
+      "pc": "sch_a.interest.1_suppress_months.beginning_of_year",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "mortgage_principal",
+      "ftusaScreen": "Mortgage Interest Information (Form 1098)"
+    },
+    {
+      "april": "primary.itemized_deductions.interest.1_suppress_months.average_balance",
+      "form": "sch_a",
+      "dumpId": "field-OSICtrlE371-1214-label",
+      "pc": "sch_a.interest.1_suppress_months.average_balance",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "screen_average_post_2017_debt",
+      "ftusaScreen": "Average Mortgage Balance"
+    },
+    {
+      "april": "primary.itemized_deductions.interest.average_balance.beginning_of_year",
+      "form": "sch_a",
+      "dumpId": "field-OSICtrlE363-1127-label",
+      "pc": "sch_a.interest.average_balance.beginning_of_year",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "mortgage_principal",
+      "ftusaScreen": "Mortgage Interest Information (Form 1098)"
+    },
+    {
+      "april": "primary.itemized_deductions.interest.average_balance.average_balance",
+      "form": "sch_a",
+      "dumpId": "field-OSICtrlE365-1133-label",
+      "pc": "sch_a.interest.average_balance.average_balance",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "screen_average_pre_2017_debt",
+      "ftusaScreen": "Average Mortgage Balance"
+    },
+    {
+      "april": "primary.itemized_deductions.interest.percentage_that.beginning_of_year__mortgages_taken_out",
+      "form": "sch_a",
+      "dumpId": "field-OSICtrlE357-1060-label",
+      "pc": "sch_a.interest.percentage_that.beginning_of_year__mortgages_taken_out",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "mortgage_principal",
+      "ftusaScreen": "Mortgage Interest Information (Form 1098)"
+    },
+    {
+      "april": "primary.itemized_deductions.interest.percentage_that.average_balance__mortgages_taken_out",
+      "form": "sch_a",
+      "dumpId": "field-OSICtrlE359-1066-label",
+      "pc": "sch_a.interest.percentage_that.average_balance__mortgages_taken_out",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "screen_average_pre_1987_debt",
+      "ftusaScreen": "Average Mortgage Balance"
+    },
+    {
+      "april": "primary.itemized_deductions.contributions.out_of_pocket_expenses",
+      "form": "sch_a",
+      "dumpId": "field-OSICtrlE301-1414-label",
+      "pc": "sch_a.contributions.out_of_pocket_expenses",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_out_of_pocket",
+      "ftusaScreen": "Donations to Charities"
+    },
+    {
+      "april": "primary.itemized_deductions.contributions.charitable_miles_driven",
+      "form": "sch_a",
+      "dumpId": "field-OSICtrlE258-1409-label",
+      "pc": "sch_a.contributions.charitable_miles_driven",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_use_mileage_method",
+      "ftusaScreen": "Donations to Charities"
+    },
+    {
+      "april": "primary.itemized_deductions.contributions.50_limitation",
+      "form": "sch_a",
+      "dumpId": "field-OSICtrlE18-1516-label",
+      "pc": "sch_a.contributions.50_limitation",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "non_cash_cont",
+      "ftusaScreen": "Donations to Charities"
+    },
+    {
+      "april": "primary.itemized_deductions.contributions.30_limitation",
+      "form": "sch_a",
+      "dumpId": "field-OSICtrlE32-1522-label",
+      "pc": "sch_a.contributions.30_limitation",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "non_cash_cont",
+      "ftusaScreen": "Donations to Charities"
+    },
+    {
+      "april": "primary.itemized_deductions.contributions.30_capital_gain_property",
+      "form": "sch_a",
+      "dumpId": "field-OSICtrlE34-1528-label",
+      "pc": "sch_a.contributions.30_capital_gain_property",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "non_cash_cont",
+      "ftusaScreen": "Donations to Charities"
+    },
+    {
+      "april": "primary.itemized_deductions.contributions.20_capital_gain_property",
+      "form": "sch_a",
+      "dumpId": "field-OSICtrlE62-1531-label",
+      "pc": "sch_a.contributions.20_capital_gain_property",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "non_cash_cont",
+      "ftusaScreen": "Donations to Charities"
+    },
+    {
+      "april": "primary.itemized_deductions.contributions.contribution_carryovers.20_capital_gain_property__60_limitation",
+      "form": "sch_a",
+      "dumpId": "field-OSICtrlE102-1656-label",
+      "pc": "sch_a.contributions.contribution_carryovers.20_capital_gain_property__60_limitation",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_carry_over_donations",
+      "ftusaScreen": "Donations to Charities"
+    },
+    {
+      "april": "primary.itemized_deductions.contributions.contribution_carryovers.20_capital_gain_property__50_limitation",
+      "form": "sch_a",
+      "dumpId": "field-OSICtrlE134-1593-label",
+      "pc": "sch_a.contributions.contribution_carryovers.20_capital_gain_property__50_limitation",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_carry_over_donations",
+      "ftusaScreen": "Donations to Charities"
+    },
+    {
+      "april": "primary.itemized_deductions.contributions.contribution_carryovers.20_capital_gain_property__30_limitation",
+      "form": "sch_a",
+      "dumpId": "field-OSICtrlE135-1596-label",
+      "pc": "sch_a.contributions.contribution_carryovers.20_capital_gain_property__30_limitation",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_carry_over_donations",
+      "ftusaScreen": "Donations to Charities"
+    },
+    {
+      "april": "primary.itemized_deductions.contributions.contribution_carryovers.20_capital_gain_property__30_capital_gain_property",
+      "form": "sch_a",
+      "dumpId": "field-OSICtrlE136-1599-label",
+      "pc": "sch_a.contributions.contribution_carryovers.20_capital_gain_property__30_capital_gain_property",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_carry_over_donations",
+      "ftusaScreen": "Donations to Charities"
+    },
+    {
+      "april": "primary.itemized_deductions.contributions.contribution_carryovers.20_capital_gain_property__20_capital_gain_property",
+      "form": "sch_a",
+      "dumpId": "field-OSICtrlE137-1602-label",
+      "pc": "sch_a.contributions.contribution_carryovers.20_capital_gain_property__20_capital_gain_property",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_carry_over_donations",
+      "ftusaScreen": "Donations to Charities"
+    },
+    {
+      "april": "primary.itemized_deductions.contributions.contribution_carryovers.20_capital_gain_property__60_limitation_2",
+      "form": "sch_a",
+      "dumpId": "field-OSICtrlE464-1659-label",
+      "pc": "sch_a.contributions.contribution_carryovers.20_capital_gain_property__60_limitation_2",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_carry_over_donations",
+      "ftusaScreen": "Donations to Charities"
+    },
+    {
+      "april": "primary.itemized_deductions.contributions.contribution_carryovers.20_capital_gain_property__50_limitation_2",
+      "form": "sch_a",
+      "dumpId": "field-OSICtrlE138-1605-label",
+      "pc": "sch_a.contributions.contribution_carryovers.20_capital_gain_property__50_limitation_2",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_carry_over_donations",
+      "ftusaScreen": "Donations to Charities"
+    },
+    {
+      "april": "primary.itemized_deductions.contributions.contribution_carryovers.20_capital_gain_property__30_limitation_2",
+      "form": "sch_a",
+      "dumpId": "field-OSICtrlE139-1608-label",
+      "pc": "sch_a.contributions.contribution_carryovers.20_capital_gain_property__30_limitation_2",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_carry_over_donations",
+      "ftusaScreen": "Donations to Charities"
+    },
+    {
+      "april": "primary.itemized_deductions.contributions.contribution_carryovers.20_capital_gain_property__30_capital_gain_property_2",
+      "form": "sch_a",
+      "dumpId": "field-OSICtrlE140-1611-label",
+      "pc": "sch_a.contributions.contribution_carryovers.20_capital_gain_property__30_capital_gain_property_2",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_carry_over_donations",
+      "ftusaScreen": "Donations to Charities"
+    },
+    {
+      "april": "primary.itemized_deductions.contributions.contribution_carryovers.20_capital_gain_property__20_capital_gain_property_2",
+      "form": "sch_a",
+      "dumpId": "field-OSICtrlE141-1614-label",
+      "pc": "sch_a.contributions.contribution_carryovers.20_capital_gain_property__20_capital_gain_property_2",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_carry_over_donations",
+      "ftusaScreen": "Donations to Charities"
+    },
+    {
+      "april": "primary.itemized_deductions.contributions.contribution_carryovers.20_capital_gain_property__60_limitation_3",
+      "form": "sch_a",
+      "dumpId": "field-OSICtrlE467-1662-label",
+      "pc": "sch_a.contributions.contribution_carryovers.20_capital_gain_property__60_limitation_3",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_carry_over_donations",
+      "ftusaScreen": "Donations to Charities"
+    },
+    {
+      "april": "primary.itemized_deductions.contributions.contribution_carryovers.20_capital_gain_property__50_limitation_3",
+      "form": "sch_a",
+      "dumpId": "field-OSICtrlE142-1617-label",
+      "pc": "sch_a.contributions.contribution_carryovers.20_capital_gain_property__50_limitation_3",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_carry_over_donations",
+      "ftusaScreen": "Donations to Charities"
+    },
+    {
+      "april": "primary.itemized_deductions.contributions.contribution_carryovers.20_capital_gain_property__30_limitation_3",
+      "form": "sch_a",
+      "dumpId": "field-OSICtrlE143-1620-label",
+      "pc": "sch_a.contributions.contribution_carryovers.20_capital_gain_property__30_limitation_3",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_carry_over_donations",
+      "ftusaScreen": "Donations to Charities"
+    },
+    {
+      "april": "primary.itemized_deductions.contributions.contribution_carryovers.20_capital_gain_property__30_capital_gain_property_3",
+      "form": "sch_a",
+      "dumpId": "field-OSICtrlE144-1623-label",
+      "pc": "sch_a.contributions.contribution_carryovers.20_capital_gain_property__30_capital_gain_property_3",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_carry_over_donations",
+      "ftusaScreen": "Donations to Charities"
+    },
+    {
+      "april": "primary.itemized_deductions.contributions.contribution_carryovers.20_capital_gain_property__20_capital_gain_property_3",
+      "form": "sch_a",
+      "dumpId": "field-OSICtrlE145-1626-label",
+      "pc": "sch_a.contributions.contribution_carryovers.20_capital_gain_property__20_capital_gain_property_3",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_carry_over_donations",
+      "ftusaScreen": "Donations to Charities"
+    },
+    {
+      "april": "primary.itemized_deductions.contributions.contribution_carryovers.20_capital_gain_property__60_limitation_4",
+      "form": "sch_a",
+      "dumpId": "field-OSICtrlE471-1665-label",
+      "pc": "sch_a.contributions.contribution_carryovers.20_capital_gain_property__60_limitation_4",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_carry_over_donations",
+      "ftusaScreen": "Donations to Charities"
+    },
+    {
+      "april": "primary.itemized_deductions.contributions.contribution_carryovers.20_capital_gain_property__50_limitation_4",
+      "form": "sch_a",
+      "dumpId": "field-OSICtrlE146-1629-label",
+      "pc": "sch_a.contributions.contribution_carryovers.20_capital_gain_property__50_limitation_4",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_carry_over_donations",
+      "ftusaScreen": "Donations to Charities"
+    },
+    {
+      "april": "primary.itemized_deductions.contributions.contribution_carryovers.20_capital_gain_property__30_limitation_4",
+      "form": "sch_a",
+      "dumpId": "field-OSICtrlE147-1632-label",
+      "pc": "sch_a.contributions.contribution_carryovers.20_capital_gain_property__30_limitation_4",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_carry_over_donations",
+      "ftusaScreen": "Donations to Charities"
+    },
+    {
+      "april": "primary.itemized_deductions.contributions.contribution_carryovers.20_capital_gain_property__30_capital_gain_property_4",
+      "form": "sch_a",
+      "dumpId": "field-OSICtrlE148-1635-label",
+      "pc": "sch_a.contributions.contribution_carryovers.20_capital_gain_property__30_capital_gain_property_4",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_carry_over_donations",
+      "ftusaScreen": "Donations to Charities"
+    },
+    {
+      "april": "primary.itemized_deductions.contributions.contribution_carryovers.20_capital_gain_property__20_capital_gain_property_4",
+      "form": "sch_a",
+      "dumpId": "field-OSICtrlE149-1638-label",
+      "pc": "sch_a.contributions.contribution_carryovers.20_capital_gain_property__20_capital_gain_property_4",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_carry_over_donations",
+      "ftusaScreen": "Donations to Charities"
+    },
+    {
+      "april": "primary.itemized_deductions.contributions.contribution_carryovers.20_capital_gain_property__60_limitation_5",
+      "form": "sch_a",
+      "dumpId": "field-OSICtrlE475-1668-label",
+      "pc": "sch_a.contributions.contribution_carryovers.20_capital_gain_property__60_limitation_5",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_carry_over_donations",
+      "ftusaScreen": "Donations to Charities"
+    },
+    {
+      "april": "primary.itemized_deductions.contributions.contribution_carryovers.20_capital_gain_property__50_limitation_5",
+      "form": "sch_a",
+      "dumpId": "field-OSICtrlE150-1641-label",
+      "pc": "sch_a.contributions.contribution_carryovers.20_capital_gain_property__50_limitation_5",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_carry_over_donations",
+      "ftusaScreen": "Donations to Charities"
+    },
+    {
+      "april": "primary.itemized_deductions.contributions.contribution_carryovers.20_capital_gain_property__30_limitation_5",
+      "form": "sch_a",
+      "dumpId": "field-OSICtrlE151-1644-label",
+      "pc": "sch_a.contributions.contribution_carryovers.20_capital_gain_property__30_limitation_5",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_carry_over_donations",
+      "ftusaScreen": "Donations to Charities"
+    },
+    {
+      "april": "primary.itemized_deductions.contributions.contribution_carryovers.20_capital_gain_property__30_capital_gain_property_5",
+      "form": "sch_a",
+      "dumpId": "field-OSICtrlE152-1647-label",
+      "pc": "sch_a.contributions.contribution_carryovers.20_capital_gain_property__30_capital_gain_property_5",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_carry_over_donations",
+      "ftusaScreen": "Donations to Charities"
+    },
+    {
+      "april": "primary.itemized_deductions.contributions.contribution_carryovers.20_capital_gain_property__20_capital_gain_property_5",
+      "form": "sch_a",
+      "dumpId": "field-OSICtrlE153-1650-label",
+      "pc": "sch_a.contributions.contribution_carryovers.20_capital_gain_property__20_capital_gain_property_5",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_carry_over_donations",
+      "ftusaScreen": "Donations to Charities"
+    },
+    {
+      "april": "primary.itemized_deductions.miscellaneous_and_other.investment_expense",
+      "form": "sch_a",
+      "dumpId": "field-OSICtrlE44-1923-label",
+      "pc": "sch_a.miscellaneous_and_other.investment_expense",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "investment_expenses",
+      "ftusaScreen": "Other Deductible Investment Expenses"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].home_business.general_information.form_click_on_arrow_to_select_from_list",
+      "form": "f8829",
+      "dumpId": "OSIEdit82-571-572",
+      "pc": "f8829.general_information.form_click_on_arrow_to_select_from_list",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_simplified_method-1",
+      "ftusaScreen": "Home Office Information"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].home_business.business_use_area_sq_ft.total_area_of_home_sq_ft.total_area_of_home_sq_ft_2",
+      "form": "f8829",
+      "dumpId": "OSIEdit5-37",
+      "pc": "f8829.business_use_area_sq_ft.total_area_of_home_sq_ft.total_area_of_home_sq_ft_2",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "total_feet",
+      "ftusaScreen": "Home Office Information"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].vehicle_information.vehicle_is_used_primarily_by_a_more_than_5",
+      "form": "f2106",
+      "dumpId": "OSICheckBox3-764",
+      "pc": "f2106.vehicle_information.vehicle_is_used_primarily_by_a_more_than_5",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_five_percent",
+      "ftusaScreen": "Vehicle Information"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].vehicle_information.vehicle_is_available_for_off_duty_personal_use",
+      "form": "f2106",
+      "dumpId": "OSICheckBox5-768",
+      "pc": "f2106.vehicle_information.vehicle_is_available_for_off_duty_personal_use",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_off_duty",
+      "ftusaScreen": "Vehicle Information"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].vehicle_information.no_other_vehicle_is_available_for_personal_use",
+      "form": "f2106",
+      "dumpId": "OSICheckBox6-772",
+      "pc": "f2106.vehicle_information.no_other_vehicle_is_available_for_personal_use",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_other_car",
+      "ftusaScreen": "Vehicle Information"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].vehicle_information.no_evidence_to_support_your_deduction",
+      "form": "f2106",
+      "dumpId": "OSICheckBox7-776",
+      "pc": "f2106.vehicle_information.no_evidence_to_support_your_deduction",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_evidence",
+      "ftusaScreen": "Vehicle Information"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].vehicle_information.no_written_evidence_to_support_your_deduction",
+      "form": "f2106",
+      "dumpId": "OSICheckBox8-780",
+      "pc": "f2106.vehicle_information.no_written_evidence_to_support_your_deduction",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_written",
+      "ftusaScreen": "Vehicle Information"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].vehicle_expenses.description_of_vehicle__vehicle_1",
+      "form": "f2106",
+      "dumpId": "OSIEdit73-292",
+      "pc": "f2106.vehicle_expenses.description_of_vehicle__vehicle_1",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "asset_desc",
+      "ftusaScreen": "Vehicle Information"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].vehicle_expenses.date_placed_in_service__vehicle_1",
+      "form": "f2106",
+      "dumpId": "OSIEdit29-296",
+      "pc": "f2106.vehicle_expenses.date_placed_in_service__vehicle_1",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "date",
+      "ftusaScreen": "Vehicle Information"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].vehicle_expenses.total_mileage__vehicle_1",
+      "form": "f2106",
+      "dumpId": "field-OSICtrlE31-300-label",
+      "pc": "f2106.vehicle_expenses.total_mileage__vehicle_1",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "total_miles",
+      "ftusaScreen": "Vehicle Information"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].vehicle_expenses.business_mileage__vehicle_1",
+      "form": "f2106",
+      "dumpId": "field-OSICtrlE34-352-label",
+      "pc": "f2106.vehicle_expenses.business_mileage__vehicle_1",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "bus_miles",
+      "ftusaScreen": "Vehicle Information"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].vehicle_expenses.commuting_mileage__vehicle_1",
+      "form": "f2106",
+      "dumpId": "field-OSICtrlE35-306-label",
+      "pc": "f2106.vehicle_expenses.commuting_mileage__vehicle_1",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "commute_miles",
+      "ftusaScreen": "Vehicle Information"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].vehicle_expenses.parking_fees_and_tolls_business_portion_only__vehicle_1",
+      "form": "f2106",
+      "dumpId": "field-OSICtrlE39-318-label",
+      "pc": "f2106.vehicle_expenses.parking_fees_and_tolls_business_portion_only__vehicle_1",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "parking",
+      "ftusaScreen": "Miscellaneous Vehicle Expenses"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].vehicle_expenses.1_force_actual_expenses_2_force_standard__vehicle_1",
+      "form": "f2106",
+      "dumpId": "OSIEdit41-324",
+      "pc": "f2106.vehicle_expenses.1_force_actual_expenses_2_force_standard__vehicle_1",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_actual_standard",
+      "ftusaScreen": "Vehicle Depreciation Method"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].vehicle_expenses.gasoline_lube_oil__vehicle_1",
+      "form": "f2106",
+      "dumpId": "field-OSICtrlE43-394-label",
+      "pc": "f2106.vehicle_expenses.gasoline_lube_oil__vehicle_1",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "misc_exp",
+      "ftusaScreen": "Actual Vehicle Expense"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].vehicle_expenses.repairs__vehicle_1",
+      "form": "f2106",
+      "dumpId": "field-OSICtrlE45-400-label",
+      "pc": "f2106.vehicle_expenses.repairs__vehicle_1",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "misc_exp",
+      "ftusaScreen": "Actual Vehicle Expense"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].vehicle_expenses.tires__vehicle_1",
+      "form": "f2106",
+      "dumpId": "field-OSICtrlE47-406-label",
+      "pc": "f2106.vehicle_expenses.tires__vehicle_1",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "misc_exp",
+      "ftusaScreen": "Actual Vehicle Expense"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].vehicle_expenses.insurance__vehicle_1",
+      "form": "f2106",
+      "dumpId": "field-OSICtrlE49-412-label",
+      "pc": "f2106.vehicle_expenses.insurance__vehicle_1",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "misc_exp",
+      "ftusaScreen": "Actual Vehicle Expense"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].vehicle_expenses.miscellaneous__vehicle_1",
+      "form": "f2106",
+      "dumpId": "field-OSICtrlE51-418-label",
+      "pc": "f2106.vehicle_expenses.miscellaneous__vehicle_1",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "misc_exp",
+      "ftusaScreen": "Actual Vehicle Expense"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].vehicle_expenses.auto_license_other_than_personal_property_taxes__vehicle_1",
+      "form": "f2106",
+      "dumpId": "field-OSICtrlE53-424-label",
+      "pc": "f2106.vehicle_expenses.auto_license_other_than_personal_property_taxes__vehicle_1",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "misc_exp",
+      "ftusaScreen": "Actual Vehicle Expense"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].vehicle_expenses.personal_property_taxes_based_on_car_s_value__vehicle_1",
+      "form": "f2106",
+      "dumpId": "field-OSICtrlE55-430-label",
+      "pc": "f2106.vehicle_expenses.personal_property_taxes_based_on_car_s_value__vehicle_1",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "prop_tax",
+      "ftusaScreen": "Miscellaneous Vehicle Expenses"
+    },
+    {
+      "april": "form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].vehicle_expenses.interest_car_loan_for_schedule_c_e_and_f__vehicle_1",
+      "form": "f2106",
+      "dumpId": "field-OSICtrlE57-436-label",
+      "pc": "f2106.vehicle_expenses.interest_car_loan_for_schedule_c_e_and_f__vehicle_1",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "interest",
+      "ftusaScreen": "Miscellaneous Vehicle Expenses"
+    },
+    {
+      "april": "form_staging_data.educational_expenses[*].student_information.1_taxpayer_2_spouse",
+      "form": "f1098t",
+      "dumpId": "OSIEdit2-36",
+      "pc": "f1098t.student_information.1_taxpayer_2_spouse",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "^is_(?:tp_|sp_)?college_expenses",
+      "ftusaScreen": "Choose Students"
+    },
+    {
+      "april": "form_staging_data.educational_expenses[*].american_opportunity.number_of_prior_years_aoc_claimed",
+      "form": "f1098t",
+      "dumpId": "OSIEdit57-162",
+      "pc": "f1098t.american_opportunity.number_of_prior_years_aoc_claimed",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_max_years",
+      "ftusaScreen": "Student Information"
+    },
+    {
+      "april": "form_staging_data.educational_expenses[*].american_opportunity.student_was_not_enrolled_at_least_half_time_for",
+      "form": "f1098t",
+      "dumpId": "OSICheckBox15-173",
+      "pc": "f1098t.american_opportunity.student_was_not_enrolled_at_least_half_time_for",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_halfyear",
+      "ftusaScreen": "Student Information"
+    },
+    {
+      "april": "form_staging_data.educational_expenses[*].american_opportunity.student_completed_first_four_years_of_post",
+      "form": "f1098t",
+      "dumpId": "OSICheckBox13-165",
+      "pc": "f1098t.american_opportunity.student_completed_first_four_years_of_post",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_completed_four_years",
+      "ftusaScreen": "Student Information"
+    },
+    {
+      "april": "form_staging_data.educational_expenses[*].american_opportunity.student_was_convicted_before_the_end_of_2025_of",
+      "form": "f1098t",
+      "dumpId": "OSICheckBox16-177",
+      "pc": "f1098t.american_opportunity.student_was_convicted_before_the_end_of_2025_of",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_felon",
+      "ftusaScreen": "Student Information"
+    },
+    {
+      "april": "form_staging_data.educational_expenses[*].american_opportunity.name",
+      "form": "f1098t",
+      "dumpId": "OSIEdit31-115",
+      "pc": "f1098t.american_opportunity.name",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "school_name",
+      "ftusaScreen": "College or School Information"
+    },
+    {
+      "april": "form_staging_data.educational_expenses[*].american_opportunity.street_address",
+      "form": "f1098t",
+      "dumpId": "OSIEdit27-113",
+      "pc": "f1098t.american_opportunity.street_address",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "street_address",
+      "ftusaScreen": "College or School Information"
+    },
+    {
+      "april": "form_staging_data.educational_expenses[*].american_opportunity.city_state_zip_code.city",
+      "form": "f1098t",
+      "dumpId": "OSIEdit60-127",
+      "pc": "f1098t.american_opportunity.city_state_zip_code.city",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "city",
+      "ftusaScreen": "College or School Information"
+    },
+    {
+      "april": "form_staging_data.educational_expenses[*].american_opportunity.city_state_zip_code.state",
+      "form": "f1098t",
+      "dumpId": "OSIEdit61-129",
+      "pc": "f1098t.american_opportunity.city_state_zip_code.state",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "state",
+      "ftusaScreen": "College or School Information"
+    },
+    {
+      "april": "form_staging_data.educational_expenses[*].american_opportunity.city_state_zip_code.zip_code",
+      "form": "f1098t",
+      "dumpId": "OSIEdit62-131",
+      "pc": "f1098t.american_opportunity.city_state_zip_code.zip_code",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "zip",
+      "ftusaScreen": "College or School Information"
+    },
+    {
+      "april": "form_staging_data.educational_expenses[*].american_opportunity.region_postal_code_country_if_foreign.country_if_foreign",
+      "form": "f1098t",
+      "dumpId": "OSIEdit55-137-138",
+      "pc": "f1098t.american_opportunity.region_postal_code_country_if_foreign.country_if_foreign",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_foreign_address",
+      "ftusaScreen": "College or School Information"
+    },
+    {
+      "april": "form_staging_data.educational_expenses[*].force_lifetime_learning.federal_id_number",
+      "form": "f1098t",
+      "dumpId": "OSIEdit44-125-taxid",
+      "pc": "f1098t.force_lifetime_learning.federal_id_number",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "fin_e",
+      "ftusaScreen": "Form 1098-T Information"
+    },
+    {
+      "april": "form_staging_data.educational_expenses[*].american_opportunity.cy_form_1098_t_was_not_received",
+      "form": "f1098t",
+      "dumpId": "OSICheckBox6-118",
+      "pc": "f1098t.american_opportunity.cy_form_1098_t_was_not_received",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_will_have_1098t",
+      "ftusaScreen": "Missing 1098-T"
+    },
+    {
+      "april": "form_staging_data.educational_expenses[*].current_year_expenses.qualified_tuition_and_fees_net_of_nontaxable",
+      "form": "f1098t",
+      "dumpId": "field-OSIText44-58-70-71",
+      "pc": "f1098t.current_year_expenses.qualified_tuition_and_fees_net_of_nontaxable",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "payments",
+      "ftusaScreen": "Form 1098-T Information"
+    },
+    {
+      "april": "form_staging_data.educational_expenses[*].current_year_expenses.books_and_supplies_required_to_be_purchased",
+      "form": "f1098t",
+      "dumpId": "field-OSIText42-60-72-73",
+      "pc": "f1098t.current_year_expenses.books_and_supplies_required_to_be_purchased",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_books",
+      "ftusaScreen": "Additional Tuition Expenses"
+    },
+    {
+      "april": "form_staging_data.educational_expenses[*].current_year_expenses.books_and_supplies_not_entered_above_aoc_only",
+      "form": "f1098t",
+      "dumpId": "field-OSIText41-56-74-75",
+      "pc": "f1098t.current_year_expenses.books_and_supplies_not_entered_above_aoc_only",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_books",
+      "ftusaScreen": "Additional Tuition Expenses"
+    },
+    {
+      "april": "primary.other_deductions_and_credits.energy_credit.home.eic.solar_electric_property_costs__spouse",
+      "form": "credits",
+      "dumpId": "field-OSICtrlE25-522-label",
+      "pc": "credits.home.eic.solar_electric_property_costs__spouse",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_energy",
+      "ftusaScreen": "Home Energy Credit"
+    },
+    {
+      "april": "primary.other_deductions_and_credits.energy_credit.home.eic.small_wind_property_costs__taxpayer",
+      "form": "credits",
+      "dumpId": "field-OSICtrlE32-537-label",
+      "pc": "credits.home.eic.small_wind_property_costs__taxpayer",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_energy",
+      "ftusaScreen": "Home Energy Credit"
+    },
+    {
+      "april": "primary.other_deductions_and_credits.energy_credit.home.residential_energy.part_i_residential_clean_energy_credit",
+      "form": "credits",
+      "dumpId": "OSICheckBox31-640",
+      "pc": "credits.home.residential_energy.part_i_residential_clean_energy_credit",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_energy_joint_occupancy_main_home",
+      "ftusaScreen": "Other Information for the Energy Credit"
+    },
+    {
+      "april": "primary.other_deductions_and_credits.energy_credit.home.residential_energy.part_ii_energy_efficient_home_improvement_credit",
+      "form": "credits",
+      "dumpId": "OSICheckBox48-644",
+      "pc": "credits.home.residential_energy.part_ii_energy_efficient_home_improvement_credit",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_energy_joint_occupancy_main_home",
+      "ftusaScreen": "Other Information for the Energy Credit"
+    },
+    {
+      "april": "primary.other_deductions_and_credits.energy_credit.home.residential_energy.both",
+      "form": "credits",
+      "dumpId": "OSICheckBox49-648",
+      "pc": "credits.home.residential_energy.both",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_energy_joint_occupancy_main_home",
+      "ftusaScreen": "Other Information for the Energy Credit"
+    },
+    {
+      "april": "primary.other_deductions_and_credits.energy_credit.home.zip_code.1_improvements_related_to_the_construction_of",
+      "form": "credits",
+      "dumpId": "OSIEdit248-796",
+      "pc": "credits.home.zip_code.1_improvements_related_to_the_construction_of",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_energy_existing_home",
+      "ftusaScreen": "Home for the Energy Credit"
+    },
+    {
+      "april": "primary.other_deductions_and_credits.energy_credit.home.zip_code.1_improvements_related_to_the.1_improvements_related_to_the_construction_of",
+      "form": "credits",
+      "dumpId": "OSIEdit250-798",
+      "pc": "credits.home.zip_code.1_improvements_related_to_the.1_improvements_related_to_the_construction_of",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_energy_existing_home",
+      "ftusaScreen": "Home for the Energy Credit"
+    },
+    {
+      "april": "primary.other_deductions_and_credits.energy_credit.home.insulation_meets_iecc.amount",
+      "form": "credits",
+      "dumpId": "OSIInPlaceGrid4-960-input-idx-0",
+      "pc": "credits.home.insulation_meets_iecc.amount",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_energy",
+      "ftusaScreen": "Home Energy Credit"
+    },
+    {
+      "april": "primary.other_deductions_and_credits.energy_credit.home.taxpayer.amount",
+      "form": "credits",
+      "dumpId": "OSIInPlaceGrid6-937-input-idx-0",
+      "pc": "credits.home.taxpayer.amount",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_energy",
+      "ftusaScreen": "Home Energy Credit"
+    },
+    {
+      "april": "primary.other_deductions_and_credits.energy_credit.home.section_b_residential.street_address",
+      "form": "credits",
+      "dumpId": "OSIInPlaceGrid1-1075-input-idx-0",
+      "pc": "credits.home.section_b_residential.street_address",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "address",
+      "ftusaScreen": "Home for the Energy Credit"
+    },
+    {
+      "april": "primary.other_deductions_and_credits.energy_credit.home.section_b_residential.unit_no",
+      "form": "credits",
+      "dumpId": "OSIInPlaceGrid1-1078-input-idx-0",
+      "pc": "credits.home.section_b_residential.unit_no",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "apt_no",
+      "ftusaScreen": "Home for the Energy Credit"
+    },
+    {
+      "april": "primary.other_deductions_and_credits.energy_credit.home.mortgage_interest.city",
+      "form": "credits",
+      "dumpId": "OSIInPlaceGrid1-1081-input-idx-0",
+      "pc": "credits.home.mortgage_interest.city",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "city",
+      "ftusaScreen": "Home for the Energy Credit"
+    },
+    {
+      "april": "primary.other_deductions_and_credits.energy_credit.home.mortgage_interest.st",
+      "form": "credits",
+      "dumpId": "OSIInPlaceGrid1-1084-input-idx-0",
+      "pc": "credits.home.mortgage_interest.st",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "state",
+      "ftusaScreen": "Home for the Energy Credit"
+    },
+    {
+      "april": "primary.other_deductions_and_credits.energy_credit.home.mortgage_interest.zip_code",
+      "form": "credits",
+      "dumpId": "OSIInPlaceGrid1-1087-input-idx-0",
+      "pc": "credits.home.mortgage_interest.zip_code",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "zip",
+      "ftusaScreen": "Home for the Energy Credit"
+    },
+    {
+      "april": "primary.other_deductions_and_credits.energy_credit.home.mortgage_interest.amount",
+      "form": "credits",
+      "dumpId": "OSIInPlaceGrid10-1292-input-idx-0",
+      "pc": "credits.home.mortgage_interest.amount",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_energy",
+      "ftusaScreen": "Home Energy Credit"
+    },
+    {
+      "april": "primary.other_deductions_and_credits.energy_credit.home.mortgage_interest.amount_2",
+      "form": "credits",
+      "dumpId": "OSIInPlaceGrid11-1315-input-idx-0",
+      "pc": "credits.home.mortgage_interest.amount_2",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_energy",
+      "ftusaScreen": "Home Energy Credit"
+    },
+    {
+      "april": "primary.other_deductions_and_credits.energy_credit.home.credit_for_enabling.cost_of_enabling_property",
+      "form": "credits",
+      "dumpId": "field-OSICtrlE49-1228-label",
+      "pc": "credits.home.credit_for_enabling.cost_of_enabling_property",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "cost",
+      "ftusaScreen": "Improvement or Replacement of Enabling Property"
+    },
+    {
+      "april": "primary.other_deductions_and_credits.energy_credit.home.credit_for_enabling.qmid_of_enabling_property",
+      "form": "credits",
+      "dumpId": "OSIEdit195-1224",
+      "pc": "credits.home.credit_for_enabling.qmid_of_enabling_property",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "mid",
+      "ftusaScreen": "Improvement or Replacement of Enabling Property"
+    },
+    {
+      "april": "primary.other_deductions_and_credits.energy_credit.home.home_energy_audits.home_energy_audits",
+      "form": "credits",
+      "dumpId": "field-OSICtrlE129-1002-label",
+      "pc": "credits.home.home_energy_audits.home_energy_audits",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_energy",
+      "ftusaScreen": "Home Energy Credit"
+    },
+    {
+      "april": "primary.other_deductions_and_credits.energy_credit.home.mortgage_interest.amount_3",
+      "form": "credits",
+      "dumpId": "OSIInPlaceGrid8-1118-input-idx-0",
+      "pc": "credits.home.mortgage_interest.amount_3",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_energy",
+      "ftusaScreen": "Home Energy Credit"
+    },
+    {
+      "april": "primary.other_deductions_and_credits.energy_credit.home.mortgage_interest.qmid_3",
+      "form": "credits",
+      "dumpId": "OSIInPlaceGrid8-1121-input-idx-0",
+      "pc": "credits.home.mortgage_interest.qmid_3",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "mid",
+      "ftusaScreen": "Water Heater"
+    },
+    {
+      "april": "primary.other_deductions_and_credits.energy_credit.home.mortgage_interest.amount_4",
+      "form": "credits",
+      "dumpId": "OSIInPlaceGrid9-1141-input-idx-0",
+      "pc": "credits.home.mortgage_interest.amount_4",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_energy",
+      "ftusaScreen": "Home Energy Credit"
+    },
+    {
+      "april": "primary.other_deductions_and_credits.energy_credit.home.improvement_type.1_live_in_condo_or_cooperative_and_have__qmid",
+      "form": "credits",
+      "dumpId": "field-OSICtrlE198-986-label",
+      "pc": "credits.home.improvement_type.1_live_in_condo_or_cooperative_and_have__qmid",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_condo_share",
+      "ftusaScreen": "Other Information for the Energy Credit"
+    },
+    {
+      "april": "primary.other_deductions_and_credits.energy_credit.home.heat_pumps_and_heat.1_live_in_condo_or_cooperative_and_have.1_live_in_condo_or_cooperative_and_have",
+      "form": "credits",
+      "dumpId": "field-OSICtrlE199-989-label",
+      "pc": "credits.home.heat_pumps_and_heat.1_live_in_condo_or_cooperative_and_have.1_live_in_condo_or_cooperative_and_have",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_condo_share",
+      "ftusaScreen": "Other Information for the Energy Credit"
+    },
+    {
+      "april": "primary.other_deductions_and_credits.energy_credit.home.mortgage_interest.1_live_in_condo_or_cooperative_and_have.1_live_in_condo_or_cooperative_and_have",
+      "form": "credits",
+      "dumpId": "field-OSICtrlE271-783-label",
+      "pc": "credits.home.mortgage_interest.1_live_in_condo_or_cooperative_and_have.1_live_in_condo_or_cooperative_and_have",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_condo_share",
+      "ftusaScreen": "Other Information for the Energy Credit"
+    },
+    {
+      "april": "primary.resident_status.full_year_resident",
+      "form": "client",
+      "dumpId": "US-201-4-choices",
+      "pc": "client.resident_status.full_year_resident",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_full_year",
+      "ftusaScreen": "Resident State"
+    },
+    {
+      "april": "primary.resident_status.filing_status",
+      "form": "client",
+      "dumpId": "US-201-11-271",
+      "pc": "client.resident_status.filing_status",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "screen_file_status",
+      "ftusaScreen": "Filing Status"
+    },
+    {
+      "april": "primary.taxpayer_information.first_name_and_initial",
+      "form": "client",
+      "dumpId": "US-201-18-input",
+      "pc": "client.taxpayer_information.first_name_and_initial",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "tp_m_i",
+      "ftusaScreen": "Taxpayer Information"
+    },
+    {
+      "april": "primary.taxpayer_information.last_name",
+      "form": "client",
+      "dumpId": "US-201-19-input",
+      "pc": "client.taxpayer_information.last_name",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "tp_l_name_e",
+      "ftusaScreen": "Taxpayer Information"
+    },
+    {
+      "april": "primary.taxpayer_information.title_suffix",
+      "form": "client",
+      "dumpId": "US-201-20-input",
+      "pc": "client.taxpayer_information.title_suffix",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "tp_suffix",
+      "ftusaScreen": "Taxpayer Information"
+    },
+    {
+      "april": "primary.taxpayer_information.social_security",
+      "form": "client",
+      "dumpId": "US-201-21-taxid",
+      "pc": "client.taxpayer_information.social_security",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "tp_ssn_e",
+      "ftusaScreen": "Taxpayer Information"
+    },
+    {
+      "april": "primary.taxpayer_information.occupation",
+      "form": "client",
+      "dumpId": "US-201-22-input",
+      "pc": "client.taxpayer_information.occupation",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "tp_occ",
+      "ftusaScreen": "Taxpayer Information"
+    },
+    {
+      "april": "primary.taxpayer_information.date_of_birth",
+      "form": "client",
+      "dumpId": "US-201-23-input",
+      "pc": "client.taxpayer_information.date_of_birth",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "tp_dob",
+      "ftusaScreen": "Taxpayer Information"
+    },
+    {
+      "april": "primary.taxpayer_information.date_of_death",
+      "form": "client",
+      "dumpId": "US-201-24-input",
+      "pc": "client.taxpayer_information.date_of_death",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_tp_dead",
+      "ftusaScreen": "Taxpayer Information"
+    },
+    {
+      "april": "primary.taxpayer_information.dependency_status",
+      "form": "client",
+      "dumpId": "US-201-25-272",
+      "pc": "client.taxpayer_information.dependency_status",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_tp_claimed",
+      "ftusaScreen": "Taxpayer Information"
+    },
+    {
+      "april": "primary.taxpayer_information.blind",
+      "form": "client",
+      "dumpId": "US-201-26-choices",
+      "pc": "client.taxpayer_information.blind",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_tp_blind",
+      "ftusaScreen": "Taxpayer Information"
+    },
+    {
+      "april": "primary.spouse_information.dependency_status",
+      "form": "client",
+      "dumpId": "US-201-36-273",
+      "pc": "client.spouse_information.dependency_status",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_sp_claimed",
+      "ftusaScreen": "Spouse Information"
+    },
+    {
+      "april": "primary.address.street_address",
+      "form": "client",
+      "dumpId": "US-201-42-input",
+      "pc": "client.address.street_address",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "address_e",
+      "ftusaScreen": "Taxpayer Information"
+    },
+    {
+      "april": "primary.address.state",
+      "form": "client",
+      "dumpId": "US-201-45-274",
+      "pc": "client.address.state",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "state",
+      "ftusaScreen": "Taxpayer Information"
+    },
+    {
+      "april": "primary.address.zip_code",
+      "form": "client",
+      "dumpId": "US-201-46-input",
+      "pc": "client.address.zip_code",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "zip_plus",
+      "ftusaScreen": "Taxpayer Information"
+    },
+    {
+      "april": "primary.estimated_tax_payments.2025_estimated_tax.overpayment_applied_from_2024",
+      "form": "estimates_2025",
+      "dumpId": "field-OSICtrlE303-27-label",
+      "pc": "estimates_2025.2025_estimated_tax.overpayment_applied_from_2024",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_est_pay",
+      "ftusaScreen": "Refund Applied from 2024"
+    },
+    {
+      "april": "primary.estimated_tax_payments.1st_quarter_due_4_15_25.amount_paid",
+      "form": "estimates_2025",
+      "dumpId": "field-OSICtrlE320-56-label",
+      "pc": "estimates_2025.1st_quarter_due_4_15_25.amount_paid",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_py_estimated_payments",
+      "ftusaScreen": "2025 Estimated Tax Payments"
+    },
+    {
+      "april": "primary.estimated_tax_payments.2nd_quarter_due_6_15_25.amount_paid",
+      "form": "estimates_2025",
+      "dumpId": "field-OSICtrlE324-96-label",
+      "pc": "estimates_2025.2nd_quarter_due_6_15_25.amount_paid",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_py_estimated_payments",
+      "ftusaScreen": "2025 Estimated Tax Payments"
+    },
+    {
+      "april": "primary.estimated_tax_payments.3rd_quarter_due_9_15_25.amount_paid",
+      "form": "estimates_2025",
+      "dumpId": "field-OSICtrlE328-136-label",
+      "pc": "estimates_2025.3rd_quarter_due_9_15_25.amount_paid",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_py_estimated_payments",
+      "ftusaScreen": "2025 Estimated Tax Payments"
+    },
+    {
+      "april": "primary.estimated_tax_payments.4th_quarter_due_1_15_26.amount_paid",
+      "form": "estimates_2025",
+      "dumpId": "field-OSICtrlE332-176-label",
+      "pc": "estimates_2025.4th_quarter_due_1_15_26.amount_paid",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_py_estimated_payments",
+      "ftusaScreen": "2025 Estimated Tax Payments"
+    },
+    {
+      "april": "primary.estimated_tax_payments.date.amount_paid",
+      "form": "estimates_2025",
+      "dumpId": "field-OSICtrlE405-220-label",
+      "pc": "estimates_2025.date.amount_paid",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_py_estimated_payments",
+      "ftusaScreen": "2025 Estimated Tax Payments"
+    },
+    {
+      "april": "primary.estimated_tax_payments.date.amount_paid_2",
+      "form": "estimates_2025",
+      "dumpId": "field-OSICtrlE407-231-label",
+      "pc": "estimates_2025.date.amount_paid_2",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_py_estimated_payments",
+      "ftusaScreen": "2025 Estimated Tax Payments"
+    },
+    {
+      "april": "primary.estimated_tax_payments.date.amount_paid_3",
+      "form": "estimates_2025",
+      "dumpId": "field-OSICtrlE401-242-label",
+      "pc": "estimates_2025.date.amount_paid_3",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_py_estimated_payments",
+      "ftusaScreen": "2025 Estimated Tax Payments"
+    },
+    {
+      "april": "primary.estimated_tax_payments.date.amount_paid_4",
+      "form": "estimates_2025",
+      "dumpId": "field-OSICtrlE403-253-label",
+      "pc": "estimates_2025.date.amount_paid_4",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_py_estimated_payments",
+      "ftusaScreen": "2025 Estimated Tax Payments"
+    },
+    {
+      "april": "form_staging_data.interest_income.f1099int_forms[*].quick_entry.name_of_payer",
+      "form": "f1099int",
+      "dumpId": "QuickEntry-cell2-input-idx-0",
+      "pc": "f1099int.quick_entry.name_of_payer",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "payer",
+      "ftusaScreen": "Interest Income (Form 1099-INT)"
+    },
+    {
+      "april": "form_staging_data.interest_income.f1099int_forms[*].quick_entry.banks_s_and_l_etc",
+      "form": "f1099int",
+      "dumpId": "field-QuickEntry-cell4-input-idx-0-label",
+      "pc": "f1099int.quick_entry.banks_s_and_l_etc",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "int_income",
+      "ftusaScreen": "Interest Income (Form 1099-INT)"
+    },
+    {
+      "april": "form_staging_data.interest_income.f1099int_forms[*].quick_entry.u_s_bonds_t_bills",
+      "form": "f1099int",
+      "dumpId": "field-QuickEntry-cell6-input-idx-0-label",
+      "pc": "f1099int.quick_entry.u_s_bonds_t_bills",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_int_ustreas",
+      "ftusaScreen": "Interest Income (Form 1099-INT)"
+    },
+    {
+      "april": "form_staging_data.interest_income.f1099int_forms[*].quick_entry.total_municipal_bonds",
+      "form": "f1099int",
+      "dumpId": "field-QuickEntry-cell7-input-idx-0-label",
+      "pc": "f1099int.quick_entry.total_municipal_bonds",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_tax_exempt",
+      "ftusaScreen": "Interest Income (Form 1099-INT)"
+    },
+    {
+      "april": "form_staging_data.interest_income.f1099int_forms[*].quick_entry.in_state_municipal_bonds",
+      "form": "f1099int",
+      "dumpId": "field-QuickEntry-cell8-input-idx-0-label",
+      "pc": "f1099int.quick_entry.in_state_municipal_bonds",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "in_exempt",
+      "ftusaScreen": "State Tax-Exempt Interest"
+    },
+    {
+      "april": "form_staging_data.dividend_income.f1099div_forms[*].quick_entry.in_state_muni_bonds_or_amount",
+      "form": "f1099div",
+      "dumpId": "field-QuickEntry-cell9-input-idx-0-label",
+      "pc": "f1099div.quick_entry.in_state_muni_bonds_or_amount",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "in_exempt",
+      "ftusaScreen": "State Tax-Exempt Dividends"
+    },
+    {
+      "april": "form_staging_data.retirement.f1099r_forms[*].quick_entry.ira_sep_simple",
+      "form": "f1099r",
+      "dumpId": "QuickEntry-7-idx-0",
+      "pc": "f1099r.quick_entry.ira_sep_simple",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_ira_sep_0",
+      "ftusaScreen": "Retirement Income (Form 1099-R)"
+    },
+    {
+      "april": "related_parties[*].general_information.first_name",
+      "form": "dependents",
+      "dumpId": "US-301-2-input",
+      "pc": "dependents.general_information.first_name",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "dp_f_name",
+      "ftusaScreen": "Dependent Information"
+    },
+    {
+      "april": "related_parties[*].general_information.last_name",
+      "form": "dependents",
+      "dumpId": "US-301-3-input",
+      "pc": "dependents.general_information.last_name",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "dp_l_name",
+      "ftusaScreen": "Dependent Information"
+    },
+    {
+      "april": "related_parties[*].general_information.date_of_birth",
+      "form": "dependents",
+      "dumpId": "US-301-5-input",
+      "pc": "dependents.general_information.date_of_birth",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "dp_dob",
+      "ftusaScreen": "Dependent Information"
+    },
+    {
+      "april": "related_parties[*].general_information.social_security",
+      "form": "dependents",
+      "dumpId": "US-301-8-taxid",
+      "pc": "dependents.general_information.social_security",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "dp_ssn_e",
+      "ftusaScreen": "Dependent Information"
+    },
+    {
+      "april": "related_parties[*].general_information.relationship",
+      "form": "dependents",
+      "dumpId": "US-301-9-309",
+      "pc": "dependents.general_information.relationship",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "dp_relation",
+      "ftusaScreen": "Dependent Information"
+    },
+    {
+      "april": "related_parties[*].general_information.months_lived_at_home",
+      "form": "dependents",
+      "dumpId": "US-301-10-input",
+      "pc": "dependents.general_information.months_lived_at_home",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_all_year",
+      "ftusaScreen": "Additional Dependent Information"
+    },
+    {
+      "april": "form_staging_data.dividend_income.f1099div_forms[*].payer.name_of_payer",
+      "form": "f1099div",
+      "dumpId": "OSIEdit60-60",
+      "pc": "f1099div.payer.name_of_payer",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "payer",
+      "ftusaScreen": "Dividend Income (Form 1099-DIV)"
+    },
+    {
+      "april": "form_staging_data.dividend_income.f1099div_forms[*].victory_funds.1a_total_ordinary_dividends",
+      "form": "f1099div",
+      "dumpId": "field-OSICtrlE24-187-label",
+      "pc": "f1099div.victory_funds.1a_total_ordinary_dividends",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "ord_div",
+      "ftusaScreen": "Dividend Income (Form 1099-DIV)"
+    },
+    {
+      "april": "form_staging_data.dividend_income.f1099div_forms[*].victory_funds.1b_qualified_dividends",
+      "form": "f1099div",
+      "dumpId": "field-OSICtrlE3-163-label",
+      "pc": "f1099div.victory_funds.1b_qualified_dividends",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "qual_div",
+      "ftusaScreen": "Dividend Income (Form 1099-DIV)"
+    },
+    {
+      "april": "form_staging_data.dividend_income.f1099div_forms[*].victory_funds.2a_total_capital_gain_distributions",
+      "form": "f1099div",
+      "dumpId": "field-OSICtrlE4-166-label",
+      "pc": "f1099div.victory_funds.2a_total_capital_gain_distributions",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "cap_gain_dist",
+      "ftusaScreen": "Dividend Income (Form 1099-DIV)"
+    },
+    {
+      "april": "form_staging_data.dividend_income.f1099div_forms[*].if_form_1116_name_or.foreign_income_tax_withheld_u_s_dollars",
+      "form": "f1099div",
+      "dumpId": "field-OSIText16-498-569-570",
+      "pc": "f1099div.if_form_1116_name_or.foreign_income_tax_withheld_u_s_dollars",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "foreign_tax",
+      "ftusaScreen": "Dividend Income (Form 1099-DIV)"
+    },
+    {
+      "april": "form_staging_data.retirement.f1099r_forms[*].form_1099_r.payer_information.name_of_payer",
+      "form": "f1099r",
+      "dumpId": "OSIEdit52-54",
+      "pc": "f1099r.form_1099_r.payer_information.name_of_payer",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "pay_name",
+      "ftusaScreen": "Retirement Income (Form 1099-R)"
+    },
+    {
+      "april": "form_staging_data.retirement.f1099r_forms[*].form_1099_r.payer_information.federal_identification_number",
+      "form": "f1099r",
+      "dumpId": "OSIEdit8-34-taxid",
+      "pc": "f1099r.form_1099_r.payer_information.federal_identification_number",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "pay_id_e",
+      "ftusaScreen": "Retirement Income (Form 1099-R)"
+    },
+    {
+      "april": "form_staging_data.retirement.f1099r_forms[*].form_1099_r.payer_information.1_gross_distribution",
+      "form": "f1099r",
+      "dumpId": "field-OSICtrlE2-117-label",
+      "pc": "f1099r.form_1099_r.payer_information.1_gross_distribution",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "gross_dist",
+      "ftusaScreen": "Retirement Income (Form 1099-R)"
+    },
+    {
+      "april": "form_staging_data.retirement.f1099r_forms[*].form_1099_r.payer_information.2a_taxable_amount",
+      "form": "f1099r",
+      "dumpId": "field-OSICtrlE13-136-label",
+      "pc": "f1099r.form_1099_r.payer_information.2a_taxable_amount",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "taxable_dist",
+      "ftusaScreen": "Retirement Income (Form 1099-R)"
+    },
+    {
+      "april": "form_staging_data.retirement.f1099r_forms[*].form_1099_r.payer_information.4_federal_income_tax_withheld",
+      "form": "f1099r",
+      "dumpId": "field-OSICtrlE85-139-label",
+      "pc": "f1099r.form_1099_r.payer_information.4_federal_income_tax_withheld",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "fed_tax",
+      "ftusaScreen": "Retirement Income (Form 1099-R)"
+    },
+    {
+      "april": "form_staging_data.retirement.f1099r_forms[*].form_1099_r.form_1099_r.4_federal_income_tax_withheld.4_federal_income_tax_withheld_3",
+      "form": "f1099r",
+      "dumpId": "OSIEdit27-126-127",
+      "pc": "f1099r.form_1099_r.form_1099_r.4_federal_income_tax_withheld.4_federal_income_tax_withheld_3",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "dist_code",
+      "ftusaScreen": "Retirement Income (Form 1099-R)"
+    },
+    {
+      "april": "form_staging_data.retirement.f1099r_forms[*].form_1099_r.recipient_information.city_state_zip_code.state",
+      "form": "f1099r",
+      "dumpId": "OSIEdit151-500",
+      "pc": "f1099r.form_1099_r.recipient_information.city_state_zip_code.state",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "pay_state",
+      "ftusaScreen": "Retirement Income (Form 1099-R)"
+    },
+    {
+      "april": "primary.spouse_information.first_name_and_initial",
+      "form": "client",
+      "dumpId": "US-201-29-input",
+      "pc": "client.spouse_information.first_name_and_initial",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "sp_m_i",
+      "ftusaScreen": "Spouse Information"
+    },
+    {
+      "april": "primary.spouse_information.title_suffix",
+      "form": "client",
+      "dumpId": "US-201-31-input",
+      "pc": "client.spouse_information.title_suffix",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "sp_suffix",
+      "ftusaScreen": "Spouse Information"
+    },
+    {
+      "april": "primary.spouse_information.social_security",
+      "form": "client",
+      "dumpId": "US-201-32-taxid",
+      "pc": "client.spouse_information.social_security",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "sp_ssn_e",
+      "ftusaScreen": "Spouse Information"
+    },
+    {
+      "april": "primary.spouse_information.occupation",
+      "form": "client",
+      "dumpId": "US-201-33-input",
+      "pc": "client.spouse_information.occupation",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "sp_occ",
+      "ftusaScreen": "Spouse Information"
+    },
+    {
+      "april": "primary.spouse_information.date_of_birth",
+      "form": "client",
+      "dumpId": "US-201-34-input",
+      "pc": "client.spouse_information.date_of_birth",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "sp_dob",
+      "ftusaScreen": "Spouse Information"
+    },
+    {
+      "april": "primary.spouse_information.date_of_death",
+      "form": "client",
+      "dumpId": "US-201-35-input",
+      "pc": "client.spouse_information.date_of_death",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_sp_dead",
+      "ftusaScreen": "Spouse Information"
+    },
+    {
+      "april": "primary.spouse_information.blind",
+      "form": "client",
+      "dumpId": "US-201-37-choices",
+      "pc": "client.spouse_information.blind",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_sp_blind",
+      "ftusaScreen": "Spouse Information"
+    },
+    {
+      "april": "form_staging_data.retirement.f1099r_forms[*].form_1099_r.form_1099_r.3_capital_gain_included_in_taxable_amount",
+      "form": "f1099r",
+      "dumpId": "field-OSICtrlE17-120-label",
+      "pc": "f1099r.form_1099_r.form_1099_r.3_capital_gain_included_in_taxable_amount",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "cap_gain",
+      "ftusaScreen": "Retirement Income (Form 1099-R)"
+    },
+    {
+      "april": "form_staging_data.retirement.f1099r_forms[*].form_1099_r.form_1099_r.6_net_unrealized_appreciation_in_securities",
+      "form": "f1099r",
+      "dumpId": "field-OSICtrlE86-142-label",
+      "pc": "f1099r.form_1099_r.form_1099_r.6_net_unrealized_appreciation_in_securities",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "unreal_app",
+      "ftusaScreen": "Retirement Income (Form 1099-R)"
+    },
+    {
+      "april": "form_staging_data.retirement.f1099r_forms[*].form_1099_r.state_s_click_on_arrow.8_other_distribution",
+      "form": "f1099r",
+      "dumpId": "field-OSICtrlE32-129-label",
+      "pc": "f1099r.form_1099_r.state_s_click_on_arrow.8_other_distribution",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "other_amt",
+      "ftusaScreen": "Retirement Income (Form 1099-R)"
+    },
+    {
+      "april": "form_staging_data.retirement.f1099r_forms[*].form_1099_r.state_s_click_on_arrow.8_other_distribution_percentage_xxxx_or_1_100",
+      "form": "f1099r",
+      "dumpId": "OSIEdit91-148",
+      "pc": "f1099r.form_1099_r.state_s_click_on_arrow.8_other_distribution_percentage_xxxx_or_1_100",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "other_per",
+      "ftusaScreen": "Retirement Income (Form 1099-R)"
+    },
+    {
+      "april": "form_staging_data.retirement.f1099r_forms[*].form_1099_r.state_s_click_on_arrow.9a_total_distribution_percentage_xxxx_or_1_100",
+      "form": "f1099r",
+      "dumpId": "OSIEdit10-132",
+      "pc": "f1099r.form_1099_r.state_s_click_on_arrow.9a_total_distribution_percentage_xxxx_or_1_100",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "dist_per",
+      "ftusaScreen": "Retirement Income (Form 1099-R)"
+    },
+    {
+      "april": "form_staging_data.retirement.f1099r_forms[*].form_1099_r.form_1099_r.9b_total_employee_contributions",
+      "form": "f1099r",
+      "dumpId": "field-OSICtrlE95-150-label",
+      "pc": "f1099r.form_1099_r.form_1099_r.9b_total_employee_contributions",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "tot_emp_cont",
+      "ftusaScreen": "Retirement Income (Form 1099-R)"
+    },
+    {
+      "april": "form_staging_data.retirement.f1099r_forms[*].form_1099_r.9a_total_distribution.10_amount_allocable_to_irr_within_5_years",
+      "form": "f1099r",
+      "dumpId": "field-OSICtrlE16-179-label",
+      "pc": "f1099r.form_1099_r.9a_total_distribution.10_amount_allocable_to_irr_within_5_years",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "irr_alloc",
+      "ftusaScreen": "Retirement Income (Form 1099-R)"
+    },
+    {
+      "april": "form_staging_data.retirement.f1099r_forms[*].form_1099_r.9a_total_distribution.11_first_year_of_designated_roth_contributions",
+      "form": "f1099r",
+      "dumpId": "OSIEdit21-161",
+      "pc": "f1099r.form_1099_r.9a_total_distribution.11_first_year_of_designated_roth_contributions",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "roth_desig",
+      "ftusaScreen": "Retirement Income (Form 1099-R)"
+    },
+    {
+      "april": "form_staging_data.retirement.f1099r_forms[*].form_1099_r.form_1099_r.14_state_tax_withheld",
+      "form": "f1099r",
+      "dumpId": "field-OSICtrlE128-267-label",
+      "pc": "f1099r.form_1099_r.form_1099_r.14_state_tax_withheld",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "state_tax",
+      "ftusaScreen": "Retirement Income (Form 1099-R)"
+    },
+    {
+      "april": "form_staging_data.retirement.f1099r_forms[*].form_1099_r.form_1099_r.17_local_tax_withheld",
+      "form": "f1099r",
+      "dumpId": "field-OSICtrlE129-270-label",
+      "pc": "f1099r.form_1099_r.form_1099_r.17_local_tax_withheld",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "local_tax",
+      "ftusaScreen": "Retirement Income (Form 1099-R)"
+    },
+    {
+      "april": "form_staging_data.retirement.f1099r_forms[*].form_1099_r.state_and_local.15_st",
+      "form": "f1099r",
+      "dumpId": "OSIInPlaceGrid2-340-input-idx-0",
+      "pc": "f1099r.form_1099_r.state_and_local.15_st",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "state_name",
+      "ftusaScreen": "Retirement Income (Form 1099-R)"
+    },
+    {
+      "april": "form_staging_data.retirement.f1099r_forms[*].form_1099_r.state_and_local.15_state_identification_number",
+      "form": "f1099r",
+      "dumpId": "OSIInPlaceGrid2-343-input-idx-0",
+      "pc": "f1099r.form_1099_r.state_and_local.15_state_identification_number",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "state_pay_id_e",
+      "ftusaScreen": "Retirement Income (Form 1099-R)"
+    },
+    {
+      "april": "form_staging_data.retirement.f1099r_forms[*].form_1099_r.state_and_local.16_state_distribution",
+      "form": "f1099r",
+      "dumpId": "OSIInPlaceGrid2-346-input-idx-0",
+      "pc": "f1099r.form_1099_r.state_and_local.16_state_distribution",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_state_dist",
+      "ftusaScreen": "Retirement Income (Form 1099-R)"
+    },
+    {
+      "april": "form_staging_data.retirement.f1099r_forms[*].form_1099_r.state_and_local.18_name_of_locality",
+      "form": "f1099r",
+      "dumpId": "OSIInPlaceGrid2-352-input-idx-0",
+      "pc": "f1099r.form_1099_r.state_and_local.18_name_of_locality",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "local_name",
+      "ftusaScreen": "Retirement Income (Form 1099-R)"
+    },
+    {
+      "april": "form_staging_data.retirement.f1099r_forms[*].form_1099_r.state_and_local.19_local_distribution",
+      "form": "f1099r",
+      "dumpId": "OSIInPlaceGrid2-355-input-idx-0",
+      "pc": "f1099r.form_1099_r.state_and_local.19_local_distribution",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_local_dist",
+      "ftusaScreen": "Retirement Income (Form 1099-R)"
+    },
+    {
+      "april": "form_staging_data.retirement.f1099r_forms[*].form_1099_r.additional_electronic.fatca_filing_requirement",
+      "form": "f1099r",
+      "dumpId": "OSICheckBox9-461",
+      "pc": "f1099r.form_1099_r.additional_electronic.fatca_filing_requirement",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_fatca_required",
+      "ftusaScreen": "Retirement Income (Form 1099-R)"
+    },
+    {
+      "april": "form_staging_data.retirement.f1099r_forms[*].form_1099_r.foreign_employer_pension.account_number",
+      "form": "f1099r",
+      "dumpId": "OSIEdit15-474",
+      "pc": "f1099r.form_1099_r.foreign_employer_pension.account_number",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "acct_number",
+      "ftusaScreen": "Retirement Income (Form 1099-R)"
+    },
+    {
+      "april": "form_staging_data.dividend_income.f1099div_forms[*].payer_s_identification_number",
+      "form": "f1099div",
+      "dumpId": "OSIEdit68-62-taxid",
+      "pc": "f1099div.payer_s_identification_number",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "payer_id_e",
+      "ftusaScreen": "Additional Dividend Income Information"
+    },
+    {
+      "april": "form_staging_data.dividend_income.f1099div_forms[*].form_1099_div.2b_unrecaptured_section_1250_gain",
+      "form": "f1099div",
+      "dumpId": "field-OSICtrlE30-172-label",
+      "pc": "f1099div.form_1099_div.2b_unrecaptured_section_1250_gain",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "unrecap_1250_gain",
+      "ftusaScreen": "Dividend Income (Form 1099-DIV)"
+    },
+    {
+      "april": "form_staging_data.dividend_income.f1099div_forms[*].form_1099_div.2d_collectibles_28_rate_gain",
+      "form": "f1099div",
+      "dumpId": "field-OSICtrlE1-169-label",
+      "pc": "f1099div.form_1099_div.2d_collectibles_28_rate_gain",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "collect_gain",
+      "ftusaScreen": "Dividend Income (Form 1099-DIV)"
+    },
+    {
+      "april": "form_staging_data.dividend_income.f1099div_forms[*].form_1099_div.3_nondividend_distributions",
+      "form": "f1099div",
+      "dumpId": "field-OSICtrlE5-178-label",
+      "pc": "f1099div.form_1099_div.3_nondividend_distributions",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "nondiv_dist",
+      "ftusaScreen": "Dividend Income (Form 1099-DIV)"
+    },
+    {
+      "april": "form_staging_data.dividend_income.f1099div_forms[*].form_1099_div.5_section_199a_dividends",
+      "form": "f1099div",
+      "dumpId": "field-OSICtrlE66-211-label",
+      "pc": "f1099div.form_1099_div.5_section_199a_dividends",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "section_199a_div",
+      "ftusaScreen": "Dividend Income (Form 1099-DIV)"
+    },
+    {
+      "april": "form_staging_data.dividend_income.f1099div_forms[*].form_1099_div.6_investment_expenses",
+      "form": "f1099div",
+      "dumpId": "field-OSICtrlE6-181-label",
+      "pc": "f1099div.form_1099_div.6_investment_expenses",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "inv_exp",
+      "ftusaScreen": "Dividend Income (Form 1099-DIV)"
+    },
+    {
+      "april": "form_staging_data.dividend_income.f1099div_forms[*].form_1099_div.total_municipal_bonds",
+      "form": "f1099div",
+      "dumpId": "field-OSICtrlE8-277-label",
+      "pc": "f1099div.form_1099_div.total_municipal_bonds",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_tax_exempt_amt",
+      "ftusaScreen": "Dividend Income (Form 1099-DIV)"
+    },
+    {
+      "april": "form_staging_data.dividend_income.f1099div_forms[*].form_1099_div.certain_private_activity_bonds_6251_or_amount",
+      "form": "f1099div",
+      "dumpId": "field-OSICtrlE10-283-label",
+      "pc": "f1099div.form_1099_div.certain_private_activity_bonds_6251_or_amount",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "amt_int",
+      "ftusaScreen": "Dividend Income (Form 1099-DIV)"
+    },
+    {
+      "april": "form_staging_data.dividend_income.f1099div_forms[*].form_1099_div.4_federal_income_tax_withheld",
+      "form": "f1099div",
+      "dumpId": "field-OSICtrlE11-321-label",
+      "pc": "f1099div.form_1099_div.4_federal_income_tax_withheld",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "fed_tax",
+      "ftusaScreen": "Dividend Income (Form 1099-DIV)"
+    },
+    {
+      "april": "form_staging_data.dividend_income.f1099div_forms[*].form_1099_div.state_income_tax_withheld",
+      "form": "f1099div",
+      "dumpId": "field-OSICtrlE12-324-label",
+      "pc": "f1099div.form_1099_div.state_income_tax_withheld",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_state_tax",
+      "ftusaScreen": "Dividend Income (Form 1099-DIV)"
+    },
+    {
+      "april": "form_staging_data.dividend_income.f1099div_forms[*].form_1099_div.nominee_total_ordinary_dividends",
+      "form": "f1099div",
+      "dumpId": "field-OSICtrlE20-397-label",
+      "pc": "f1099div.form_1099_div.nominee_total_ordinary_dividends",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_nominee",
+      "ftusaScreen": "Dividend Income (Form 1099-DIV)"
+    },
+    {
+      "april": "form_staging_data.dividend_income.f1099div_forms[*].additional_information.fatca_filing_requirements",
+      "form": "f1099div",
+      "dumpId": "OSICheckBox6-582",
+      "pc": "f1099div.additional_information.fatca_filing_requirements",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_fatca_required",
+      "ftusaScreen": "Dividend Income (Form 1099-DIV)"
+    },
+    {
+      "april": "form_staging_data.interest_income.f1099int_forms[*].interest_income.form_1099_int.specified_private_activity_bond_interest",
+      "form": "f1099int",
+      "dumpId": "field-OSICtrlE12-117-label",
+      "pc": "f1099int.interest_income.form_1099_int.specified_private_activity_bond_interest",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "amt_int",
+      "ftusaScreen": "Interest Income (Form 1099-INT)"
+    },
+    {
+      "april": "form_staging_data.interest_income.f1099int_forms[*].interest_income.amortizable_bond.nominee_interest",
+      "form": "f1099int",
+      "dumpId": "field-OSICtrlE13-179-label",
+      "pc": "f1099int.interest_income.amortizable_bond.nominee_interest",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_nominee",
+      "ftusaScreen": "Interest Income (Form 1099-INT)"
+    },
+    {
+      "april": "form_staging_data.interest_income.f1099int_forms[*].interest_income.amortizable_bond.accrued_interest",
+      "form": "f1099int",
+      "dumpId": "field-OSICtrlE14-182-label",
+      "pc": "f1099int.interest_income.amortizable_bond.accrued_interest",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_accrued",
+      "ftusaScreen": "Interest Income (Form 1099-INT)"
+    },
+    {
+      "april": "form_staging_data.interest_income.f1099int_forms[*].interest_income.amortizable_bond.amortizable_bond_premium",
+      "form": "f1099int",
+      "dumpId": "field-OSICtrlE17-191-label",
+      "pc": "f1099int.interest_income.amortizable_bond.amortizable_bond_premium",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "bond_premium",
+      "ftusaScreen": "Interest Income (Form 1099-INT)"
+    },
+    {
+      "april": "form_staging_data.interest_income.f1099int_forms[*].interest_income.amortizable_bond.amortizable_bond_premium_on_treasury_obligations",
+      "form": "f1099int",
+      "dumpId": "field-OSICtrlE73-209-label",
+      "pc": "f1099int.interest_income.amortizable_bond.amortizable_bond_premium_on_treasury_obligations",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_bond",
+      "ftusaScreen": "Interest Income (Form 1099-INT)"
+    },
+    {
+      "april": "form_staging_data.interest_income.f1099int_forms[*].interest_income.amortizable_bond.u_s_savings_bond_interest_previously_reported",
+      "form": "f1099int",
+      "dumpId": "field-OSICtrlE18-194-label",
+      "pc": "f1099int.interest_income.amortizable_bond.u_s_savings_bond_interest_previously_reported",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "treas_int_prev_reported",
+      "ftusaScreen": "Interest Income (Form 1099-INT)"
+    },
+    {
+      "april": "form_staging_data.interest_income.f1099int_forms[*].interest_income.amortizable_bond.federal_income_tax_withheld",
+      "form": "f1099int",
+      "dumpId": "field-OSICtrlE19-247-label",
+      "pc": "f1099int.interest_income.amortizable_bond.federal_income_tax_withheld",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "fed_tax",
+      "ftusaScreen": "Interest Income (Form 1099-INT)"
+    },
+    {
+      "april": "form_staging_data.interest_income.f1099int_forms[*].interest_income.amortizable_bond.state_income_tax_withheld",
+      "form": "f1099int",
+      "dumpId": "field-OSICtrlE20-250-label",
+      "pc": "f1099int.interest_income.amortizable_bond.state_income_tax_withheld",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_state_tax",
+      "ftusaScreen": "Interest Income (Form 1099-INT)"
+    },
+    {
+      "april": "form_staging_data.interest_income.f1099int_forms[*].interest_income.amortizable_bond.early_withdrawal_penalty",
+      "form": "f1099int",
+      "dumpId": "field-OSICtrlE30-290-label",
+      "pc": "f1099int.interest_income.amortizable_bond.early_withdrawal_penalty",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "early_wd_penalty",
+      "ftusaScreen": "Interest Income (Form 1099-INT)"
+    },
+    {
+      "april": "form_staging_data.interest_income.f1099int_forms[*].interest_income.if_form_1116_name_or.foreign_income_tax_withheld_u_s_dollars",
+      "form": "f1099int",
+      "dumpId": "field-OSIText28-413-474-475",
+      "pc": "f1099int.interest_income.if_form_1116_name_or.foreign_income_tax_withheld_u_s_dollars",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "foreign_tax",
+      "ftusaScreen": "Interest Income (Form 1099-INT)"
+    },
+    {
+      "april": "form_staging_data.interest_income.f1099int_forms[*].interest_income.additional_information.fatca_filing_requirement",
+      "form": "f1099int",
+      "dumpId": "OSICheckBox9-487",
+      "pc": "f1099int.interest_income.additional_information.fatca_filing_requirement",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_fatca_required",
+      "ftusaScreen": "Interest Income (Form 1099-INT)"
+    },
+    {
+      "april": "form_staging_data.interest_income.f1099int_forms[*].interest_income.additional_payer.identification_number_ssn_or_ein",
+      "form": "f1099int",
+      "dumpId": "OSIEdit3-504-taxid",
+      "pc": "f1099int.interest_income.additional_payer.identification_number_ssn_or_ein",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "payer_id_e",
+      "ftusaScreen": "Additional Interest Income Information"
+    },
+    {
+      "april": "primary.ptc_premium_tax_credit.f1095a_forms[*].recipient_information.1_marketplace_identifier",
+      "form": "f1095a",
+      "dumpId": "OSIEdit19-70",
+      "pc": "f1095a.recipient_information.1_marketplace_identifier",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_temp_ptc_or_reconcile",
+      "ftusaScreen": "Marketplace Health Insurance (Form 1095-A)"
+    },
+    {
+      "april": "primary.ptc_premium_tax_credit.f1095a_forms[*].monthly_enrollment.21_january",
+      "form": "f1095a",
+      "dumpId": "field-OSICtrlE2-123-label",
+      "pc": "f1095a.monthly_enrollment.21_january",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_jan_prem",
+      "ftusaScreen": "Health Insurance Marketplace Statement (Form 1095-A)"
+    },
+    {
+      "april": "primary.ptc_premium_tax_credit.f1095a_forms[*].monthly_enrollment.21_january.21_january_2",
+      "form": "f1095a",
+      "dumpId": "field-OSICtrlE11-159-label",
+      "pc": "f1095a.monthly_enrollment.21_january.21_january_2",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_jan_slcsp",
+      "ftusaScreen": "Health Insurance Marketplace Statement (Form 1095-A)"
+    },
+    {
+      "april": "primary.ptc_premium_tax_credit.f1095a_forms[*].monthly_enrollment.21_january.21_january_3",
+      "form": "f1095a",
+      "dumpId": "field-OSICtrlE48-198-label",
+      "pc": "f1095a.monthly_enrollment.21_january.21_january_3",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_jan_adv_ptc",
+      "ftusaScreen": "Health Insurance Marketplace Statement (Form 1095-A)"
+    },
+    {
+      "april": "primary.ptc_premium_tax_credit.f1095a_forms[*].monthly_enrollment.22_february",
+      "form": "f1095a",
+      "dumpId": "field-OSICtrlE1-120-label",
+      "pc": "f1095a.monthly_enrollment.22_february",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_jan_prem",
+      "ftusaScreen": "Health Insurance Marketplace Statement (Form 1095-A)"
+    },
+    {
+      "april": "primary.ptc_premium_tax_credit.f1095a_forms[*].monthly_enrollment.22_february.22_february_2",
+      "form": "f1095a",
+      "dumpId": "field-OSICtrlE14-162-label",
+      "pc": "f1095a.monthly_enrollment.22_february.22_february_2",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_jan_slcsp",
+      "ftusaScreen": "Health Insurance Marketplace Statement (Form 1095-A)"
+    },
+    {
+      "april": "primary.ptc_premium_tax_credit.f1095a_forms[*].monthly_enrollment.22_february.22_february_3",
+      "form": "f1095a",
+      "dumpId": "field-OSICtrlE49-201-label",
+      "pc": "f1095a.monthly_enrollment.22_february.22_february_3",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_jan_adv_ptc",
+      "ftusaScreen": "Health Insurance Marketplace Statement (Form 1095-A)"
+    },
+    {
+      "april": "primary.ptc_premium_tax_credit.f1095a_forms[*].monthly_enrollment.23_march",
+      "form": "f1095a",
+      "dumpId": "field-OSICtrlE10-156-label",
+      "pc": "f1095a.monthly_enrollment.23_march",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_jan_prem",
+      "ftusaScreen": "Health Insurance Marketplace Statement (Form 1095-A)"
+    },
+    {
+      "april": "primary.ptc_premium_tax_credit.f1095a_forms[*].monthly_enrollment.23_march.23_march_2",
+      "form": "f1095a",
+      "dumpId": "field-OSICtrlE15-165-label",
+      "pc": "f1095a.monthly_enrollment.23_march.23_march_2",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_jan_slcsp",
+      "ftusaScreen": "Health Insurance Marketplace Statement (Form 1095-A)"
+    },
+    {
+      "april": "primary.ptc_premium_tax_credit.f1095a_forms[*].monthly_enrollment.23_march.23_march_3",
+      "form": "f1095a",
+      "dumpId": "field-OSICtrlE50-204-label",
+      "pc": "f1095a.monthly_enrollment.23_march.23_march_3",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_jan_adv_ptc",
+      "ftusaScreen": "Health Insurance Marketplace Statement (Form 1095-A)"
+    },
+    {
+      "april": "primary.ptc_premium_tax_credit.f1095a_forms[*].monthly_enrollment.24_april",
+      "form": "f1095a",
+      "dumpId": "field-OSICtrlE6-126-label",
+      "pc": "f1095a.monthly_enrollment.24_april",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_jan_prem",
+      "ftusaScreen": "Health Insurance Marketplace Statement (Form 1095-A)"
+    },
+    {
+      "april": "primary.ptc_premium_tax_credit.f1095a_forms[*].monthly_enrollment.24_april.24_april_2",
+      "form": "f1095a",
+      "dumpId": "field-OSICtrlE16-168-label",
+      "pc": "f1095a.monthly_enrollment.24_april.24_april_2",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_jan_slcsp",
+      "ftusaScreen": "Health Insurance Marketplace Statement (Form 1095-A)"
+    },
+    {
+      "april": "primary.ptc_premium_tax_credit.f1095a_forms[*].monthly_enrollment.24_april.24_april_3",
+      "form": "f1095a",
+      "dumpId": "field-OSICtrlE51-207-label",
+      "pc": "f1095a.monthly_enrollment.24_april.24_april_3",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_jan_adv_ptc",
+      "ftusaScreen": "Health Insurance Marketplace Statement (Form 1095-A)"
+    },
+    {
+      "april": "primary.ptc_premium_tax_credit.f1095a_forms[*].monthly_enrollment.25_may",
+      "form": "f1095a",
+      "dumpId": "field-OSICtrlE3-144-label",
+      "pc": "f1095a.monthly_enrollment.25_may",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_jan_prem",
+      "ftusaScreen": "Health Insurance Marketplace Statement (Form 1095-A)"
+    },
+    {
+      "april": "primary.ptc_premium_tax_credit.f1095a_forms[*].monthly_enrollment.25_may.25_may_2",
+      "form": "f1095a",
+      "dumpId": "field-OSICtrlE25-171-label",
+      "pc": "f1095a.monthly_enrollment.25_may.25_may_2",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_jan_slcsp",
+      "ftusaScreen": "Health Insurance Marketplace Statement (Form 1095-A)"
+    },
+    {
+      "april": "primary.ptc_premium_tax_credit.f1095a_forms[*].monthly_enrollment.25_may.25_may_3",
+      "form": "f1095a",
+      "dumpId": "field-OSICtrlE52-210-label",
+      "pc": "f1095a.monthly_enrollment.25_may.25_may_3",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_jan_adv_ptc",
+      "ftusaScreen": "Health Insurance Marketplace Statement (Form 1095-A)"
+    },
+    {
+      "april": "primary.ptc_premium_tax_credit.f1095a_forms[*].monthly_enrollment.26_june",
+      "form": "f1095a",
+      "dumpId": "field-OSICtrlE8-129-label",
+      "pc": "f1095a.monthly_enrollment.26_june",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_jan_prem",
+      "ftusaScreen": "Health Insurance Marketplace Statement (Form 1095-A)"
+    },
+    {
+      "april": "primary.ptc_premium_tax_credit.f1095a_forms[*].monthly_enrollment.26_june.26_june_2",
+      "form": "f1095a",
+      "dumpId": "field-OSICtrlE40-174-label",
+      "pc": "f1095a.monthly_enrollment.26_june.26_june_2",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_jan_slcsp",
+      "ftusaScreen": "Health Insurance Marketplace Statement (Form 1095-A)"
+    },
+    {
+      "april": "primary.ptc_premium_tax_credit.f1095a_forms[*].monthly_enrollment.26_june.26_june_3",
+      "form": "f1095a",
+      "dumpId": "field-OSICtrlE53-213-label",
+      "pc": "f1095a.monthly_enrollment.26_june.26_june_3",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_jan_adv_ptc",
+      "ftusaScreen": "Health Insurance Marketplace Statement (Form 1095-A)"
+    },
+    {
+      "april": "primary.ptc_premium_tax_credit.f1095a_forms[*].monthly_enrollment.27_july",
+      "form": "f1095a",
+      "dumpId": "field-OSICtrlE4-147-label",
+      "pc": "f1095a.monthly_enrollment.27_july",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_jan_prem",
+      "ftusaScreen": "Health Insurance Marketplace Statement (Form 1095-A)"
+    },
+    {
+      "april": "primary.ptc_premium_tax_credit.f1095a_forms[*].monthly_enrollment.27_july.27_july_2",
+      "form": "f1095a",
+      "dumpId": "field-OSICtrlE41-177-label",
+      "pc": "f1095a.monthly_enrollment.27_july.27_july_2",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_jan_slcsp",
+      "ftusaScreen": "Health Insurance Marketplace Statement (Form 1095-A)"
+    },
+    {
+      "april": "primary.ptc_premium_tax_credit.f1095a_forms[*].monthly_enrollment.27_july.27_july_3",
+      "form": "f1095a",
+      "dumpId": "field-OSICtrlE54-216-label",
+      "pc": "f1095a.monthly_enrollment.27_july.27_july_3",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_jan_adv_ptc",
+      "ftusaScreen": "Health Insurance Marketplace Statement (Form 1095-A)"
+    },
+    {
+      "april": "primary.ptc_premium_tax_credit.f1095a_forms[*].monthly_enrollment.28_august",
+      "form": "f1095a",
+      "dumpId": "field-OSICtrlE12-135-label",
+      "pc": "f1095a.monthly_enrollment.28_august",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_jan_prem",
+      "ftusaScreen": "Health Insurance Marketplace Statement (Form 1095-A)"
+    },
+    {
+      "april": "primary.ptc_premium_tax_credit.f1095a_forms[*].monthly_enrollment.28_august.28_august_2",
+      "form": "f1095a",
+      "dumpId": "field-OSICtrlE42-180-label",
+      "pc": "f1095a.monthly_enrollment.28_august.28_august_2",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_jan_slcsp",
+      "ftusaScreen": "Health Insurance Marketplace Statement (Form 1095-A)"
+    },
+    {
+      "april": "primary.ptc_premium_tax_credit.f1095a_forms[*].monthly_enrollment.28_august.28_august_3",
+      "form": "f1095a",
+      "dumpId": "field-OSICtrlE55-219-label",
+      "pc": "f1095a.monthly_enrollment.28_august.28_august_3",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_jan_adv_ptc",
+      "ftusaScreen": "Health Insurance Marketplace Statement (Form 1095-A)"
+    },
+    {
+      "april": "primary.ptc_premium_tax_credit.f1095a_forms[*].monthly_enrollment.29_september",
+      "form": "f1095a",
+      "dumpId": "field-OSICtrlE5-150-label",
+      "pc": "f1095a.monthly_enrollment.29_september",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_jan_prem",
+      "ftusaScreen": "Health Insurance Marketplace Statement (Form 1095-A)"
+    },
+    {
+      "april": "primary.ptc_premium_tax_credit.f1095a_forms[*].monthly_enrollment.29_september.29_september_2",
+      "form": "f1095a",
+      "dumpId": "field-OSICtrlE43-183-label",
+      "pc": "f1095a.monthly_enrollment.29_september.29_september_2",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_jan_slcsp",
+      "ftusaScreen": "Health Insurance Marketplace Statement (Form 1095-A)"
+    },
+    {
+      "april": "primary.ptc_premium_tax_credit.f1095a_forms[*].monthly_enrollment.29_september.29_september_3",
+      "form": "f1095a",
+      "dumpId": "field-OSICtrlE56-222-label",
+      "pc": "f1095a.monthly_enrollment.29_september.29_september_3",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_jan_adv_ptc",
+      "ftusaScreen": "Health Insurance Marketplace Statement (Form 1095-A)"
+    },
+    {
+      "april": "primary.ptc_premium_tax_credit.f1095a_forms[*].monthly_enrollment.30_october",
+      "form": "f1095a",
+      "dumpId": "field-OSICtrlE9-132-label",
+      "pc": "f1095a.monthly_enrollment.30_october",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_jan_prem",
+      "ftusaScreen": "Health Insurance Marketplace Statement (Form 1095-A)"
+    },
+    {
+      "april": "primary.ptc_premium_tax_credit.f1095a_forms[*].monthly_enrollment.30_october.30_october_2",
+      "form": "f1095a",
+      "dumpId": "field-OSICtrlE44-186-label",
+      "pc": "f1095a.monthly_enrollment.30_october.30_october_2",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_jan_slcsp",
+      "ftusaScreen": "Health Insurance Marketplace Statement (Form 1095-A)"
+    },
+    {
+      "april": "primary.ptc_premium_tax_credit.f1095a_forms[*].monthly_enrollment.30_october.30_october_3",
+      "form": "f1095a",
+      "dumpId": "field-OSICtrlE57-225-label",
+      "pc": "f1095a.monthly_enrollment.30_october.30_october_3",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_jan_adv_ptc",
+      "ftusaScreen": "Health Insurance Marketplace Statement (Form 1095-A)"
+    },
+    {
+      "april": "primary.ptc_premium_tax_credit.f1095a_forms[*].monthly_enrollment.31_november",
+      "form": "f1095a",
+      "dumpId": "field-OSICtrlE7-153-label",
+      "pc": "f1095a.monthly_enrollment.31_november",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_jan_prem",
+      "ftusaScreen": "Health Insurance Marketplace Statement (Form 1095-A)"
+    },
+    {
+      "april": "primary.ptc_premium_tax_credit.f1095a_forms[*].monthly_enrollment.31_november.31_november_2",
+      "form": "f1095a",
+      "dumpId": "field-OSICtrlE45-189-label",
+      "pc": "f1095a.monthly_enrollment.31_november.31_november_2",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_jan_slcsp",
+      "ftusaScreen": "Health Insurance Marketplace Statement (Form 1095-A)"
+    },
+    {
+      "april": "primary.ptc_premium_tax_credit.f1095a_forms[*].monthly_enrollment.31_november.31_november_3",
+      "form": "f1095a",
+      "dumpId": "field-OSICtrlE58-228-label",
+      "pc": "f1095a.monthly_enrollment.31_november.31_november_3",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_jan_adv_ptc",
+      "ftusaScreen": "Health Insurance Marketplace Statement (Form 1095-A)"
+    },
+    {
+      "april": "primary.ptc_premium_tax_credit.f1095a_forms[*].monthly_enrollment.32_december",
+      "form": "f1095a",
+      "dumpId": "field-OSICtrlE17-141-label",
+      "pc": "f1095a.monthly_enrollment.32_december",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_jan_prem",
+      "ftusaScreen": "Health Insurance Marketplace Statement (Form 1095-A)"
+    },
+    {
+      "april": "primary.ptc_premium_tax_credit.f1095a_forms[*].monthly_enrollment.32_december.32_december_2",
+      "form": "f1095a",
+      "dumpId": "field-OSICtrlE46-192-label",
+      "pc": "f1095a.monthly_enrollment.32_december.32_december_2",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_jan_slcsp",
+      "ftusaScreen": "Health Insurance Marketplace Statement (Form 1095-A)"
+    },
+    {
+      "april": "primary.ptc_premium_tax_credit.f1095a_forms[*].monthly_enrollment.32_december.32_december_3",
+      "form": "f1095a",
+      "dumpId": "field-OSICtrlE59-231-label",
+      "pc": "f1095a.monthly_enrollment.32_december.32_december_3",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_jan_adv_ptc",
+      "ftusaScreen": "Health Insurance Marketplace Statement (Form 1095-A)"
+    },
+    {
+      "april": "primary.ptc_premium_tax_credit.f1095a_forms[*].32_december.33_annual_totals",
+      "form": "f1095a",
+      "dumpId": "field-OSICtrlE13-138-label",
+      "pc": "f1095a.32_december.33_annual_totals",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_annual_premium",
+      "ftusaScreen": "Health Insurance Marketplace Statement (Form 1095-A)"
+    },
+    {
+      "april": "primary.ptc_premium_tax_credit.f1095a_forms[*].32_december.33_annual_totals.33_annual_totals_2",
+      "form": "f1095a",
+      "dumpId": "field-OSICtrlE47-195-label",
+      "pc": "f1095a.32_december.33_annual_totals.33_annual_totals_2",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_annual_slcsp",
+      "ftusaScreen": "Health Insurance Marketplace Statement (Form 1095-A)"
+    },
+    {
+      "april": "primary.ptc_premium_tax_credit.f1095a_forms[*].32_december.33_annual_totals.33_annual_totals_3",
+      "form": "f1095a",
+      "dumpId": "field-OSICtrlE60-234-label",
+      "pc": "f1095a.32_december.33_annual_totals.33_annual_totals_3",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "temp_annual_advance_ptc",
+      "ftusaScreen": "Health Insurance Marketplace Statement (Form 1095-A)"
+    },
+    {
+      "april": "primary.cdcc_child_dependent_care_credit.caregivers[*].street_address.city_state_zip_code.city",
+      "form": "f2441_providers",
+      "dumpId": "OSIEdit60-110",
+      "pc": "f2441_providers.street_address.city_state_zip_code.city",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "city",
+      "ftusaScreen": "Child Care Provider Information"
+    },
+    {
+      "april": "primary.cdcc_child_dependent_care_credit.caregivers[*].street_address.city_state_zip_code.state",
+      "form": "f2441_providers",
+      "dumpId": "OSIEdit61-112",
+      "pc": "f2441_providers.street_address.city_state_zip_code.state",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "state",
+      "ftusaScreen": "Child Care Provider Information"
+    },
+    {
+      "april": "primary.cdcc_child_dependent_care_credit.caregivers[*].identification_number_ssn_or_ein",
+      "form": "f2441_providers",
+      "dumpId": "OSIEdit13-63-taxid",
+      "pc": "f2441_providers.identification_number_ssn_or_ein",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "cp_ssn-SSN",
+      "ftusaScreen": "Child Care Provider Information"
+    },
+    {
+      "april": "primary.cdcc_child_dependent_care_credit.caregivers[*].street_address.care_provider_is_the_taxpayer_s_household",
+      "form": "f2441_providers",
+      "dumpId": "OSICheckBox1-133",
+      "pc": "f2441_providers.street_address.care_provider_is_the_taxpayer_s_household",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_household_employee_4",
+      "ftusaScreen": "Child Care Provider Information"
+    },
+    {
+      "april": "primary.cdcc_child_dependent_care_credit.caregivers[*].persons_or.total_amount_paid_to_care_provider_in_2025_for",
+      "form": "f2441_providers",
+      "dumpId": "field-OSICtrlE14-71-label",
+      "pc": "f2441_providers.persons_or.total_amount_paid_to_care_provider_in_2025_for",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_child_care",
+      "ftusaScreen": "Child Care Expenses"
+    },
+    {
+      "april": "primary.cdcc_child_dependent_care_credit.caregivers[*].name_control.identification_number_is_ssn",
+      "form": "f2441_providers",
+      "dumpId": "OSICheckBox6-248",
+      "pc": "f2441_providers.name_control.identification_number_is_ssn",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "cp_ssn-SSN",
+      "ftusaScreen": "Child Care Provider Information"
+    },
+    {
+      "april": "primary.cdcc_child_dependent_care_credit.caregivers[*].name_control.taxpayer_is_unable_to_find_the_provider_to_get",
+      "form": "f2441_providers",
+      "dumpId": "OSICheckBox7-254",
+      "pc": "f2441_providers.name_control.taxpayer_is_unable_to_find_the_provider_to_get",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_no_tin_0",
+      "ftusaScreen": "Child Care Provider Information"
+    },
+    {
+      "april": "primary.cdcc_child_dependent_care_credit.caregivers[*].name_control.provider_refuses_to_provide_the_identification",
+      "form": "f2441_providers",
+      "dumpId": "OSICheckBox8-258",
+      "pc": "f2441_providers.name_control.provider_refuses_to_provide_the_identification",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_no_tin_0",
+      "ftusaScreen": "Child Care Provider Information"
+    },
+    {
+      "april": "form_staging_data.k1_related.k1_forms[*].info.how_to_import_k_1.delete_next_year_final_k_1_free_prior_unallowed",
+      "form": "k1_s_corp",
+      "dumpId": "OSICheckBox5-43",
+      "pc": "k1_s_corp.info.how_to_import_k_1.delete_next_year_final_k_1_free_prior_unallowed",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_temp_final",
+      "ftusaScreen": "S Corporation Income Information (Schedule K-1)"
+    },
+    {
+      "april": "form_staging_data.k1_related.k1_forms[*].lines_11_17.line_17_other.self_employed_health_insurance_premiums",
+      "form": "k1_s_corp",
+      "dumpId": "field-OSICtrlE267-2424-label",
+      "pc": "k1_s_corp.lines_11_17.line_17_other.self_employed_health_insurance_premiums",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "is_health",
+      "ftusaScreen": "S Corporation Income Information (Schedule K-1)"
+    },
+    {
+      "april": "primary.other_state_adjustments_or_info.state_wv.industrial_advancement_act_tax_credit",
+      "form": "wv_credits",
+      "dumpId": "field-OSIText2-15-222-223",
+      "pc": "wv_credits.west_virginia_credits.industrial_advancement_act_tax_credit",
+      "note": "PC-only state field; April-style path so convert/fill can carry it.",
+      "ftusaId": "industrial_advance_credit",
+      "ftusaScreen": "West Virginia Miscellaneous Credits"
+    },
+    {
+      "april": "primary.other_state_adjustments_or_info.state_hi.credit_from_a_regulated_investment_compa",
+      "form": "hi_credits",
+      "dumpId": "field-OSIText17-273-282-283",
+      "pc": "hi_credits.other_refundable_credits.credit_from_a_regulated_investment_company",
+      "note": "PC-only state field; April-style path so convert/fill can carry it.",
+      "ftusaId": "credit_2_2",
+      "ftusaScreen": "Hawaii Refundable Credits Selection"
+    },
+    {
+      "april": "primary.itemized_deductions.taxes.state.paid_with_2024_state_return",
+      "form": "sch_a",
+      "dumpId": "field-OSICtrlE13-365-label",
+      "pc": "sch_a.taxes.state.paid_with_2024_state_return",
+      "note": "PC-only field; April-style path so convert/fill can carry it.",
+      "ftusaId": "lastyear_state",
+      "ftusaScreen": "Deductible Taxes Paid"
+    },
+    {
+      "april": "primary.other_state_adjustments_or_info.state_la.capital_gain_from_sale_of_la_business",
+      "form": "la_modifications",
+      "dumpId": "field-OSIText18-33-195-196",
+      "pc": "la_modifications.retirement_exemption.capital_gain_from_sale_of_la_business",
+      "note": "PC-only state field; April-style path so convert/fill can carry it.",
+      "ftusaId": "code_7_7",
+      "ftusaScreen": "Louisiana Subtractions from Income Selection"
+    },
+    {
+      "april": "primary.other_state_adjustments_or_info.state_la.covid_19_relief_benefits",
+      "form": "la_modifications",
+      "dumpId": "field-OSIText94-7-213-214",
+      "pc": "la_modifications.retirement_exemption.covid_19_relief_benefits",
+      "note": "PC-only state field; April-style path so convert/fill can carry it.",
+      "ftusaId": "code_12_12",
+      "ftusaScreen": "Louisiana Subtractions from Income Selection"
+    },
+    {
+      "april": "primary.other_state_adjustments_or_info.state_co.dpsrs_contributions_made_in_1986",
+      "form": "co_modifications",
+      "dumpId": "field-OSIText13-93-296-297",
+      "pc": "co_modifications.qualifying_charitable.dpsrs_contributions_made_in_1986",
+      "note": "PC-only state field; April-style path so convert/fill can carry it.",
+      "ftusaId": "sub_desc_dpsrs",
+      "ftusaScreen": "Colorado Additions to Income"
+    },
+    {
+      "april": "primary.other_state_adjustments_or_info.state_co.qualified_reservation_income",
+      "form": "co_modifications",
+      "dumpId": "field-OSIText16-91-294-295",
+      "pc": "co_modifications.qualifying_charitable.qualified_reservation_income",
+      "note": "PC-only state field; April-style path so convert/fill can carry it.",
+      "ftusaId": "sub_desc_res",
+      "ftusaScreen": "Colorado Additions to Income"
+    }
+  ]
+}

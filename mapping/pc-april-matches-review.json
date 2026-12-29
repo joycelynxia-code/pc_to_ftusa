@@ -1,0 +1,2062 @@
+{
+  "_comment": "Medium-confidence matcher rows — review before promoting into pc-april-matches.json / pc-to-april.json.",
+  "_meta": {
+    "generatedAt": "2026-10-27T20:36:49.723Z",
+    "count": 146
+  },
+  "matches": {
+    "profile.form_staging_data.jobs[*].w2_info.box14_info[*].amount": {
+      "form": "w2",
+      "dumpId": "field-OSICtrlE207-225-label",
+      "pcKey": "w2.w_2.box_14.union_dues.union_dues_3",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.67,
+      "evidence": {
+        "april": "Box 14 Amount",
+        "pc": "Union dues (3)",
+        "path": "profile.form_staging_data.jobs[*].w2_info.box14_info[*].amount",
+        "data_key": "w2_box_14_amount_1"
+      }
+    },
+    "profile.form_staging_data.retirement.f1099r_forms[*].localities.state_al.exempt_reason": {
+      "form": "f1099r",
+      "dumpId": "OSIEdit155-1354-1355",
+      "pcKey": "f1099r.other_information.alabama.alabama_distribution_exempt_from_income_reason",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Why is it exempt?",
+        "pc": "Alabama distribution exempt from income reason (Click on arrow to select from list)",
+        "path": "profile.form_staging_data.retirement.f1099r_forms[*].localities.state_al.exempt_reason",
+        "data_key": "al_exempt_reason"
+      }
+    },
+    "profile.form_staging_data.retirement.f1099r_forms[*].distribution_codes": {
+      "form": "f1099r",
+      "dumpId": "OSIEdit89-145-146",
+      "pcKey": "f1099r.form_1099_r.state_s_click_on_arrow.7_distribution_code_2_click_on_arrow_to_select",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.6,
+      "evidence": {
+        "april": "7: Distribution code(s)",
+        "pc": "(7) Distribution code #2 (Click on arrow to select from list)",
+        "path": "profile.form_staging_data.retirement.f1099r_forms[*].distribution_codes",
+        "data_key": "f1099r_distribution_codes"
+      }
+    },
+    "profile.form_staging_data.retirement.f1099r_forms[*].is_backdoor_roth_rollover": {
+      "form": "f1099r",
+      "dumpId": "field-OSIText157-709-716-717",
+      "pcKey": "f1099r.form_8606.conversions_to_roth.traditional_traditional_sep_traditional_simple",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.56,
+      "evidence": {
+        "april": "Did you convert any of this distribution from a Traditional IRA to a Roth IRA? Or traditional SEP/SIMPLE to a Roth SEP/SIMPLE",
+        "pc": "Traditional/traditional SEP/traditional SIMPLE IRA distributions converted to Roth, Roth SEP, or Roth SIMPLE IRA",
+        "path": "profile.form_staging_data.retirement.f1099r_forms[*].is_backdoor_roth_rollover",
+        "data_key": "is_backdoor_roth"
+      }
+    },
+    "profile.form_staging_data.retirement.f1099r_forms[*].localities.all_states.is_military_pension": {
+      "form": "f1099r",
+      "dumpId": "OSICheckBox48-1042",
+      "pcKey": "f1099r.other_information.arkansas.u_s_military_pension_claimed",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 1,
+      "evidence": {
+        "april": "is_military_pension",
+        "pc": "U.S. Military Pension claimed",
+        "path": "profile.form_staging_data.retirement.f1099r_forms[*].localities.all_states.is_military_pension",
+        "data_key": "is_military_pension"
+      }
+    },
+    "profile.form_staging_data.retirement.f1099r_forms[*].localities.state_ky.retirement_date": {
+      "form": "f1099r",
+      "dumpId": "OSIEdit45-897",
+      "pcKey": "f1099r.other_information.kentucky.date_of_retirement",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Retirement date for this income",
+        "pc": "Date of retirement",
+        "path": "profile.form_staging_data.retirement.f1099r_forms[*].localities.state_ky.retirement_date",
+        "data_key": "ky_retirement_date"
+      }
+    },
+    "profile.form_staging_data.retirement.f1099r_forms[*].localities.state_la.date_retired": {
+      "form": "f1099r",
+      "dumpId": "OSIEdit45-897",
+      "pcKey": "f1099r.other_information.kentucky.date_of_retirement",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Retirement date",
+        "pc": "Date of retirement",
+        "path": "profile.form_staging_data.retirement.f1099r_forms[*].localities.state_la.date_retired",
+        "data_key": "la_retire_date"
+      }
+    },
+    "profile.form_staging_data.retirement.f1099r_forms[*].localities.state_mn.pension_membership_type": {
+      "form": "f1099r",
+      "dumpId": "OSIEdit65-798",
+      "pcKey": "f1099r.other_information.minnesota.qualified_pension_plan_member_type_1_basic_2",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "What type of pension plan membership is it?",
+        "pc": "Qualified pension plan member type: 1=basic, 2=coordinated, 3=basic to coordinated",
+        "path": "profile.form_staging_data.retirement.f1099r_forms[*].localities.state_mn.pension_membership_type",
+        "data_key": "mn_pension_membership"
+      }
+    },
+    "profile.form_staging_data.retirement.f1099r_forms[*].non_backdoor_rollover_amt": {
+      "form": "f1099r",
+      "dumpId": "OSIEdit26-764",
+      "pcKey": "f1099r.other_information.other_information.roth_ira_1_qualified_2_non_qualified_3_direct",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "non_backdoor_rollover_amt",
+        "pc": "Roth IRA: 1=qualified, 2=non-qualified, 3=direct rollover",
+        "path": "profile.form_staging_data.retirement.f1099r_forms[*].non_backdoor_rollover_amt",
+        "data_key": "non_backdoor_rollover_amt"
+      }
+    },
+    "profile.form_staging_data.capital_gain_loss.capital_gain_loss_items.investment_gain_loss[*].f1099b_info.description_of_property": {
+      "form": "sch_d",
+      "dumpId": "OSIEdit318-3102",
+      "pcKey": "sch_d.state_and_local.explain_how_timber_is.description_of_tangible_personal_property__gain_from_sale_of",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.6,
+      "evidence": {
+        "april": "Description of asset sold",
+        "pc": "Description of tangible personal property/service of the business sold",
+        "path": "profile.form_staging_data.capital_gain_loss.capital_gain_loss_items.investment_gain_loss[*].f1099b_info.description_of_property",
+        "data_key": "f1099b_info_description_of_property"
+      }
+    },
+    "profile.primary.government_payments.f1099g_forms[*].taxable_grants": {
+      "form": "f1099g",
+      "dumpId": "field-OSIText12-124-133-134",
+      "pcKey": "f1099g.taxable_grants_6.federal_taxable_amount",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "6: Taxable grants and scholarships",
+        "pc": "Federal taxable amount",
+        "path": "profile.primary.government_payments.f1099g_forms[*].taxable_grants",
+        "data_key": "1099g_taxable_grants_scholarships"
+      }
+    },
+    "profile.primary.government_payments.f1099g_forms[*].fit_withheld": {
+      "form": "f1099g",
+      "dumpId": "field-OSIText6-43-195-196",
+      "pcKey": "f1099g.state_and_local_refunds.federal_income_tax_withheld_4",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.57,
+      "evidence": {
+        "april": "4: Federal income tax withheld",
+        "pc": "Federal income tax withheld (4)",
+        "path": "profile.primary.government_payments.f1099g_forms[*].fit_withheld",
+        "data_key": "f1099g_fit_withheld_primary"
+      }
+    },
+    "profile.spouse.government_payments.f1099g_forms[*].state_input_form_info[*].state": {
+      "form": "f1099g",
+      "dumpId": "OSIEdit31-24",
+      "pcKey": "f1099g.general_information.1_spouse_2_allocate_allocate_reserved_for_state",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "10a: State",
+        "pc": "1=spouse, 2=allocate (\"allocate\" reserved for state refunds only)",
+        "path": "profile.spouse.government_payments.f1099g_forms[*].state_input_form_info[*].state",
+        "data_key": "f1099g_state_spouse"
+      }
+    },
+    "profile.primary.government_payments.f1099g_forms[*].state_input_form_info[*].state_tax_withheld": {
+      "form": "f1099g",
+      "dumpId": "field-OSIText6-43-195-196",
+      "pcKey": "f1099g.state_and_local_refunds.federal_income_tax_withheld_4",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "11: State tax withheld",
+        "pc": "Federal income tax withheld (4)",
+        "path": "profile.primary.government_payments.f1099g_forms[*].state_input_form_info[*].state_tax_withheld",
+        "data_key": "f1099g_state_tax_withheld_primary"
+      }
+    },
+    "profile.primary.government_payments.f1099g_forms[*].unemployment_compensation": {
+      "form": "f1099g",
+      "dumpId": "field-OSIText3-63-81-82",
+      "pcKey": "f1099g.unemployment.total_received_1",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "1: Unemployment compensation",
+        "pc": "Total received (1)",
+        "path": "profile.primary.government_payments.f1099g_forms[*].unemployment_compensation",
+        "data_key": "f1099g_unemployment_compensation_primary"
+      }
+    },
+    "profile.primary.government_payments.f1099g_forms[*].input_form_addressing_info.issuer.address.city": {
+      "form": "f1099g",
+      "dumpId": "OSIEdit17-395",
+      "pcKey": "f1099g.additional_payer.city",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "City",
+        "pc": "City",
+        "path": "profile.primary.government_payments.f1099g_forms[*].input_form_addressing_info.issuer.address.city",
+        "data_key": "md_1099g_payer_city"
+      }
+    },
+    "profile.primary.government_payments.f1099g_forms[*].input_form_addressing_info.issuer.address.state": {
+      "form": "f1099g",
+      "dumpId": "OSIEdit18-397",
+      "pcKey": "f1099g.additional_payer.state",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "State",
+        "pc": "State",
+        "path": "profile.primary.government_payments.f1099g_forms[*].input_form_addressing_info.issuer.address.state",
+        "data_key": "md_1099g_payer_state"
+      }
+    },
+    "profile.primary.government_payments.f1099g_forms[*].input_form_addressing_info.issuer.address.zip_code": {
+      "form": "f1099g",
+      "dumpId": "OSIEdit19-399",
+      "pcKey": "f1099g.additional_payer.zip_code",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.6,
+      "evidence": {
+        "april": "ZIP code",
+        "pc": "ZIP code",
+        "path": "profile.primary.government_payments.f1099g_forms[*].input_form_addressing_info.issuer.address.zip_code",
+        "data_key": "md_1099g_payer_zip"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].income_statement.income.is_1099miscnec_withholding": {
+      "form": "sch_c",
+      "dumpId": "OSIEdit1-26",
+      "pcKey": "sch_c.business_information.business_income.principal_business_or_profession",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "1099s_business",
+        "pc": "Principal business or profession",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.income.is_1099miscnec_withholding",
+        "data_key": "1099s_business"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].f1099misc_forms[*].fit_withheld": {
+      "form": "sch_c",
+      "dumpId": "field-OSIText176-1423-1533-1534",
+      "pcKey": "sch_c.state_and_local.city_information.income_tax_withheld_for_all_employees_1_yes_2",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "4: Federal income tax withheld",
+        "pc": "Income tax withheld for all employees: 1=yes, 2=no {OH}",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].f1099misc_forms[*].fit_withheld",
+        "data_key": "biz_1099misc__federal_income_tax_withheld"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].f1099misc_forms[*].manual_entry.amount": {
+      "form": "sch_c",
+      "dumpId": "field-OSIText160-300-401-402",
+      "pcKey": "sch_c.business_information.other_information.percentage_of_source_income_xxxx_or_1_100_py_nr",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "3: Other income",
+        "pc": "Percentage of source income (.xxxx or 1=100%) (PY/NR)",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].f1099misc_forms[*].manual_entry.amount",
+        "data_key": "biz_1099misc_other_income"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].f1099nec_forms[*].fit_withheld": {
+      "form": "sch_c",
+      "dumpId": "field-OSIText176-1423-1533-1534",
+      "pcKey": "sch_c.state_and_local.city_information.income_tax_withheld_for_all_employees_1_yes_2",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "4: Federal income tax withheld",
+        "pc": "Income tax withheld for all employees: 1=yes, 2=no {OH}",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].f1099nec_forms[*].fit_withheld",
+        "data_key": "biz_1099nec_federal_income_tax_withheld"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].f1099nec_forms[*].state_input_form_info[*].state_amount": {
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE292-2066-label",
+      "pcKey": "sch_c.state_and_local.new_york_state.gross_income__new_york",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "7: State income",
+        "pc": "Gross income",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].f1099nec_forms[*].state_input_form_info[*].state_amount",
+        "data_key": "biz_1099nec_state_income"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].accounting_method": {
+      "form": "sch_c",
+      "dumpId": "OSIEdit8-139",
+      "pcKey": "sch_c.business_information.general_information.accounting_method_1_cash_2_accrual",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Accounting method",
+        "pc": "Accounting method: 1=cash, 2=accrual",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].accounting_method",
+        "data_key": "business_accounting_method_choice_1"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].is_business_cogs": {
+      "form": "sch_c",
+      "dumpId": "OSICheckBox35-1980",
+      "pcKey": "sch_c.state_and_local.business_activities.allocate_entire_100_net_profit_loss_to_mctd",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.67,
+      "evidence": {
+        "april": "business_activities_choicemc",
+        "pc": "Allocate entire (100%) net profit/loss to MCTD Zone 1",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].is_business_cogs",
+        "data_key": "business_activities_choicemc"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].depreciation.assets[*].elected_section_179_amt": {
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE71-1374-label",
+      "pcKey": "sch_c.income_statement.depreciation_depletion.amt_section_179_carryover",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Section 179 election amount (if any)",
+        "pc": "AMT Section 179 carryover",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.assets[*].elected_section_179_amt",
+        "data_key": "business_asset_section_179_amt_1"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].qualified_business_income_deduction_info.qbi_category": {
+      "form": "sch_c",
+      "dumpId": "OSICtrlE277-2491-choice",
+      "pcKey": "sch_c.qual_bus_inc_deduction.business_information.qualified_business_income_qbi_loss__qual_bus_inc_deduction",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "noChoiceOverlap": true,
+      "evidence": {
+        "april": "business_category_for_qbi_purposes",
+        "pc": "Qualified business income (QBI) (loss)",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].qualified_business_income_deduction_info.qbi_category",
+        "data_key": "business_category_for_qbi_purposes"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.legal_and_professional_service_amount": {
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE51-727-label",
+      "pcKey": "sch_c.income_statement.expenses.legal_and_professional",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.6,
+      "evidence": {
+        "april": "Legal and professional fees",
+        "pc": "Legal and professional",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.legal_and_professional_service_amount",
+        "data_key": "business_expenses_legal_professional"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.interest.mortgage_interest_paid_banks_amount": {
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE49-883-label",
+      "pcKey": "sch_c.income_statement.expenses.mortgage_banks_etc_1098",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.57,
+      "evidence": {
+        "april": "Mortgage interest (paid to banks, etc.)",
+        "pc": "Mortgage - banks, etc. (1098)",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.interest.mortgage_interest_paid_banks_amount",
+        "data_key": "business_expenses_mortgage_interest"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.interest.other_interest_expense_amount": {
+      "form": "sch_c",
+      "dumpId": "OSIEdit20-367",
+      "pcKey": "sch_c.business_information.other_information.subject_to_section_461_limitation_of_business",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Other business interest expenses",
+        "pc": "Subject to Section 461 limitation of business losses: 1=yes, 2=no",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.interest.other_interest_expense_amount",
+        "data_key": "business_expenses_other_interest"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.rental.other_business_property_rent_amount": {
+      "form": "sch_c",
+      "dumpId": "OSIEdit143-318",
+      "pcKey": "sch_c.business_information.other_information.mfs_community_property_1_taxpayer_s_business_2",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.6,
+      "evidence": {
+        "april": "Other business property rental expenses",
+        "pc": "MFS community property: 1=taxpayer's business, 2=spouse's business",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.rental.other_business_property_rent_amount",
+        "data_key": "business_expenses_property_rental"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.rental.machinery_and_equipment_rent_amount": {
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE54-920-label",
+      "pcKey": "sch_c.income_statement.expenses.vehicles_machinery_equipment",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Rental expense on vehicles, machinery, and equipment",
+        "pc": "Vehicles, machinery, equipment",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.rental.machinery_and_equipment_rent_amount",
+        "data_key": "business_expenses_rental_exp_vehicles_machinery_equipment"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.repairs_and_maintenance_amount": {
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE56-748-label",
+      "pcKey": "sch_c.income_statement.expenses.repairs",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Repairs and maintenance",
+        "pc": "Repairs",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.repairs_and_maintenance_amount",
+        "data_key": "business_expenses_repairs_maintenance"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.supplies_expense_amount": {
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE57-754-label",
+      "pcKey": "sch_c.income_statement.expenses.supplies",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Everyday supplies",
+        "pc": "Supplies",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.supplies_expense_amount",
+        "data_key": "business_expenses_supplies"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].health_insurance.health_insurance_premiums_paid_amt": {
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE114-839-label",
+      "pcKey": "sch_c.income_statement.expenses.health_insurance_premiums_reduction_for_form",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Health insurance premiums",
+        "pc": "Health insurance premiums reduction for Form 8941 credit",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].health_insurance.health_insurance_premiums_paid_amt",
+        "data_key": "business_health_ins_premiums_amt"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].balance_sheet.asset_info.inventory.balance.balance_at_start": {
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE42-565-label",
+      "pcKey": "sch_c.income_statement.inventory_at_beginning.other_costs.other_costs_3",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.6,
+      "evidence": {
+        "april": "Valuation of inventory, beginning of year",
+        "pc": "Other costs (3)",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].balance_sheet.asset_info.inventory.balance.balance_at_start",
+        "data_key": "business_inventory_beginning_of_year"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].balance_sheet.asset_info.inventory.cost_of_materials_supplies_amount": {
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE40-559-label",
+      "pcKey": "sch_c.income_statement.cost_of_goods_sold.materials_and_supplies",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Enter the cost of materials and supplies related to inventory",
+        "pc": "Materials and supplies",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].balance_sheet.asset_info.inventory.cost_of_materials_supplies_amount",
+        "data_key": "business_inventory_cost_materials_supplies"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].balance_sheet.asset_info.inventory.other_cost_amount": {
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE42-565-label",
+      "pcKey": "sch_c.income_statement.inventory_at_beginning.other_costs.other_costs_3",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.6,
+      "evidence": {
+        "april": "Enter the amount of other costs related to inventory",
+        "pc": "Other costs (3)",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].balance_sheet.asset_info.inventory.other_cost_amount",
+        "data_key": "business_inventory_other_costs"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.meals.other_meals_expense_amount": {
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE261-1074-label",
+      "pcKey": "sch_c.income_statement.total_wages.certain_meals_100_deductible_already_included",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Deductible business meals",
+        "pc": "Certain meals 100% deductible (already included in the above \"Meals in full (50%)\" amount) {WI}",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.meals.other_meals_expense_amount",
+        "data_key": "business_meals_at_50percent"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].name": {
+      "form": "sch_c",
+      "dumpId": "OSIEdit3-30",
+      "pcKey": "sch_c.business_information.business_income.business_name_if_different_from_form_1040",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 1,
+      "evidence": {
+        "april": "Business name",
+        "pc": "Business name, if different from Form 1040",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].name",
+        "data_key": "business_name"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.taxes_licenses_amount": {
+      "form": "sch_c",
+      "dumpId": "field-OSIText184-1439-1543-1544",
+      "pcKey": "sch_c.state_and_local.rent_reductions_oh.income_taxes_included_in_taxes_and_licenses_oh",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.67,
+      "evidence": {
+        "april": "Taxes and licenses",
+        "pc": "Income taxes included in \"Taxes and Licenses\" {OH}",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.taxes_licenses_amount",
+        "data_key": "business_taxes_licenses"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].f1099misc_forms[*].uploaded_document": {
+      "form": "sch_c",
+      "dumpId": "OSICtrlE363-482-choice",
+      "pcKey": "sch_c.income_statement.gross_receipts_or_sales_included_in.gross_receipts_or_sales_included_in_form_1099",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "1099-MISC",
+        "pc": "Gross receipts or sales included in Form 1099-NEC, 1099-MISC, or Form 1099-K (2)",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].f1099misc_forms[*].uploaded_document",
+        "data_key": "business_upload_1099_misc"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].f1099nec_forms[*].uploaded_document": {
+      "form": "sch_c",
+      "dumpId": "OSIEdit256-281",
+      "pcKey": "sch_c.business_information.1099_nec_reporting_difference__joint",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "1099-NEC",
+        "pc": "1099-NEC reporting difference",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].f1099nec_forms[*].uploaded_document",
+        "data_key": "business_upload_1099_nec"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].vehicle_info.year": {
+      "form": "sch_c",
+      "dumpId": "OSIEdit23-2508",
+      "pcKey": "sch_c.qual_bus_inc_deduction.qualified_business.explanation_of_change_in_aggregation_from_prior__specified_service_trade",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Year",
+        "pc": "Explanation of change in aggregation from prior year",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].vehicle_info.year",
+        "data_key": "business_vehicle_basic_info_year_1"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.wages_amount": {
+      "form": "sch_c",
+      "dumpId": "field-OSIText206-2477-2516-2517",
+      "pcKey": "sch_c.qual_bus_inc_deduction.qualified_business.w_2_wages_allocable_to_qualified_business_income",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Wages",
+        "pc": "W-2 wages allocable to qualified business income",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.wages_amount",
+        "data_key": "business_wages_paid_to_employees"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].address.city": {
+      "form": "sch_c",
+      "dumpId": "OSIEdit5-53",
+      "pcKey": "sch_c.business_information.business_address_if.city",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "City",
+        "pc": "City",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].address.city",
+        "data_key": "city1"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].localities.state_dc.depreciation_adj_amt": {
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE71-1374-label",
+      "pcKey": "sch_c.income_statement.depreciation_depletion.amt_section_179_carryover",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "dc_depreciation_adj_amt",
+        "pc": "AMT Section 179 carryover",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].localities.state_dc.depreciation_adj_amt",
+        "data_key": "dc_depreciation_adj_amt"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.other_expenses[*].amount": {
+      "form": "sch_c",
+      "dumpId": "OSIEdit9-141",
+      "pcKey": "sch_c.business_information.general_information.inventory_method_1_cost_2_lower_cost_market_3",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Other expense amount",
+        "pc": "Inventory method: 1=cost, 2=lower cost market, 3=other",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.expenses.other_expenses[*].amount",
+        "data_key": "expense_amount"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].home_business.is_home_business": {
+      "form": "sch_c",
+      "dumpId": "OSICheckBox14-1931",
+      "pcKey": "sch_c.state_and_local.business_activities.use_same_business_locations_entered_for_nys",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.67,
+      "evidence": {
+        "april": "is_business_use_of_home",
+        "pc": "Use same business locations entered for NYS allocation",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].home_business.is_home_business",
+        "data_key": "is_business_use_of_home"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].localities.state_ma.one_hundred_percent_meals_amt": {
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE261-1074-label",
+      "pcKey": "sch_c.income_statement.total_wages.certain_meals_100_deductible_already_included",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.75,
+      "evidence": {
+        "april": "100% deductible meals",
+        "pc": "Certain meals 100% deductible (already included in the above \"Meals in full (50%)\" amount) {WI}",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].localities.state_ma.one_hundred_percent_meals_amt",
+        "data_key": "ma_100_deductible_meals"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].localities.state_ma.fifty_percent_meals_amt": {
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE261-1074-label",
+      "pcKey": "sch_c.income_statement.total_wages.certain_meals_100_deductible_already_included",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.75,
+      "evidence": {
+        "april": "50% deductible meals",
+        "pc": "Certain meals 100% deductible (already included in the above \"Meals in full (50%)\" amount) {WI}",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].localities.state_ma.fifty_percent_meals_amt",
+        "data_key": "ma_50_deductible_meals"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].localities.state_ma.eighty_percent_meals_amt": {
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE261-1074-label",
+      "pcKey": "sch_c.income_statement.total_wages.certain_meals_100_deductible_already_included",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "80% deductible meals",
+        "pc": "Certain meals 100% deductible (already included in the above \"Meals in full (50%)\" amount) {WI}",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].localities.state_ma.eighty_percent_meals_amt",
+        "data_key": "ma_80_deductible_meals"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].localities.state_pa.bad_debts": {
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE44-697-label",
+      "pcKey": "sch_c.income_statement.expenses.bad_debts_from_sales_or_service",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.6,
+      "evidence": {
+        "april": "Bad debts from sales or services",
+        "pc": "Bad debts from sales or service",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].localities.state_pa.bad_debts",
+        "data_key": "pa_bad_debts"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].localities.state_pa.freight": {
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE124-709-label",
+      "pcKey": "sch_c.income_statement.expenses.delivery_and_freight",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Freight",
+        "pc": "Delivery and freight",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].localities.state_pa.freight",
+        "data_key": "pa_freight"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].localities.state_pa.postage": {
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE131-742-label",
+      "pcKey": "sch_c.income_statement.expenses.postage",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Postage",
+        "pc": "Postage",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].localities.state_pa.postage",
+        "data_key": "pa_postage"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].localities.state_pa.telephone": {
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE134-757-label",
+      "pcKey": "sch_c.income_statement.expenses.telephone",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Telephone",
+        "pc": "Telephone",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].localities.state_pa.telephone",
+        "data_key": "pa_telephone"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].business_code_number": {
+      "form": "sch_c",
+      "dumpId": "OSIEdit1-26",
+      "pcKey": "sch_c.business_information.business_income.principal_business_or_profession",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "What type of business is it?",
+        "pc": "Principal business or profession",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].business_code_number",
+        "data_key": "principal_business_or_profession_code"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].business_owner_or_signer._id": {
+      "form": "sch_c",
+      "dumpId": "OSIEdit3-30",
+      "pcKey": "sch_c.business_information.business_income.business_name_if_different_from_form_1040",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Whose business is it?",
+        "pc": "Business name, if different from Form 1040",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].business_owner_or_signer._id",
+        "data_key": "proprietor_name"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].is_business_depreciable_assets": {
+      "form": "sch_c",
+      "dumpId": "OSICheckBox35-1980",
+      "pcKey": "sch_c.state_and_local.business_activities.allocate_entire_100_net_profit_loss_to_mctd",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "schedc_business_activities_choice",
+        "pc": "Allocate entire (100%) net profit/loss to MCTD Zone 1",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].is_business_depreciable_assets",
+        "data_key": "schedc_business_activities_choice"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].address.state": {
+      "form": "sch_c",
+      "dumpId": "OSIEdit112-79-80",
+      "pcKey": "sch_c.business_information.business_address_if.state",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "State",
+        "pc": "State",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].address.state",
+        "data_key": "state2"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].income_statement.income.total_gross_receipts_amount": {
+      "form": "sch_c",
+      "dumpId": "field-OSICtrlE253-469-label",
+      "pcKey": "sch_c.income_statement.gross_receipts_or_sales",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Gross receipts",
+        "pc": "Gross receipts or sales",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].income_statement.income.total_gross_receipts_amount",
+        "data_key": "total_business_gross_receipts"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].address.zip_code": {
+      "form": "sch_c",
+      "dumpId": "OSIEdit199-1512",
+      "pcKey": "sch_c.state_and_local.rent_reductions_oh.city_state_zip_code",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.67,
+      "evidence": {
+        "april": "ZIP code",
+        "pc": "City, state, ZIP code",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].address.zip_code",
+        "data_key": "zip2"
+      }
+    },
+    "profile.form_staging_data.educational_expenses[*].f1098t_forms[*].input_form_addressing_info.issuer.name": {
+      "form": "f1098t",
+      "dumpId": "OSIEdit10-279",
+      "pcKey": "f1098t.state_and_local.received_high_school.name_of_high_school",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Name of school",
+        "pc": "Name of high school",
+        "path": "profile.form_staging_data.educational_expenses[*].f1098t_forms[*].input_form_addressing_info.issuer.name",
+        "data_key": "f1098t_info_issuer_name"
+      }
+    },
+    "profile.form_staging_data.educational_expenses[*].f1098t_forms[*].is_received_f1098t": {
+      "form": "f1098t",
+      "dumpId": "OSICheckBox5-237",
+      "pcKey": "f1098t.state_and_local.kentucky_education.student_is_an_undergraduate_from_an_eligible_ky",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.57,
+      "evidence": {
+        "april": "Was a 1098-T received from this institution for ${TAX_YEAR}$?",
+        "pc": "Student is an undergraduate from an eligible KY institution and received a KY 1098-T",
+        "path": "profile.form_staging_data.educational_expenses[*].f1098t_forms[*].is_received_f1098t",
+        "data_key": "is_1098t_received"
+      }
+    },
+    "profile.form_staging_data.educational_expenses[*].is_student_convict": {
+      "form": "f1098t",
+      "dumpId": "OSICheckBox16-177",
+      "pcKey": "f1098t.american_opportunity.student_was_convicted_before_the_end_of_2025_of",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.54,
+      "evidence": {
+        "april": "Was this student convicted of a felony for posession or distribution of a controlled substance before December 31, ${TAX_YEAR}$?",
+        "pc": "Student was convicted, before the end of 2025, of a felony for possession or distribution of a controlled substance",
+        "path": "profile.form_staging_data.educational_expenses[*].is_student_convict",
+        "data_key": "is_convicted_drug_felony_1"
+      }
+    },
+    "profile.form_staging_data.educational_expenses[*].localities.state_sc.enrollment_school_choice": {
+      "form": "f1098t",
+      "dumpId": "OSIEdit12-283",
+      "pcKey": "f1098t.state_and_local.received_high_school.qualified_college_or_university_first_enrolled",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Select the South Carolina qualified college or university where this student was first enrolled",
+        "pc": "Qualified college or university first enrolled in (Click on arrow to select from list)",
+        "path": "profile.form_staging_data.educational_expenses[*].localities.state_sc.enrollment_school_choice",
+        "data_key": "sc_enrollment_school_choice"
+      }
+    },
+    "profile.form_staging_data.educational_expenses[*].localities.state_sc.fall_credit_hours": {
+      "form": "f1098t",
+      "dumpId": "field-OSIText32-400-421-422",
+      "pcKey": "f1098t.state_and_local.tuition_paid_during_tax.fall_term",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.57,
+      "evidence": {
+        "april": "Fall term ${TAX_YEAR}$",
+        "pc": "Fall term",
+        "path": "profile.form_staging_data.educational_expenses[*].localities.state_sc.fall_credit_hours",
+        "data_key": "sc_fall_credit_hours"
+      }
+    },
+    "profile.form_staging_data.educational_expenses[*].localities.state_sc.fall_tuition_amt": {
+      "form": "f1098t",
+      "dumpId": "field-OSIText32-400-421-422",
+      "pcKey": "f1098t.state_and_local.tuition_paid_during_tax.fall_term",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.67,
+      "evidence": {
+        "april": "Fall ${TAX_YEAR}$ tuition",
+        "pc": "Fall term",
+        "path": "profile.form_staging_data.educational_expenses[*].localities.state_sc.fall_tuition_amt",
+        "data_key": "sc_fall_tuition_amt"
+      }
+    },
+    "profile.form_staging_data.educational_expenses[*].localities.state_sc.high_school_diploma_date": {
+      "form": "f1098t",
+      "dumpId": "field-OSIText17-265-425-426",
+      "pcKey": "f1098t.state_and_local.received_high_school.qualified_tuition_paid_by_1_student_2_parent_3",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.63,
+      "evidence": {
+        "april": "Enter the date this student received their high school diploma",
+        "pc": "Qualified tuition paid by: 1=student, 2=parent, 3=legal guardian, 4=other person eligible to claim student as a dependent",
+        "path": "profile.form_staging_data.educational_expenses[*].localities.state_sc.high_school_diploma_date",
+        "data_key": "sc_high_school_diploma_date"
+      }
+    },
+    "profile.form_staging_data.educational_expenses[*].localities.state_sc.interim_credit_hours": {
+      "form": "f1098t",
+      "dumpId": "field-OSICtrlE49-455-label",
+      "pcKey": "f1098t.state_and_local.number_of_semester.credit_limit",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.57,
+      "evidence": {
+        "april": "Interim/other ${TAX_YEAR}$",
+        "pc": "Credit limit",
+        "path": "profile.form_staging_data.educational_expenses[*].localities.state_sc.interim_credit_hours",
+        "data_key": "sc_interim_credit_hours"
+      }
+    },
+    "profile.form_staging_data.educational_expenses[*].localities.state_sc.interim_tuition_amt": {
+      "form": "f1098t",
+      "dumpId": "field-OSIText31-402-423-424",
+      "pcKey": "f1098t.state_and_local.tuition_paid_during_tax.interim_term",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.57,
+      "evidence": {
+        "april": "Interim/other ${TAX_YEAR}$ tuition",
+        "pc": "Interim term",
+        "path": "profile.form_staging_data.educational_expenses[*].localities.state_sc.interim_tuition_amt",
+        "data_key": "sc_interim_tuition_amt"
+      }
+    },
+    "profile.form_staging_data.educational_expenses[*].localities.state_sc.is_disqualified": {
+      "form": "f1098t",
+      "dumpId": "OSICheckBox2-303",
+      "pcKey": "f1098t.state_and_local.received_high_school.high_school_home_program_in_sc",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "sc_is_disqualified",
+        "pc": "High school home program in SC",
+        "path": "profile.form_staging_data.educational_expenses[*].localities.state_sc.is_disqualified",
+        "data_key": "sc_is_disqualified"
+      }
+    },
+    "profile.form_staging_data.educational_expenses[*].localities.state_sc.is_qualified1": {
+      "form": "f1098t",
+      "dumpId": "OSICheckBox2-303",
+      "pcKey": "f1098t.state_and_local.received_high_school.high_school_home_program_in_sc",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "sc_is_qualified1",
+        "pc": "High school home program in SC",
+        "path": "profile.form_staging_data.educational_expenses[*].localities.state_sc.is_qualified1",
+        "data_key": "sc_is_qualified1"
+      }
+    },
+    "profile.form_staging_data.educational_expenses[*].localities.state_sc.is_qualified2": {
+      "form": "f1098t",
+      "dumpId": "OSICheckBox2-303",
+      "pcKey": "f1098t.state_and_local.received_high_school.high_school_home_program_in_sc",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "sc_is_qualified2",
+        "pc": "High school home program in SC",
+        "path": "profile.form_staging_data.educational_expenses[*].localities.state_sc.is_qualified2",
+        "data_key": "sc_is_qualified2"
+      }
+    },
+    "profile.form_staging_data.educational_expenses[*].localities.state_sc.life_palmetto": {
+      "form": "f1098t",
+      "dumpId": "field-OSICtrlE42-467-label",
+      "pcKey": "f1098t.state_and_local.number_of_semester.received_life_or_palmetto_scholarship_in_2025_1",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.56,
+      "evidence": {
+        "april": "Enter the semester this student received the LIFE or Palmetto Fellows Scholarship (if applicable)",
+        "pc": "Received LIFE or Palmetto scholarship in 2025: 1=spring, 2=fall",
+        "path": "profile.form_staging_data.educational_expenses[*].localities.state_sc.life_palmetto",
+        "data_key": "sc_life_palmetto"
+      }
+    },
+    "profile.form_staging_data.educational_expenses[*].localities.state_sc.spring_credit_hours": {
+      "form": "f1098t",
+      "dumpId": "field-OSIText30-404-417-418",
+      "pcKey": "f1098t.state_and_local.tuition_paid_during_tax.spring_term",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.57,
+      "evidence": {
+        "april": "Spring term ${TAX_YEAR}$",
+        "pc": "Spring term",
+        "path": "profile.form_staging_data.educational_expenses[*].localities.state_sc.spring_credit_hours",
+        "data_key": "sc_spring_credit_hours"
+      }
+    },
+    "profile.form_staging_data.educational_expenses[*].localities.state_sc.spring_tuition_amt": {
+      "form": "f1098t",
+      "dumpId": "field-OSIText30-404-417-418",
+      "pcKey": "f1098t.state_and_local.tuition_paid_during_tax.spring_term",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.67,
+      "evidence": {
+        "april": "Spring ${TAX_YEAR}$ tuition",
+        "pc": "Spring term",
+        "path": "profile.form_staging_data.educational_expenses[*].localities.state_sc.spring_tuition_amt",
+        "data_key": "sc_spring_tuition_amt"
+      }
+    },
+    "profile.form_staging_data.educational_expenses[*].localities.state_sc.summer_credit_hours": {
+      "form": "f1098t",
+      "dumpId": "field-OSIText38-398-419-420",
+      "pcKey": "f1098t.state_and_local.tuition_paid_during_tax.summer_term",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.57,
+      "evidence": {
+        "april": "Summer term ${TAX_YEAR}$",
+        "pc": "Summer term",
+        "path": "profile.form_staging_data.educational_expenses[*].localities.state_sc.summer_credit_hours",
+        "data_key": "sc_summer_credit_hours"
+      }
+    },
+    "profile.form_staging_data.educational_expenses[*].localities.state_sc.summer_tuition_amt": {
+      "form": "f1098t",
+      "dumpId": "field-OSIText38-398-419-420",
+      "pcKey": "f1098t.state_and_local.tuition_paid_during_tax.summer_term",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.67,
+      "evidence": {
+        "april": "Summer ${TAX_YEAR}$ tuition",
+        "pc": "Summer term",
+        "path": "profile.form_staging_data.educational_expenses[*].localities.state_sc.summer_tuition_amt",
+        "data_key": "sc_summer_tuition_amt"
+      }
+    },
+    "profile.primary.life_events.sections_used.is_educational_expenses_selected": {
+      "form": "f1098t",
+      "dumpId": "field-OSIText50-199-218-219",
+      "pcKey": "f1098t.recapture_prior_year.tax_free_education_assistance_or_refunds",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "tax_events_credit_types",
+        "pc": "Tax-free education assistance or refunds received after filing 2024 return",
+        "path": "profile.primary.life_events.sections_used.is_educational_expenses_selected",
+        "data_key": "tax_events_credit_types"
+      }
+    },
+    "profile.form_staging_data.k1_related.k1_forms[*].amt_adjustments[*].code": {
+      "form": "k1_s_corp",
+      "dumpId": "OSICtrlE472-2217-choice",
+      "pcKey": "k1_s_corp.lines_11_17.code.ordinary_gain_adjustment_15b__ca_source_amount",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "noChoiceOverlap": true,
+      "evidence": {
+        "april": "Code",
+        "pc": "Ordinary gain adjustment (15B)",
+        "path": "profile.form_staging_data.k1_related.k1_forms[*].amt_adjustments[*].code",
+        "data_key": "k1_amt_adjustment_code"
+      }
+    },
+    "profile.form_staging_data.k1_related.k1_forms[*].is_amended": {
+      "form": "k1_s_corp",
+      "dumpId": "OSICheckBox31-3021",
+      "pcKey": "k1_s_corp.state_and_local.idaho_form_k_1_ef_only.amended_k_1",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.67,
+      "evidence": {
+        "april": "Is this K-1 amended?",
+        "pc": "Amended K-1",
+        "path": "profile.form_staging_data.k1_related.k1_forms[*].is_amended",
+        "data_key": "k1_is_amended"
+      }
+    },
+    "profile.form_staging_data.k1_related.k1_forms[*].input_form_addressing_info.issuer.address.address_line_1": {
+      "form": "k1_s_corp",
+      "dumpId": "OSIEdit577-135",
+      "pcKey": "k1_s_corp.info.s_corporation_address.street",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Issuer's street address",
+        "pc": "Street",
+        "path": "profile.form_staging_data.k1_related.k1_forms[*].input_form_addressing_info.issuer.address.address_line_1",
+        "data_key": "k1_issuer_address_line_1"
+      }
+    },
+    "profile.form_staging_data.k1_related.k1_forms[*].issuer_name": {
+      "form": "k1_s_corp",
+      "dumpId": "OSIEdit547-24",
+      "pcKey": "k1_s_corp.info.how_to_import_k_1.name_of_s_corporation",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "K-1 issuer name",
+        "pc": "Name of S corporation",
+        "path": "profile.form_staging_data.k1_related.k1_forms[*].issuer_name",
+        "data_key": "k1_issuer_name"
+      }
+    },
+    "profile.form_staging_data.k1_related.k1_forms[*].input_form_addressing_info.issuer.tin_tax_identification_number": {
+      "form": "k1_s_corp",
+      "dumpId": "OSIEdit546-22-taxid",
+      "pcKey": "k1_s_corp.info.part_i_information.employer_identification_number__how_to_import_k_1",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Employer identification number",
+        "pc": "Employer identification number",
+        "path": "profile.form_staging_data.k1_related.k1_forms[*].input_form_addressing_info.issuer.tin_tax_identification_number",
+        "data_key": "k1_issuer_tin"
+      }
+    },
+    "profile.form_staging_data.k1_related.k1_forms[*].input_form_addressing_info.issuer.address.zip_code": {
+      "form": "k1_s_corp",
+      "dumpId": "OSIEdit588-141",
+      "pcKey": "k1_s_corp.info.s_corporation_address.zip_code",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "ZIP code",
+        "pc": "ZIP code",
+        "path": "profile.form_staging_data.k1_related.k1_forms[*].input_form_addressing_info.issuer.address.zip_code",
+        "data_key": "k1_issuer_zip"
+      }
+    },
+    "profile.form_staging_data.k1_related.k1_forms[*].ordinary_income_amt": {
+      "form": "k1_s_corp",
+      "dumpId": "field-OSICtrlE14-499-label",
+      "pcKey": "k1_s_corp.lines_1_10.part_iii_lines_1_9.1_ordinary_business_income_loss",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.57,
+      "evidence": {
+        "april": "Box 1 Ordinary business income (loss)",
+        "pc": "(1) Ordinary business income (loss)",
+        "path": "profile.form_staging_data.k1_related.k1_forms[*].ordinary_income_amt",
+        "data_key": "k1_ordinary_income_amt"
+      }
+    },
+    "profile.form_staging_data.k1_related.k1_forms[*].other_income_loss[*].amt": {
+      "form": "k1_s_corp",
+      "dumpId": "field-OSICtrlE17-505-label",
+      "pcKey": "k1_s_corp.lines_1_10.part_iii_lines_1_9.3_other_net_rental_income_loss",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.6,
+      "evidence": {
+        "april": "Amount",
+        "pc": "(3) Other net rental income (loss)",
+        "path": "profile.form_staging_data.k1_related.k1_forms[*].other_income_loss[*].amt",
+        "data_key": "k1_other_income_loss_amt"
+      }
+    },
+    "profile.form_staging_data.k1_related.k1_forms[*].other_income_loss[*].code": {
+      "form": "k1_s_corp",
+      "dumpId": "OSICtrlE214-1817-choice",
+      "pcKey": "k1_s_corp.lines_11_17.12ac_note_interest.13c_13d_low_income_housing_credit.13c_13d_low_income_housing_credit_2",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.8,
+      "evidence": {
+        "april": "Code",
+        "pc": "(13C, 13D) Low-income housing credit (2)",
+        "path": "profile.form_staging_data.k1_related.k1_forms[*].other_income_loss[*].code",
+        "data_key": "k1_other_income_loss_code"
+      }
+    },
+    "profile.form_staging_data.k1_related.k1_forms[*].other_information[*].amt": {
+      "form": "k1_s_corp",
+      "dumpId": "field-OSICtrlE141-2433-label",
+      "pcKey": "k1_s_corp.lines_11_17.line_17_other.17a_investment_income",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Amount",
+        "pc": "(17A) Investment income",
+        "path": "profile.form_staging_data.k1_related.k1_forms[*].other_information[*].amt",
+        "data_key": "k1_other_information_amt"
+      }
+    },
+    "profile.form_staging_data.k1_related.k1_forms[*].other_information[*].code": {
+      "form": "k1_s_corp",
+      "dumpId": "OSIInPlaceGrid7-1385-idx-0",
+      "pcKey": "k1_s_corp.lines_11_17.line_12_other_deductions.k_1_code",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Code",
+        "pc": "K-1 Code",
+        "path": "profile.form_staging_data.k1_related.k1_forms[*].other_information[*].code",
+        "data_key": "k1_other_information_code"
+      }
+    },
+    "profile.form_staging_data.k1_related.k1_forms[*].qualified_business_income_deduction_info.qbi_income_amount": {
+      "form": "k1_s_corp",
+      "dumpId": "field-OSICtrlE14-499-label",
+      "pcKey": "k1_s_corp.lines_1_10.part_iii_lines_1_9.1_ordinary_business_income_loss",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Enter the total QBI income or loss for this business",
+        "pc": "(1) Ordinary business income (loss)",
+        "path": "profile.form_staging_data.k1_related.k1_forms[*].qualified_business_income_deduction_info.qbi_income_amount",
+        "data_key": "k1_qbi_amount"
+      }
+    },
+    "profile.form_staging_data.k1_related.k1_forms[*].scorp.shareholder_basis[*].amt": {
+      "form": "k1_s_corp",
+      "dumpId": "field-OSICtrlE430-7656-label",
+      "pcKey": "k1_s_corp.basis.amt_if_different.stock_basis_at_beginning_of_year_if_different_1",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Amount",
+        "pc": "Stock basis at beginning of year, if different (-1=none)",
+        "path": "profile.form_staging_data.k1_related.k1_forms[*].scorp.shareholder_basis[*].amt",
+        "data_key": "k1_shareholder_basis_amt"
+      }
+    },
+    "profile.form_staging_data.k1_related.k1_forms[*].scorp.shareholder_basis[*].code": {
+      "form": "k1_s_corp",
+      "dumpId": "OSICtrlE44-2365-choice",
+      "pcKey": "k1_s_corp.lines_11_17.line_16_items_affecting.16a_total_municipal_bonds.16a_total_municipal_bonds_2",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "noChoiceOverlap": true,
+      "evidence": {
+        "april": "Code",
+        "pc": "(16A) Total municipal bonds (2)",
+        "path": "profile.form_staging_data.k1_related.k1_forms[*].scorp.shareholder_basis[*].code",
+        "data_key": "k1_shareholder_basis_code"
+      }
+    },
+    "profile.form_staging_data.k1_related.k1_forms[*].localities.all_states.ptet_state_withholding_amt": {
+      "form": "k1_s_corp",
+      "dumpId": "field-OSIText119-166-409-410",
+      "pcKey": "k1_s_corp.info.oregon_pass_through.state_deductible_gain_loss_1_none_spouse",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.57,
+      "evidence": {
+        "april": "Enter the amount of pass-through entity state withholding, if any",
+        "pc": "State deductible gain (loss) (-1=none) - spouse {}",
+        "path": "profile.form_staging_data.k1_related.k1_forms[*].localities.all_states.ptet_state_withholding_amt",
+        "data_key": "ptet_state_withholding_amt"
+      }
+    },
+    "profile.form_staging_data.k1_related.k1_forms[*].partnership.self_employment_earnings_loss_amt": {
+      "form": "k1_partnership",
+      "dumpId": "field-OSICtrlE55-2093-label",
+      "pcKey": "k1_partnership.lines_11_20.17b_adjusted_gain_or.14a_net_earnings_from_self_employment",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Box 14 Code A Net earnings (loss) from self-employment",
+        "pc": "(14A) Net earnings from self-employment",
+        "path": "profile.form_staging_data.k1_related.k1_forms[*].partnership.self_employment_earnings_loss_amt",
+        "data_key": "k1_self_employment_earnings_loss_amt"
+      }
+    },
+    "profile.related_parties[*].basic_info.name.first_name": {
+      "form": "dependents",
+      "dumpId": "US-301-2-input",
+      "pcKey": "dependents.general_information.first_name",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Dependent’s first name",
+        "pc": "First Name",
+        "path": "profile.related_parties[*].basic_info.name.first_name",
+        "data_key": "dependent_info_first_name"
+      }
+    },
+    "profile.primary.other_state_adjustments_or_info.all_states.plan_529_info[*].beneficiary_first_name": {
+      "form": "client",
+      "dumpId": "US-201-18-input",
+      "pcKey": "client.taxpayer_information.first_name_and_initial",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "First name",
+        "pc": "First Name & Initial",
+        "path": "profile.primary.other_state_adjustments_or_info.all_states.plan_529_info[*].beneficiary_first_name",
+        "data_key": "529_recipient_first_name"
+      }
+    },
+    "profile.primary.other_state_adjustments_or_info.all_states.plan_529_info[*].beneficiary_last_name": {
+      "form": "client",
+      "dumpId": "US-201-19-input",
+      "pcKey": "client.taxpayer_information.last_name",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Last name",
+        "pc": "Last Name",
+        "path": "profile.primary.other_state_adjustments_or_info.all_states.plan_529_info[*].beneficiary_last_name",
+        "data_key": "529_recipient_last_name"
+      }
+    },
+    "profile.primary.basic_info.age.birth_date": {
+      "form": "client",
+      "dumpId": "US-201-23-input",
+      "pcKey": "client.taxpayer_information.date_of_birth",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "birth_date_ind_524",
+        "pc": "Date of Birth",
+        "path": "profile.primary.basic_info.age.birth_date",
+        "data_key": "birth_date_ind_524"
+      }
+    },
+    "profile.primary.charity.noncash_contributions[*].address.city": {
+      "form": "client",
+      "dumpId": "US-201-44-input",
+      "pcKey": "client.address.city",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "City",
+        "pc": "City",
+        "path": "profile.primary.charity.noncash_contributions[*].address.city",
+        "data_key": "charity_city"
+      }
+    },
+    "profile.primary.charity.noncash_contributions[*].address.state": {
+      "form": "client",
+      "dumpId": "US-201-3-270",
+      "pcKey": "client.resident_status.resident_state_as_of_12_31",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "State",
+        "pc": "Resident State as of 12/31",
+        "path": "profile.primary.charity.noncash_contributions[*].address.state",
+        "data_key": "charity_state"
+      }
+    },
+    "profile.primary.charity.noncash_contributions[*].contribution_date": {
+      "form": "client",
+      "dumpId": "US-201-23-input",
+      "pcKey": "client.taxpayer_information.date_of_birth",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Contribution date",
+        "pc": "Date of Birth",
+        "path": "profile.primary.charity.noncash_contributions[*].contribution_date",
+        "data_key": "contribution_date"
+      }
+    },
+    "profile.primary.address.residency_address.state": {
+      "form": "client",
+      "dumpId": "US-201-3-270",
+      "pcKey": "client.resident_status.resident_state_as_of_12_31",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "State",
+        "pc": "Resident State as of 12/31",
+        "path": "profile.primary.address.residency_address.state",
+        "data_key": "extension_state"
+      }
+    },
+    "profile.primary.basic_info.drivers_license_or_state_id.id_number": {
+      "form": "client",
+      "dumpId": "HI-213-7-input",
+      "pcKey": "client.hawaii_information.taxpayer_tax_id_number",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "ID number",
+        "pc": "Taxpayer Tax ID Number",
+        "path": "profile.primary.basic_info.drivers_license_or_state_id.id_number",
+        "data_key": "id_number_IL1040_8200_1"
+      }
+    },
+    "profile.primary.other_deductions_and_credits.energy_credit.energy_efficiency.improvement[*].improvement_type": {
+      "form": "client",
+      "dumpId": "US-201-71-279",
+      "pcKey": "client.taxpayer_authentication.id_type",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "noChoiceOverlap": true,
+      "evidence": {
+        "april": "Improvement type",
+        "pc": "ID Type",
+        "path": "profile.primary.other_deductions_and_credits.energy_credit.energy_efficiency.improvement[*].improvement_type",
+        "data_key": "improvement_type"
+      }
+    },
+    "profile.primary.alimony_payments.alimony_payment_items[*].recipient.first_name": {
+      "form": "client",
+      "dumpId": "US-201-18-input",
+      "pcKey": "client.taxpayer_information.first_name_and_initial",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Recipient's first name",
+        "pc": "First Name & Initial",
+        "path": "profile.primary.alimony_payments.alimony_payment_items[*].recipient.first_name",
+        "data_key": "recipient_first_name"
+      }
+    },
+    "profile.primary.alimony_payments.alimony_payment_items[*].recipient.last_name": {
+      "form": "client",
+      "dumpId": "US-201-19-input",
+      "pcKey": "client.taxpayer_information.last_name",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Recipient's last name",
+        "pc": "Last Name",
+        "path": "profile.primary.alimony_payments.alimony_payment_items[*].recipient.last_name",
+        "data_key": "recipient_last_name"
+      }
+    },
+    "profile.primary.life_events.sections_used.is_dependent_care_expenses_selected": {
+      "form": "client",
+      "dumpId": "US-301-13-312",
+      "pcKey": "client.general_information.child_tax_credit",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "noChoiceOverlap": true,
+      "evidence": {
+        "april": "tax_events_credit_types",
+        "pc": "Child Tax Credit",
+        "path": "profile.primary.life_events.sections_used.is_dependent_care_expenses_selected",
+        "data_key": "tax_events_credit_types"
+      }
+    },
+    "profile.primary.life_events.sections_used.is_disallowed_credit_selected": {
+      "form": "client",
+      "dumpId": "US-301-13-312",
+      "pcKey": "client.general_information.child_tax_credit",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "noChoiceOverlap": true,
+      "evidence": {
+        "april": "tax_events_credit_types2",
+        "pc": "Child Tax Credit",
+        "path": "profile.primary.life_events.sections_used.is_disallowed_credit_selected",
+        "data_key": "tax_events_credit_types2"
+      }
+    },
+    "profile.spouse.health_medicare_savings_accounts.f1099sa[*].input_form_addressing_info.issuer.name": {
+      "form": "client",
+      "dumpId": "US-201-29-input",
+      "pcKey": "client.spouse_information.first_name_and_initial",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Payer name",
+        "pc": "First Name & Initial",
+        "path": "profile.spouse.health_medicare_savings_accounts.f1099sa[*].input_form_addressing_info.issuer.name",
+        "data_key": "f1099sa_payer_name_spouse"
+      }
+    },
+    "profile.spouse.alimony_payments.alimony_payment_items[*].recipient.first_name": {
+      "form": "client",
+      "dumpId": "US-201-29-input",
+      "pcKey": "client.spouse_information.first_name_and_initial",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Recipient's first name",
+        "pc": "First Name & Initial",
+        "path": "profile.spouse.alimony_payments.alimony_payment_items[*].recipient.first_name",
+        "data_key": "recipient_first_name"
+      }
+    },
+    "profile.spouse.alimony_payments.alimony_payment_items[*].recipient.last_name": {
+      "form": "client",
+      "dumpId": "US-201-30-input",
+      "pcKey": "client.spouse_information.last_name",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Recipient's last name",
+        "pc": "Last Name",
+        "path": "profile.spouse.alimony_payments.alimony_payment_items[*].recipient.last_name",
+        "data_key": "recipient_last_name"
+      }
+    },
+    "profile.spouse.affordable_care_act.localities.all_states.exemption_number": {
+      "form": "client",
+      "dumpId": "US-201-82-input",
+      "pcKey": "client.spouse_authentication.driver_s_license_state_id",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Enter your spouse's ECN here",
+        "pc": "Driver's License/State ID #",
+        "path": "profile.spouse.affordable_care_act.localities.all_states.exemption_number",
+        "data_key": "spouse_ecn"
+      }
+    },
+    "profile.spouse.basic_info.pin.identity_protection_pin.is_ip_pin": {
+      "form": "client",
+      "dumpId": "US-201-87-input",
+      "pcKey": "client.spouse_authentication.irs_theft_protection_pin",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "spouse_ip_pin_standalone",
+        "pc": "IRS Theft Protection PIN",
+        "path": "profile.spouse.basic_info.pin.identity_protection_pin.is_ip_pin",
+        "data_key": "spouse_ip_pin_standalone"
+      }
+    },
+    "profile.household.submissions.localities.federal.payment_refund_method_details.bank_accounts[*].account_number": {
+      "form": "client",
+      "dumpId": "US-201-43-input",
+      "pcKey": "client.address.apartment_number",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Account number",
+        "pc": "Apartment Number",
+        "path": "profile.household.submissions.localities.federal.payment_refund_method_details.bank_accounts[*].account_number",
+        "data_key": "account_number"
+      }
+    },
+    "profile.household.filing_status.federal": {
+      "form": "client",
+      "dumpId": "US-201-11-271",
+      "pcKey": "client.resident_status.filing_status",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "valueMap": {
+        "1": "SINGLE"
+      },
+      "evidence": {
+        "april": "Confirm your filing status",
+        "pc": "Filing Status",
+        "path": "profile.household.filing_status.federal",
+        "data_key": "confirm_filing_status_single"
+      }
+    },
+    "profile.household.submissions.localities.federal.payment_refund_method_details.bank_accounts[*].routing_number": {
+      "form": "client",
+      "dumpId": "US-201-43-input",
+      "pcKey": "client.address.apartment_number",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Routing number",
+        "pc": "Apartment Number",
+        "path": "profile.household.submissions.localities.federal.payment_refund_method_details.bank_accounts[*].routing_number",
+        "data_key": "routing_number"
+      }
+    },
+    "profile.primary.life_events.sections_used.is_energy_credit": {
+      "form": "credits",
+      "dumpId": "field-OSIText34-2067-2104-2105",
+      "pcKey": "credits.less_common_scenarios.other_credits_payments.amount_paid_with_extension",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "credits_and_deductions_other_pro",
+        "pc": "Amount paid with extension",
+        "path": "profile.primary.life_events.sections_used.is_energy_credit",
+        "data_key": "credits_and_deductions_other_pro"
+      }
+    },
+    "profile.primary.other_deductions_and_credits.energy_credit.energy_efficiency.home_audit_amt": {
+      "form": "credits",
+      "dumpId": "OSIInPlaceGrid3-753-input-idx-0",
+      "pcKey": "credits.home.residential_energy.total_allocable_cost_amount",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Home energy audit cost",
+        "pc": "Total allocable cost amount",
+        "path": "profile.primary.other_deductions_and_credits.energy_credit.energy_efficiency.home_audit_amt",
+        "data_key": "home_energy_audit_cost"
+      }
+    },
+    "profile.primary.other_deductions_and_credits.energy_credit.energy_efficiency.insulation_amt": {
+      "form": "credits",
+      "dumpId": "field-OSICtrlE3-507-label",
+      "pcKey": "credits.home.eic.solar_electric_property_costs__taxpayer",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Insulation costs",
+        "pc": "Solar electric property costs",
+        "path": "profile.primary.other_deductions_and_credits.energy_credit.energy_efficiency.insulation_amt",
+        "data_key": "insulation_costs"
+      }
+    },
+    "profile.primary.other_deductions_and_credits.energy_credit.is_clean_energy_credit": {
+      "form": "credits",
+      "dumpId": "field-OSIText211-1643-1660-1661",
+      "pcKey": "credits.minimum_tax.2024_form_6251.exclusion_items",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "purchase_items",
+        "pc": "Exclusion items",
+        "path": "profile.primary.other_deductions_and_credits.energy_credit.is_clean_energy_credit",
+        "data_key": "purchase_items"
+      }
+    },
+    "profile.primary.cdcc_child_dependent_care_credit.caregivers[*].care_provided_location.address_line_1": {
+      "form": "f2441_providers",
+      "dumpId": "OSIEdit25-251",
+      "pcKey": "f2441_providers.street_address.total_amount_paid_to_care_provider_in.total_amount_paid_to_care_provider_in_2025_for",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.57,
+      "evidence": {
+        "april": "Care provider street address",
+        "pc": "Total amount paid to care provider in 2025 for all dependents (3)",
+        "path": "profile.primary.cdcc_child_dependent_care_credit.caregivers[*].care_provided_location.address_line_1",
+        "data_key": "cdcc_caregiver_info_address_line1"
+      }
+    },
+    "profile.primary.cdcc_child_dependent_care_credit.caregivers[*].person.last_name": {
+      "form": "f2441_providers",
+      "dumpId": "OSIEdit63-126",
+      "pcKey": "f2441_providers.last_name_of_qualifying.ssn_of_qualifying_person_that_received.ssn_of_qualifying_person_that_received_the_care",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Last Name",
+        "pc": "SSN of qualifying person that received the care (3)",
+        "path": "profile.primary.cdcc_child_dependent_care_credit.caregivers[*].person.last_name",
+        "data_key": "cdcc_caregiver_info_person_last_name1"
+      }
+    },
+    "profile.primary.cdcc_child_dependent_care_credit.caregivers[*].care_provided_location.zip_code": {
+      "form": "f2441_providers",
+      "dumpId": "OSIEdit15-83-84",
+      "pcKey": "f2441_providers.star_5_quality_care.care_provider_code_click_on_arrow_to_select",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Care provider ZIP code",
+        "pc": "Care provider code (Click on arrow to select from list) {WI}",
+        "path": "profile.primary.cdcc_child_dependent_care_credit.caregivers[*].care_provided_location.zip_code",
+        "data_key": "cdcc_caregiver_info_zip"
+      }
+    },
+    "profile.form_staging_data.cdcc_child_dependent_care_credit[*].dependent_care_qualified_expenses": {
+      "form": "f2441_providers",
+      "dumpId": "field-OSICtrlE1-29-label",
+      "pcKey": "f2441_providers.earned_income.dependent_care_expenses_incurred_but_not_paid__spouse_disabled_or_full",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.6,
+      "evidence": {
+        "april": "Expenses paid for this dependent",
+        "pc": "Dependent care expenses incurred but not paid in 2025",
+        "path": "profile.form_staging_data.cdcc_child_dependent_care_credit[*].dependent_care_qualified_expenses",
+        "data_key": "cdcc_dependent_info_dependent_amount1"
+      }
+    },
+    "profile.form_staging_data.cdcc_child_dependent_care_credit[*].expenses_localities.state_nm.care_info.number_of_days": {
+      "form": "f2441_providers",
+      "dumpId": "OSIEdit74-140-taxid",
+      "pcKey": "f2441_providers.child_and_dependent.identifying_number_of_persons_or_organizations__taxpayer",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.6,
+      "evidence": {
+        "april": "Number of days care was provided",
+        "pc": "Identifying number of persons or organizations who provided the care",
+        "path": "profile.form_staging_data.cdcc_child_dependent_care_credit[*].expenses_localities.state_nm.care_info.number_of_days",
+        "data_key": "nm_number_days_care_provided"
+      }
+    },
+    "profile.form_staging_data.cdcc_child_dependent_care_credit[*].expenses_localities.state_or.expenses_paid_by_someone_else": {
+      "form": "f2441_dependents",
+      "dumpId": "field-OSICtrlE18-101-label",
+      "pcKey": "f2441_dependents.date_of_birth.portion_of_expenses_someone_else_paid_for_care",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.8,
+      "evidence": {
+        "april": "or_cdcc_expenses_paid_by_someone_else",
+        "pc": "Portion of expenses someone else paid for care on your behalf {OR}",
+        "path": "profile.form_staging_data.cdcc_child_dependent_care_credit[*].expenses_localities.state_or.expenses_paid_by_someone_else",
+        "data_key": "or_cdcc_expenses_paid_by_someone_else"
+      }
+    },
+    "profile.primary.charity.gifts_by_cash_check_amt": {
+      "form": "sch_a",
+      "dumpId": "field-OSICtrlE254-1389-label",
+      "pcKey": "sch_a.contributions.cash_contributions",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Charitable contributions by cash or check",
+        "pc": "Cash contributions",
+        "path": "profile.primary.charity.gifts_by_cash_check_amt",
+        "data_key": "charitable_contributions_cash_check"
+      }
+    },
+    "profile.primary.deductions.other_state_local_tax_amt": {
+      "form": "sch_a",
+      "dumpId": "field-OSIText66-3041-3063-3064",
+      "pcKey": "sch_a.state_and_local.wisconsin_schedule_i.state_tax_other_than_oregon_paid_for_prior_year",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.63,
+      "evidence": {
+        "april": "Other state and local taxes paid during ${TAX_YEAR}$ (if any)",
+        "pc": "State tax (other than Oregon) paid for prior year",
+        "path": "profile.primary.deductions.other_state_local_tax_amt",
+        "data_key": "other_state_local_taxes_paid_tax_year"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].business_use.is_business_vehicle_available_for_personal_use": {
+      "form": "f2106",
+      "dumpId": "OSICheckBox5-768",
+      "pcKey": "f2106.vehicle_information.vehicle_is_available_for_off_duty_personal_use",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.6,
+      "evidence": {
+        "april": "Was your vehicle available for personal use during off-duty hours?",
+        "pc": "Vehicle is available for off-duty personal use",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].business_use.is_business_vehicle_available_for_personal_use",
+        "data_key": "actual_exp_vehicle_available_personal_use_duty_hours"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].business_use_percent": {
+      "form": "f2106",
+      "dumpId": "field-OSICtrlE26-334-label",
+      "pcKey": "f2106.vehicle_expenses.number_of_months_of_business_use_if_changed__vehicle_1",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Business use percent",
+        "pc": "Number of months of business use if changed from 100% personal use",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].business_use_percent",
+        "data_key": "business_vehicle_actual_exp_business_use_percent"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].additions_to_basis_and_sales_expense_amt": {
+      "form": "f2106",
+      "dumpId": "field-OSICtrlE34-352-label",
+      "pcKey": "f2106.vehicle_expenses.business_mileage__vehicle_1",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Sales expenses",
+        "pc": "Business mileage",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].additions_to_basis_and_sales_expense_amt",
+        "data_key": "business_vehicle_actual_exp_sales_expenses"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].business_use.is_five_percent_owner_or_related_person": {
+      "form": "f2106",
+      "dumpId": "OSICheckBox3-764",
+      "pcKey": "f2106.vehicle_information.vehicle_is_used_primarily_by_a_more_than_5",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Was this vehicle used by an employee that is more than a 5% owner or that is related to you?",
+        "pc": "Vehicle is used primarily by a more than 5% owner (Sch. C, E, & F)",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].business_use.is_five_percent_owner_or_related_person",
+        "data_key": "business_vehicle_actual_exp_vehicle_used_employee_5_owner_related"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].vehicle_info.year": {
+      "form": "f2106",
+      "dumpId": "OSIEdit6-51",
+      "pcKey": "f2106.vehicle_employee.1_delete_this_year_2_delete_next_year",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.6,
+      "evidence": {
+        "april": "Year",
+        "pc": "1=delete this year, 2=delete next year",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_actual_expenses[*].vehicle_info.year",
+        "data_key": "business_vehicle_actual_exp_year"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].vehicle_info.make": {
+      "form": "f2106",
+      "dumpId": "OSIEdit1-24",
+      "pcKey": "f2106.vehicle_employee.occupation_if_different_from_form_1040",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Make",
+        "pc": "Occupation, if different from Form 1040",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].vehicle_info.make",
+        "data_key": "business_vehicle_basic_info_make_1"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].vehicle_info.model": {
+      "form": "f2106",
+      "dumpId": "OSIEdit1-24",
+      "pcKey": "f2106.vehicle_employee.occupation_if_different_from_form_1040",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Model",
+        "pc": "Occupation, if different from Form 1040",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].vehicle_info.model",
+        "data_key": "business_vehicle_basic_info_model_1"
+      }
+    },
+    "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].business_use.mileage_allocation_commuting": {
+      "form": "f2106",
+      "dumpId": "OSIEdit1-24",
+      "pcKey": "f2106.vehicle_employee.occupation_if_different_from_form_1040",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "For commuting?",
+        "pc": "Occupation, if different from Form 1040",
+        "path": "profile.form_staging_data.schedule_c_businesses[*].depreciation.vehicles_standard_mileage[*].business_use.mileage_allocation_commuting",
+        "data_key": "business_vehicle_commuting_miles_1"
+      }
+    },
+    "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_actual_expenses[*].business_use.is_business_vehicle_available_for_personal_use": {
+      "form": "f2106",
+      "dumpId": "OSICheckBox5-768",
+      "pcKey": "f2106.vehicle_information.vehicle_is_available_for_off_duty_personal_use",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.55,
+      "evidence": {
+        "april": "Was your vehicle available for personal use during off-duty hours?",
+        "pc": "Vehicle is available for off-duty personal use",
+        "path": "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_actual_expenses[*].business_use.is_business_vehicle_available_for_personal_use",
+        "data_key": "rental_vehicle_actual_exp_off_duty"
+      }
+    },
+    "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_actual_expenses[*].additions_to_basis_and_sales_expense_amt": {
+      "form": "f2106",
+      "dumpId": "OSIEdit41-324",
+      "pcKey": "f2106.vehicle_expenses.1_force_actual_expenses_2_force_standard__vehicle_1",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Sale expenses",
+        "pc": "1=force actual expenses, 2=force standard mileage rate",
+        "path": "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_actual_expenses[*].additions_to_basis_and_sales_expense_amt",
+        "data_key": "rental_vehicle_actual_exp_sale_expenses"
+      }
+    },
+    "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_standard_mileage[*].business_use.is_another_vehicle_available_for_personal_use": {
+      "form": "f2106",
+      "dumpId": "OSICheckBox5-768",
+      "pcKey": "f2106.vehicle_information.vehicle_is_available_for_off_duty_personal_use",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Do you have another vehicle available for personal use?",
+        "pc": "Vehicle is available for off-duty personal use",
+        "path": "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_standard_mileage[*].business_use.is_another_vehicle_available_for_personal_use",
+        "data_key": "rental_vehicle_another_vehicle"
+      }
+    },
+    "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_standard_mileage[*].vehicle_info.year": {
+      "form": "f2106",
+      "dumpId": "OSIEdit6-51",
+      "pcKey": "f2106.vehicle_employee.1_delete_this_year_2_delete_next_year",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Year",
+        "pc": "1=delete this year, 2=delete next year",
+        "path": "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_standard_mileage[*].vehicle_info.year",
+        "data_key": "rental_vehicle_basic_info_year"
+      }
+    },
+    "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_standard_mileage[*].business_use.mileage_allocation_business": {
+      "form": "f2106",
+      "dumpId": "field-OSICtrlE26-334-label",
+      "pcKey": "f2106.vehicle_expenses.number_of_months_of_business_use_if_changed__vehicle_1",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.6,
+      "evidence": {
+        "april": "For business use?",
+        "pc": "Number of months of business use if changed from 100% personal use",
+        "path": "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_standard_mileage[*].business_use.mileage_allocation_business",
+        "data_key": "rental_vehicle_business_miles"
+      }
+    },
+    "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_standard_mileage[*].business_use.mileage_allocation_commuting": {
+      "form": "f2106",
+      "dumpId": "field-OSICtrlE35-306-label",
+      "pcKey": "f2106.vehicle_expenses.commuting_mileage__vehicle_1",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "For commuting?",
+        "pc": "Commuting mileage",
+        "path": "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_standard_mileage[*].business_use.mileage_allocation_commuting",
+        "data_key": "rental_vehicle_commuting_miles"
+      }
+    },
+    "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_actual_expenses[*].business_use.is_five_percent_owner_or_related_person": {
+      "form": "f2106",
+      "dumpId": "OSICheckBox3-764",
+      "pcKey": "f2106.vehicle_information.vehicle_is_used_primarily_by_a_more_than_5",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.5,
+      "evidence": {
+        "april": "Was this vehicle used by an employee that is more than a 5% owner or that is related to you?",
+        "pc": "Vehicle is used primarily by a more than 5% owner (Sch. C, E, & F)",
+        "path": "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_actual_expenses[*].business_use.is_five_percent_owner_or_related_person",
+        "data_key": "rental_vehicle_owner_or_related_person_use"
+      }
+    },
+    "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_actual_expenses[*].business_use.parking_tolls_and_fees_amount": {
+      "form": "f2106",
+      "dumpId": "field-OSICtrlE39-318-label",
+      "pcKey": "f2106.vehicle_expenses.parking_fees_and_tolls_business_portion_only__vehicle_1",
+      "confidence": "medium",
+      "source": "matcher",
+      "score": 0.57,
+      "evidence": {
+        "april": "Enter the amount you spent on tolls and parking fees for this vehicle",
+        "pc": "Parking fees and tolls (business portion only)",
+        "path": "profile.form_staging_data.schedule_e_items[*].depreciation.vehicles_actual_expenses[*].business_use.parking_tolls_and_fees_amount",
+        "data_key": "rental_vehicle_parking_tolls2"
+      }
+    }
+  }
+}

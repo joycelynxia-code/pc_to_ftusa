@@ -1,0 +1,144 @@
+#!/usr/bin/env node
+// Auto-decides state candidates from candidates-pc-april-state.mjs: high-confidence rows are approved
+// (match + pc-to-april-extra.json rule), the rest rejected with autoReviewed: true and a reason.
+// Then writes mapping/state-candidate-decisions.md listing every state-candidate decision for review.
+//
+//   node mapping/auto-review-state-candidates.mjs [--dry-run]
+
+import { readdir, readFile, writeFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const FILES = {
+  review: join(HERE, "pc-april-matches-review.json"),
+  approved: join(HERE, "pc-april-matches.json"),
+  rejected: join(HERE, "pc-april-matches-rejected.json"),
+  extra: join(HERE, "pc-to-april-extra.json"),
+  report: join(HERE, "state-candidate-decisions.md"),
+};
+const SOURCE = "state-candidates";
+// PC pages that hold computed or prior-year figures, not inputs.
+const NOT_INPUT_PAGE = /Prior Year Summary|Other State Tax Credit|Part-Year|Nonres/i;
+const IDENTITY = /document|\bpin\b|ssn|social security|license|signature|identification number/i;
+
+const loadJson = async (p) => JSON.parse(await readFile(p, "utf8"));
+
+// April paths the converter already writes in code (e.g. state.js NYC days), by state + leaf name.
+async function codeWritten() {
+  const dir = join(HERE, "..", "lib", "pc-to-april");
+  const texts = await Promise.all((await readdir(dir)).filter((f) => f.endsWith(".js")).map((f) => readFile(join(dir, f), "utf8")));
+  return (path) => {
+    const st = path.match(/\.state_([a-z]{2})\b/)?.[1];
+    const leaf = path.split(".").pop();
+    return texts.some((t) => t.includes(`state_${st}`) && new RegExp(`\\b${leaf}\\b`).test(t));
+  };
+}
+
+// PC amount inputs are field-OSIText… / field-OSICtrlE…; text, select and code inputs are OSIEdit….
+const isAmountInput = (dumpId) => /^field-OSI(Text|CtrlE)/.test(dumpId ?? "");
+const isCheckbox = (row) => row.evidence?.pcType === "checkbox" || /CheckBox/.test(row.dumpId ?? "");
+const YES_CODE = /\b1\s*=\s*yes\b/i;
+const mentionsSpouse = (s) => /\bspouse'?s?\b/i.test(s ?? "");
+const negated = (s) => /^\s*not\b|\bnot the\b|\bnot a\b/i.test(s ?? "");
+
+// Returns { approve, reason, transform } — transform overrides the candidate's when set.
+function decide(path, row, inCode) {
+  const ev = row.evidence ?? {};
+  const reject = (reason) => ({ approve: false, reason });
+  if (NOT_INPUT_PAGE.test(ev.pcSection ?? "")) return reject("PC field is on a summary/computed page");
+  if (IDENTITY.test(`${ev.april ?? ""} ${ev.pc ?? ""}`)) return reject("identity data (converter must not carry it)");
+  if (inCode(path)) return reject("converter code already writes this path");
+  if (mentionsSpouse(ev.april) !== mentionsSpouse(`${ev.pc} ${ev.pcSection}`)) return reject("taxpayer/spouse mismatch");
+  if (negated(ev.april) !== negated(ev.pc)) return reject("opposite meaning (one side is negated)");
+
+  let transform = row.transform;
+  let min = 0.75;
+  if (ev.aprilType === "YES_NO") {
+    if (isCheckbox(row)) transform = "checkboxToBool";
+    else if (YES_CODE.test(ev.pc ?? "")) transform = "codeIsOne";
+    else if (isAmountInput(row.dumpId)) {
+      transform = "positiveAmountToBool";
+      min = 0.8;
+    } else return reject("Yes/No question but PC field is not a checkbox, 1=yes code or amount");
+  } else if (ev.aprilType === "NUMBER") {
+    const count = /\bnumber of\b|\bmonths\b|\bdays\b/i;
+    if (count.test(ev.april) !== count.test(ev.pc)) return reject("count vs amount mismatch");
+    if (!isAmountInput(row.dumpId) && !count.test(ev.april)) return reject("April wants a number; PC field is not an amount input");
+  } else if (/CHOICE/.test(ev.aprilType ?? "")) {
+    return reject(`April ${ev.aprilType} needs a PC-code → April-value mapping`);
+  } else if (isAmountInput(row.dumpId)) {
+    return reject(`April wants ${ev.aprilType ?? "text"}; PC field is an amount input`);
+  }
+  if ((row.score ?? 0) < min) return reject(`score ${row.score} < ${min}`);
+  return { approve: true, reason: `score ${row.score} ≥ ${min}, types agree`, transform };
+}
+
+const cell = (s) => String(s ?? "").replace(/\|/g, "\\|").replace(/\s+/g, " ").trim();
+
+function report(approved, rejected) {
+  const rows = [
+    ...Object.entries(approved.matches).filter(([, v]) => v.source === SOURCE).map(([p, v]) => ({ p, v, decision: "approved" })),
+    ...Object.entries(rejected.matches).filter(([, v]) => v.source === SOURCE).map(([p, v]) => ({ p, v, decision: "rejected" })),
+  ];
+  const state = (p) => p.match(/\.state_([a-z]{2})\b/)?.[1] ?? "?";
+  rows.sort((a, b) => state(a.p).localeCompare(state(b.p)) || a.decision.localeCompare(b.decision) || (b.v.score ?? 0) - (a.v.score ?? 0));
+  const by = (d) => rows.filter((r) => r.decision === d).length;
+  const out = [
+    "# State candidate decisions (PC → April)",
+    "",
+    `Generated by \`mapping/auto-review-state-candidates.mjs\`. ${by("approved")} approved, ${by("rejected")} rejected.`,
+    "\"By\" is **you** for hand-reviewed rows, **auto** otherwise. Approved rows have a rule in `pc-to-april-extra.json`;",
+    "to undo, delete that rule and move the row from `pc-april-matches.json` to `pc-april-matches-rejected.json` (or the reverse to approve a rejected row).",
+    "",
+  ];
+  for (const st of [...new Set(rows.map((r) => state(r.p)))]) {
+    out.push(`## ${st.toUpperCase()}`, "", "| Decision | By | Reason | Score | April question | April path | PC field | PC page | FTUSA reader |", "|---|---|---|---|---|---|---|---|---|");
+    for (const { p, v, decision } of rows.filter((r) => state(r.p) === st)) {
+      const ev = v.evidence ?? {};
+      out.push(`| ${decision} | ${v.autoReviewed ? "auto" : "you"} | ${cell(v.decisionReason ?? v.note ?? "")} | ${v.score ?? ""} | ${cell(ev.april)} | \`${p.replace(/^profile\./, "")}\`${v.transform ? ` (${v.transform})` : ""} | ${cell(ev.pc)} (\`${v.form} ${v.dumpId}\`) | ${cell(ev.pcSection)} | ${cell((ev.ftusa ?? []).join("; ")) || "–"} |`);
+    }
+    out.push("");
+  }
+  return `${out.join("\n")}\n`;
+}
+
+async function main() {
+  const dryRun = process.argv.includes("--dry-run");
+  const [review, approved, rejected, extra] = await Promise.all([FILES.review, FILES.approved, FILES.rejected, FILES.extra].map(loadJson));
+  const inCode = await codeWritten();
+  const now = new Date().toISOString();
+  let nApproved = 0;
+  let nRejected = 0;
+  for (const [path, row] of Object.entries(review.matches)) {
+    if (row.source !== SOURCE) continue;
+    const { approve, reason, transform } = decide(path, row, inCode);
+    delete review.matches[path];
+    const done = { ...row, ...(approve && transform ? { transform } : {}), reviewed: true, autoReviewed: true, decisionReason: reason, decidedAt: now };
+    if (approve) {
+      approved.matches[path] = done;
+      const p = path.replace(/^profile\./, "");
+      const rule = { concept: p, april: p, form: row.form, dumpId: row.dumpId, ...(done.transform ? { transform: done.transform } : {}) };
+      if (!extra.rules.some((r) => r.form === rule.form && r.dumpId === rule.dumpId && r.april === rule.april)) extra.rules.push(rule);
+      nApproved++;
+    } else {
+      rejected.matches[path] = { ...done, rejected: true, rejectedAt: now };
+      nRejected++;
+    }
+  }
+  extra.ruleCount = extra.rules.length;
+  for (const doc of [review, approved, rejected]) doc._meta = { ...(doc._meta ?? {}), generatedAt: now, count: Object.keys(doc.matches).length };
+  console.log(`approved ${nApproved}, rejected ${nRejected}`);
+  if (dryRun) return;
+  await writeFile(FILES.review, `${JSON.stringify(review, null, 2)}\n`);
+  await writeFile(FILES.approved, `${JSON.stringify(approved, null, 2)}\n`);
+  await writeFile(FILES.rejected, `${JSON.stringify(rejected, null, 2)}\n`);
+  await writeFile(FILES.extra, `${JSON.stringify(extra, null, 2)}\n`);
+  await writeFile(FILES.report, report(approved, rejected));
+  console.log(`wrote ${FILES.report}`);
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

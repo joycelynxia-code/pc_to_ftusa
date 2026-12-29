@@ -1,0 +1,1108 @@
+{
+  "_comment": "PC→April rules added from reviewed matches (mapping/april-unmatched-pc-classified.json, high-confidence PC_FIELD). Loaded by lib/pc-to-april/apply-rules.js after pc-to-april.json; not touched by seed-pc-to-april.mjs. Keys resolve from (form, dumpId).",
+  "generatedAt": "2026-10-28T16:53:51.926Z",
+  "ruleCount": 168,
+  "rules": [
+    {
+      "concept": "form_staging_data.schedule_c_businesses[*].balance_sheet.asset_info.inventory.inventory_valuation_method",
+      "april": "balance_sheet.asset_info.inventory.inventory_valuation_method",
+      "form": "sch_c",
+      "dumpId": "OSIEdit9-141",
+      "aprilList": "form_staging_data.schedule_c_businesses",
+      "repeat": "schedule_c",
+      "transform": "pcInventoryMethod"
+    },
+    {
+      "concept": "form_staging_data.schedule_e_items[*].is_f1099_filed",
+      "april": "is_f1099_filed",
+      "form": "sch_e",
+      "dumpId": "OSIEdit227-130",
+      "aprilList": "form_staging_data.schedule_e_items",
+      "repeat": "schedule_e",
+      "transform": "codeIsOne"
+    },
+    {
+      "concept": "form_staging_data.schedule_e_items[*].depreciation_carryover_disallowed_deduction_prior_year",
+      "april": "depreciation_carryover_disallowed_deduction_prior_year",
+      "form": "sch_e",
+      "dumpId": "field-OSIText55-891-958-959",
+      "aprilList": "form_staging_data.schedule_e_items",
+      "repeat": "schedule_e"
+    },
+    {
+      "concept": "form_staging_data.dividend_income.f1099div_forms[*].private_activity_bond_int_amt",
+      "april": "private_activity_bond_int_amt",
+      "form": "f1099div",
+      "dumpId": "field-OSICtrlE10-283-label",
+      "aprilList": "form_staging_data.dividend_income.f1099div_forms",
+      "repeat": "f1099div",
+      "transform": "amountNotPercent"
+    },
+    {
+      "concept": "form_staging_data.retirement.f1099r_forms[*].backdoor_roth_amt",
+      "april": "backdoor_roth_amt",
+      "form": "f1099r",
+      "dumpId": "field-OSIText157-709-716-717",
+      "aprilList": "form_staging_data.retirement.f1099r_forms",
+      "repeat": "f1099r"
+    },
+    {
+      "concept": "primary.retirement.form_8606.ctyplus1_contribution_amt",
+      "april": "primary.retirement.form_8606.ctyplus1_contribution_amt",
+      "form": "adjustments",
+      "dumpId": "field-OSICtrlE142-106-label"
+    },
+    {
+      "concept": "spouse.retirement.form_8606.ctyplus1_contribution_amt",
+      "april": "spouse.retirement.form_8606.ctyplus1_contribution_amt",
+      "form": "adjustments",
+      "dumpId": "field-OSICtrlE143-109-label"
+    },
+    {
+      "concept": "form_staging_data.dividend_income.f1099div_forms[*].input_form_addressing_info.issuer.tin_tax_identification_number",
+      "april": "input_form_addressing_info.issuer.tin_tax_identification_number",
+      "form": "f1099div",
+      "dumpId": "OSIEdit68-62-taxid",
+      "aprilList": "form_staging_data.dividend_income.f1099div_forms",
+      "repeat": "f1099div",
+      "transform": "digitsOnly"
+    },
+    {
+      "concept": "primary.capital_gain_loss.investment_exp.investment_interest_expense_amt",
+      "april": "primary.capital_gain_loss.investment_exp.investment_interest_expense_amt",
+      "form": "sch_a",
+      "dumpId": "field-OSICtrlE24-744-label"
+    },
+    {
+      "concept": "primary.capital_gain_loss.investment_exp.net_gains_to_include_in_income_amt",
+      "april": "primary.capital_gain_loss.investment_exp.net_gains_to_include_in_income_amt",
+      "form": "f4952",
+      "dumpId": "field-OSICtrlE22-31-label"
+    },
+    {
+      "concept": "primary.other_income.hobby_income.income",
+      "april": "primary.other_income.hobby_income.income",
+      "form": "ss_misc",
+      "dumpId": "field-OSICtrlE124-171-label"
+    },
+    {
+      "concept": "spouse.other_income.hobby_income.income",
+      "april": "spouse.other_income.hobby_income.income",
+      "form": "ss_misc",
+      "dumpId": "field-OSICtrlE125-174-label"
+    },
+    {
+      "concept": "primary.other_income.jury_duty_pay.income",
+      "april": "primary.other_income.jury_duty_pay.income",
+      "form": "ss_misc",
+      "dumpId": "field-OSICtrlE56-107-label"
+    },
+    {
+      "concept": "spouse.other_income.jury_duty_pay.income",
+      "april": "spouse.other_income.jury_duty_pay.income",
+      "form": "ss_misc",
+      "dumpId": "field-OSICtrlE57-110-label"
+    },
+    {
+      "concept": "primary.retirement.plan_contributions.py_conversions_nontaxable_amt",
+      "april": "primary.retirement.plan_contributions.py_conversions_nontaxable_amt",
+      "form": "adjustments",
+      "dumpId": "field-OSICtrlE245-329-label"
+    },
+    {
+      "concept": "spouse.retirement.plan_contributions.py_conversions_nontaxable_amt",
+      "april": "spouse.retirement.plan_contributions.py_conversions_nontaxable_amt",
+      "form": "adjustments",
+      "dumpId": "field-OSICtrlE246-332-label"
+    },
+    {
+      "concept": "form_staging_data.retirement.f1099r_forms[*].qcd_amt",
+      "april": "qcd_amt",
+      "form": "f1099r",
+      "dumpId": "field-OSIText62-1245-1253-1254",
+      "aprilList": "form_staging_data.retirement.f1099r_forms",
+      "repeat": "f1099r"
+    },
+    {
+      "concept": "primary.retirement.plan_contributions.roth_ira_amount",
+      "april": "primary.retirement.plan_contributions.roth_ira_amount",
+      "form": "adjustments",
+      "dumpId": "field-OSICtrlE239-295-label",
+      "transform": "skipMaxCode"
+    },
+    {
+      "concept": "spouse.retirement.plan_contributions.roth_ira_amount",
+      "april": "spouse.retirement.plan_contributions.roth_ira_amount",
+      "form": "adjustments",
+      "dumpId": "field-OSICtrlE240-298-label",
+      "transform": "skipMaxCode"
+    },
+    {
+      "concept": "primary.retirement.plan_contributions.roth_py_excess_contributions_amt",
+      "april": "primary.retirement.plan_contributions.roth_py_excess_contributions_amt",
+      "form": "f5329",
+      "dumpId": "field-OSICtrlE39-91-label"
+    },
+    {
+      "concept": "spouse.retirement.plan_contributions.roth_py_excess_contributions_amt",
+      "april": "spouse.retirement.plan_contributions.roth_py_excess_contributions_amt",
+      "form": "f5329",
+      "dumpId": "field-OSICtrlE40-94-label"
+    },
+    {
+      "concept": "primary.retirement.plan_contributions.trad_py_excess_contributions_amt",
+      "april": "primary.retirement.plan_contributions.trad_py_excess_contributions_amt",
+      "form": "f5329",
+      "dumpId": "field-OSICtrlE5-22-label"
+    },
+    {
+      "concept": "spouse.retirement.plan_contributions.trad_py_excess_contributions_amt",
+      "april": "spouse.retirement.plan_contributions.trad_py_excess_contributions_amt",
+      "form": "f5329",
+      "dumpId": "field-OSICtrlE6-25-label"
+    },
+    {
+      "concept": "primary.retirement.form_8606.traditional_iras_basis_amt",
+      "april": "primary.retirement.form_8606.traditional_iras_basis_amt",
+      "form": "adjustments",
+      "dumpId": "field-OSICtrlE136-88-label"
+    },
+    {
+      "concept": "spouse.retirement.form_8606.traditional_iras_basis_amt",
+      "april": "spouse.retirement.form_8606.traditional_iras_basis_amt",
+      "form": "adjustments",
+      "dumpId": "field-OSICtrlE137-91-label"
+    },
+    {
+      "concept": "form_staging_data.jobs[*].w2_info.unreported_tips_amt",
+      "april": "w2_info.unreported_tips_amt",
+      "form": "w2",
+      "dumpId": "field-OSICtrlE97-2101-label",
+      "aprilList": "form_staging_data.jobs",
+      "repeat": "w2"
+    },
+    {
+      "concept": "primary.elections_and_disallowances.amendment.federal.reason_for_amending",
+      "april": "primary.elections_and_disallowances.amendment.federal.reason_for_amending",
+      "form": "f1040x",
+      "dumpId": "OSIEdit81-1287"
+    },
+    {
+      "concept": "primary.health_medicare_savings_accounts.excess_contributions_withdrawn_amount",
+      "april": "primary.health_medicare_savings_accounts.excess_contributions_withdrawn_amount",
+      "form": "f8889",
+      "dumpId": "field-OSICtrlE19-188-label"
+    },
+    {
+      "concept": "primary.extension.federal.total_tax_liability_amt",
+      "april": "primary.extension.federal.total_tax_liability_amt",
+      "form": "extensions",
+      "dumpId": "field-OSIText181-13-35-36",
+      "transform": "noneMinusOneToNull"
+    },
+    {
+      "concept": "primary.extension.federal.total_payments_amt",
+      "april": "primary.extension.federal.total_payments_amt",
+      "form": "extensions",
+      "dumpId": "field-OSIText156-11-37-38"
+    },
+    {
+      "concept": "primary.extension_payments.federal",
+      "april": "primary.extension_payments.federal",
+      "form": "estimates_2025",
+      "dumpId": "field-OSICtrlE336-304-label"
+    },
+    {
+      "concept": "primary.extension.federal.paying_amt",
+      "april": "primary.extension.federal.paying_amt",
+      "form": "extensions",
+      "dumpId": "field-OSIText155-9-39-40"
+    },
+    {
+      "concept": "spouse.health_medicare_savings_accounts.excess_contributions_withdrawn_amount",
+      "april": "spouse.health_medicare_savings_accounts.excess_contributions_withdrawn_amount",
+      "form": "f8889",
+      "dumpId": "field-OSICtrlE20-191-label"
+    },
+    {
+      "concept": "primary.health_medicare_savings_accounts.allocable_share_of_limitation_amt",
+      "april": "primary.health_medicare_savings_accounts.allocable_share_of_limitation_amt",
+      "form": "f8889",
+      "dumpId": "field-OSICtrlE43-93-label"
+    },
+    {
+      "concept": "spouse.health_medicare_savings_accounts.allocable_share_of_limitation_amt",
+      "april": "spouse.health_medicare_savings_accounts.allocable_share_of_limitation_amt",
+      "form": "f8889",
+      "dumpId": "field-OSICtrlE44-96-label"
+    },
+    {
+      "concept": "primary.basic_info.name.suffix",
+      "april": "primary.basic_info.name.suffix",
+      "form": "client",
+      "dumpId": "US-201-20-input",
+      "transform": "suffixCode"
+    },
+    {
+      "concept": "form_staging_data.schedule_e_items[*].is_f1099_payments_made",
+      "april": "is_f1099_payments_made",
+      "form": "sch_e",
+      "dumpId": "OSIEdit227-130",
+      "aprilList": "form_staging_data.schedule_e_items",
+      "repeat": "schedule_e",
+      "transform": "codeOneOrTwo"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.voluntary_contributions.seniors_fund_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.voluntary_contributions.seniors_fund_amt",
+      "form": "ca_contributions",
+      "dumpId": "field-OSIText10-29-96-97"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.voluntary_contributions.alzheimers_fund_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.voluntary_contributions.alzheimers_fund_amt",
+      "form": "ca_contributions",
+      "dumpId": "field-OSIText2-41-98-99"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.voluntary_contributions.rare_fund_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.voluntary_contributions.rare_fund_amt",
+      "form": "ca_contributions",
+      "dumpId": "field-OSIText4-39-100-101"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.voluntary_contributions.breast_cancer_fund_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.voluntary_contributions.breast_cancer_fund_amt",
+      "form": "ca_contributions",
+      "dumpId": "field-OSIText6-37-102-103"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.voluntary_contributions.fire_fighters_fund_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.voluntary_contributions.fire_fighters_fund_amt",
+      "form": "ca_contributions",
+      "dumpId": "field-OSIText8-35-104-105"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.voluntary_contributions.food_fund_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.voluntary_contributions.food_fund_amt",
+      "form": "ca_contributions",
+      "dumpId": "field-OSIText12-33-106-107"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.voluntary_contributions.officer_fund_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.voluntary_contributions.officer_fund_amt",
+      "form": "ca_contributions",
+      "dumpId": "field-OSIText7-31-108-109"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.voluntary_contributions.cancer_fund_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.voluntary_contributions.cancer_fund_amt",
+      "form": "ca_contributions",
+      "dumpId": "field-OSIText13-27-110-111"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.voluntary_contributions.school_supplies_fund_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.voluntary_contributions.school_supplies_fund_amt",
+      "form": "ca_contributions",
+      "dumpId": "field-OSIText14-23-112-113"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.voluntary_contributions.parks_protection_fund_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.voluntary_contributions.parks_protection_fund_amt",
+      "form": "ca_contributions",
+      "dumpId": "field-OSIText20-19-114-115"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.voluntary_contributions.oceans_fund_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.voluntary_contributions.oceans_fund_amt",
+      "form": "ca_contributions",
+      "dumpId": "field-OSIText19-21-116-117"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.voluntary_contributions.animal_fund_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.voluntary_contributions.animal_fund_amt",
+      "form": "ca_contributions",
+      "dumpId": "field-OSIText18-25-118-119"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.voluntary_contributions.senior_advocacy_fund_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.voluntary_contributions.senior_advocacy_fund_amt",
+      "form": "ca_contributions",
+      "dumpId": "field-OSIText22-17-120-121"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.voluntary_contributions.wildlife_fund_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.voluntary_contributions.wildlife_fund_amt",
+      "form": "ca_contributions",
+      "dumpId": "field-OSIText23-15-122-123"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.voluntary_contributions.mental_crisis_fund_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.voluntary_contributions.mental_crisis_fund_amt",
+      "form": "ca_contributions",
+      "dumpId": "field-OSIText3-11-124-125"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.voluntary_contributions.als_fund_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.voluntary_contributions.als_fund_amt",
+      "form": "ca_contributions",
+      "dumpId": "field-OSIText24-13-126-127"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.voluntary_contributions.ped_cancer_fund_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.voluntary_contributions.ped_cancer_fund_amt",
+      "form": "ca_contributions",
+      "dumpId": "field-OSIText5-7-128-129"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.voluntary_contributions.parkinsons_fund_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.voluntary_contributions.parkinsons_fund_amt",
+      "form": "ca_contributions",
+      "dumpId": "field-OSIText1-9-130-131"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.credits.natural_heritage_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.credits.natural_heritage_amt",
+      "form": "ca_other_credits",
+      "dumpId": "field-OSIText102-317-377-378"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.credits.historic_rehabilitation_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.credits.historic_rehabilitation_amt",
+      "form": "ca_other_credits",
+      "dumpId": "field-OSIText111-305-395-396"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.credits.disabled_access_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.credits.disabled_access_amt",
+      "form": "ca_other_credits",
+      "dumpId": "field-OSIText63-80-98-99"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.credits.donated_agricultural_products_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.credits.donated_agricultural_products_amt",
+      "form": "ca_other_credits",
+      "dumpId": "field-OSIText61-56-74-75"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.credits.low_income_housing_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.credits.low_income_housing_amt",
+      "form": "ca_other_credits",
+      "dumpId": "field-OSIText6-37-50-51"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.credits.prison_inmate_labor_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.credits.prison_inmate_labor_amt",
+      "form": "ca_other_credits",
+      "dumpId": "field-OSIText25-313-387-388"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.credits.cannabis_equity_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.credits.cannabis_equity_amt",
+      "form": "ca_other_credits",
+      "dumpId": "field-OSIText124-297-371-372"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.credits.california_competes_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.credits.california_competes_amt",
+      "form": "ca_other_credits",
+      "dumpId": "field-OSIText97-862-908-909"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.credits.new_employment_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.credits.new_employment_amt",
+      "form": "ca_other_credits",
+      "dumpId": "field-OSIText115-110-289-290"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.credits.new_donated_fresh_fruits_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.credits.new_donated_fresh_fruits_amt",
+      "form": "ca_other_credits",
+      "dumpId": "field-OSIText67-319-379-380"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.credits.motion_picture_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.credits.motion_picture_amt",
+      "form": "ca_other_credits",
+      "dumpId": "field-OSIText105-307-385-386"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.credits.new_motion_picture_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.credits.new_motion_picture_amt",
+      "form": "ca_other_credits",
+      "dumpId": "field-OSIText13-311-381-382"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.credits.motion_picture_program_3_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.credits.motion_picture_program_3_amt",
+      "form": "ca_other_credits",
+      "dumpId": "field-OSIText76-295-389-390"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.credits.soundstage_filming_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.credits.soundstage_filming_amt",
+      "form": "ca_other_credits",
+      "dumpId": "field-OSIText121-303-393-394"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.credits.motion_picture_program_4_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.credits.motion_picture_program_4_amt",
+      "form": "ca_other_credits",
+      "dumpId": "field-OSIText21-309-391-392"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.credits.research_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.credits.research_amt",
+      "form": "ca_other_credits",
+      "dumpId": "field-OSIText26-776-792-793"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.credits.homeless_hiring_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.credits.homeless_hiring_amt",
+      "form": "ca_other_credits",
+      "dumpId": "field-OSIText122-301-375-376"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.credits.high_road_cannabis_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.credits.high_road_cannabis_amt",
+      "form": "ca_other_credits",
+      "dumpId": "field-OSIText118-299-373-374"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.credits.refundable_motion_picture_program_4_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.credits.refundable_motion_picture_program_4_amt",
+      "form": "ca_other_credits",
+      "dumpId": "field-OSIText12-405-423-424"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.college_access_credit.credit_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.college_access_credit.credit_amt",
+      "form": "ca_other_credits",
+      "dumpId": "field-OSIText110-804-844-845"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.college_access_credit.certificate_number",
+      "april": "primary.other_state_adjustments_or_info.state_ca.college_access_credit.certificate_number",
+      "form": "ca_other_credits",
+      "dumpId": "OSIEdit22-815"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.college_access_credit.carryover_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.college_access_credit.carryover_amt",
+      "form": "ca_other_credits",
+      "dumpId": "field-OSIText109-802-848-849"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.adoption_credit.qualifying_costs_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.adoption_credit.qualifying_costs_amt",
+      "form": "ca_credit_for_child_adoption",
+      "dumpId": "field-OSIText2-12-40-41"
+    },
+    {
+      "concept": "primary.residency_info.localities.state_ca.is_qualifying_for_renters_credit",
+      "april": "primary.residency_info.localities.state_ca.is_qualifying_for_renters_credit",
+      "form": "ca_other_credits",
+      "dumpId": "OSICheckBox82-13",
+      "transform": "checkboxToBool"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.is_homeowner_exemption_claimed",
+      "april": "primary.other_state_adjustments_or_info.state_ca.is_homeowner_exemption_claimed",
+      "form": "ca_other_credits",
+      "dumpId": "OSICheckBox1-27",
+      "transform": "checkboxToBool"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.prior_year_amt_credit.carryover_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.prior_year_amt_credit.carryover_amt",
+      "form": "ca_other_credits",
+      "dumpId": "field-OSIText33-674-750-751"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.prior_year_amt_credit.taxable_income_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.prior_year_amt_credit.taxable_income_amt",
+      "form": "ca_other_credits",
+      "dumpId": "field-OSIText34-672-752-753"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.prior_year_amt_credit.exclusion_items_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.prior_year_amt_credit.exclusion_items_amt",
+      "form": "ca_other_credits",
+      "dumpId": "field-OSIText35-670-754-755"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.prior_year_amt_credit.nol_deduction_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.prior_year_amt_credit.nol_deduction_amt",
+      "form": "ca_other_credits",
+      "dumpId": "field-OSIText38-664-760-761"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.prior_year_amt_credit.regular_tax_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.prior_year_amt_credit.regular_tax_amt",
+      "form": "ca_other_credits",
+      "dumpId": "field-OSIText36-668-756-757"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.prior_year_amt_credit.alternative_minimum_tax_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.prior_year_amt_credit.alternative_minimum_tax_amt",
+      "form": "ca_other_credits",
+      "dumpId": "field-OSIText37-666-758-759"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.prior_year_excess_business_loss_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ca.prior_year_excess_business_loss_amt",
+      "form": "ca_modifications",
+      "dumpId": "field-OSIText34-136-145-146"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ca.prior_year_amt_credit.is_ca_resident_prior_year",
+      "april": "primary.other_state_adjustments_or_info.state_ca.prior_year_amt_credit.is_ca_resident_prior_year",
+      "form": "ca_other_credits",
+      "dumpId": "OSICheckBox43-679",
+      "transform": "checkboxToBool"
+    },
+    {
+      "concept": "form_staging_data.retirement.f1099r_forms[*].input_form_addressing_info.issuer.address.city",
+      "april": "input_form_addressing_info.issuer.address.city",
+      "form": "f1099r",
+      "dumpId": "OSIEdit140-42",
+      "aprilList": "form_staging_data.retirement.f1099r_forms",
+      "repeat": "f1099r"
+    },
+    {
+      "concept": "form_staging_data.retirement.f1099r_forms[*].input_form_addressing_info.issuer.address.state",
+      "april": "input_form_addressing_info.issuer.address.state",
+      "form": "f1099r",
+      "dumpId": "OSIEdit138-44",
+      "aprilList": "form_staging_data.retirement.f1099r_forms",
+      "repeat": "f1099r",
+      "transform": "selectCode"
+    },
+    {
+      "concept": "form_staging_data.interest_income.f1099int_forms[*].input_form_addressing_info.issuer.address.address_line_1",
+      "april": "input_form_addressing_info.issuer.address.address_line_1",
+      "form": "f1099int",
+      "dumpId": "OSIEdit2-506",
+      "aprilList": "form_staging_data.interest_income.f1099int_forms",
+      "repeat": "f1099int"
+    },
+    {
+      "concept": "form_staging_data.interest_income.f1099int_forms[*].input_form_addressing_info.issuer.address.city",
+      "april": "input_form_addressing_info.issuer.address.city",
+      "form": "f1099int",
+      "dumpId": "OSIEdit66-534",
+      "aprilList": "form_staging_data.interest_income.f1099int_forms",
+      "repeat": "f1099int"
+    },
+    {
+      "concept": "form_staging_data.interest_income.f1099int_forms[*].input_form_addressing_info.issuer.address.state",
+      "april": "input_form_addressing_info.issuer.address.state",
+      "form": "f1099int",
+      "dumpId": "OSIEdit67-536",
+      "aprilList": "form_staging_data.interest_income.f1099int_forms",
+      "repeat": "f1099int",
+      "transform": "selectCode"
+    },
+    {
+      "concept": "form_staging_data.interest_income.f1099int_forms[*].input_form_addressing_info.issuer.address.zip_code",
+      "april": "input_form_addressing_info.issuer.address.zip_code",
+      "form": "f1099int",
+      "dumpId": "OSIEdit72-538",
+      "aprilList": "form_staging_data.interest_income.f1099int_forms",
+      "repeat": "f1099int"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ny.section_529_contribution_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ny.section_529_contribution_amt",
+      "form": "ny_modifications",
+      "dumpId": "field-OSIText9-527-777-778"
+    },
+    {
+      "concept": "primary.interest_income.localities.state_ny.build_america_bond_interest",
+      "april": "primary.interest_income.localities.state_ny.build_america_bond_interest",
+      "form": "ny_modifications",
+      "dumpId": "field-OSIText37-491-775-776"
+    },
+    {
+      "concept": "primary.interest_income.localities.state_ny.is_build_america_bond_interest",
+      "april": "primary.interest_income.localities.state_ny.is_build_america_bond_interest",
+      "form": "ny_modifications",
+      "dumpId": "field-OSIText37-491-775-776",
+      "transform": "positiveAmountToBool"
+    },
+    {
+      "concept": "primary.debt_cancellation_income.localities.state_ny.fed_student_loan_discharged_amt",
+      "april": "primary.debt_cancellation_income.localities.state_ny.fed_student_loan_discharged_amt",
+      "form": "ny_modifications",
+      "dumpId": "field-OSIText119-419-847-848"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ny.health_care_worker_bonuses_amount",
+      "april": "primary.other_state_adjustments_or_info.state_ny.health_care_worker_bonuses_amount",
+      "form": "ny_modifications",
+      "dumpId": "field-OSIText89-413-845-846"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ny.mctmt_prior_year",
+      "april": "primary.other_state_adjustments_or_info.state_ny.mctmt_prior_year",
+      "form": "ny_modifications",
+      "dumpId": "field-OSIText36-75-379-380"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ny.business_tax_amount",
+      "april": "primary.other_state_adjustments_or_info.state_ny.business_tax_amount",
+      "form": "ny_modifications",
+      "dumpId": "field-OSIText3-89-357-358"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_al.present_employer.name",
+      "april": "primary.other_state_adjustments_or_info.state_al.present_employer.name",
+      "form": "al_credits",
+      "dumpId": "OSIEdit4-216"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_al.mock.sch_oc.volunteer_first_resp_mileage_credit_amt",
+      "april": "primary.other_state_adjustments_or_info.state_al.mock.sch_oc.volunteer_first_resp_mileage_credit_amt",
+      "form": "al_credits",
+      "dumpId": "field-OSIText42-463-467-468"
+    },
+    {
+      "concept": "primary.charity.localities.state_co.other_charitable_donation.amount",
+      "april": "primary.charity.localities.state_co.other_charitable_donation.amount",
+      "form": "co_contributions",
+      "dumpId": "field-OSIText22-11-109-110"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ct.property_taxes.vehicle1.county",
+      "april": "primary.other_state_adjustments_or_info.state_ct.property_taxes.vehicle1.county",
+      "form": "ct_property_tax_credit",
+      "dumpId": "OSIEdit1-24"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ct.property_taxes.vehicle2.county",
+      "april": "primary.other_state_adjustments_or_info.state_ct.property_taxes.vehicle2.county",
+      "form": "ct_property_tax_credit",
+      "dumpId": "OSIEdit1-24"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ct.property_taxes.residence1.county",
+      "april": "primary.other_state_adjustments_or_info.state_ct.property_taxes.residence1.county",
+      "form": "ct_property_tax_credit",
+      "dumpId": "OSIEdit1-24"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_dc.poverty_loan_assistance_amt",
+      "april": "primary.other_state_adjustments_or_info.state_dc.poverty_loan_assistance_amt",
+      "form": "dc_modifications",
+      "dumpId": "field-OSICtrlE41-146-label"
+    },
+    {
+      "concept": "primary.basic_info.disability.localities.state_ga.disability_description",
+      "april": "primary.basic_info.disability.localities.state_ga.disability_description",
+      "form": "ga_modifications",
+      "dumpId": "OSIEdit6-168"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ga.ind_cr_credits.disabled_person_credit.qualified_features.light_switches",
+      "april": "primary.other_state_adjustments_or_info.state_ga.ind_cr_credits.disabled_person_credit.qualified_features.light_switches",
+      "form": "ga_additional_credits",
+      "dumpId": "field-OSIText28-62-106-107"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ga.ind_cr_credits.disabled_person_credit.qualified_features.interior_passage_doorway",
+      "april": "primary.other_state_adjustments_or_info.state_ga.ind_cr_credits.disabled_person_credit.qualified_features.interior_passage_doorway",
+      "form": "ga_additional_credits",
+      "dumpId": "field-OSIText26-66-102-103"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ga.ind_cr_credits.national_guard_credit.qualified_life_insurance_premiums",
+      "april": "primary.other_state_adjustments_or_info.state_ga.ind_cr_credits.national_guard_credit.qualified_life_insurance_premiums",
+      "form": "ga_additional_credits",
+      "dumpId": "field-OSIText13-194-203-204"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_il.fertility_fraud_settlement_amt",
+      "april": "primary.other_state_adjustments_or_info.state_il.fertility_fraud_settlement_amt",
+      "form": "il_modifications",
+      "dumpId": "field-OSIText42-79-289-290"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_in.is_elderly_qualified",
+      "april": "primary.other_state_adjustments_or_info.state_in.is_elderly_qualified",
+      "form": "in_credits",
+      "dumpId": "field-OSIText15-61-72-73",
+      "transform": "positiveAmountToBool"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ks.property_tax_credits.is_delinquent_property_tax",
+      "april": "primary.other_state_adjustments_or_info.state_ks.property_tax_credits.is_delinquent_property_tax",
+      "form": "ks_credits",
+      "dumpId": "OSICheckBox1-525",
+      "transform": "checkboxToBool"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ks.property_tax_credits.excluded_income.other_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ks.property_tax_credits.excluded_income.other_amt",
+      "form": "ks_credits",
+      "dumpId": "field-OSIText66-329-392-393"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ks.property_tax_credits.is_surviving_spouse_of_disabled_vet",
+      "april": "primary.other_state_adjustments_or_info.state_ks.property_tax_credits.is_surviving_spouse_of_disabled_vet",
+      "form": "ks_credits",
+      "dumpId": "OSICheckBox8-532",
+      "transform": "checkboxToBool"
+    },
+    {
+      "concept": "primary.residency_info.localities.state_me.property_tax_paid_amt",
+      "april": "primary.residency_info.localities.state_me.property_tax_paid_amt",
+      "form": "me_credits",
+      "dumpId": "field-OSIText29-300-392-393"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ma.circuit_breaker.is_multi_family_property",
+      "april": "primary.other_state_adjustments_or_info.state_ma.circuit_breaker.is_multi_family_property",
+      "form": "ma_credits",
+      "dumpId": "field-OSIText1-7-70-71",
+      "transform": "codeIsOne"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ma.circuit_breaker.total_rent_paid_amt",
+      "april": "primary.other_state_adjustments_or_info.state_ma.circuit_breaker.total_rent_paid_amt",
+      "form": "ma_credits",
+      "dumpId": "field-OSIText11-15-94-95"
+    },
+    {
+      "concept": "primary.retirement.localities.state_mi.is_retired_as_of_january_1_ten_years_prior",
+      "april": "primary.retirement.localities.state_mi.is_retired_as_of_january_1_ten_years_prior",
+      "form": "mi_modifications",
+      "dumpId": "OSICheckBox8-183",
+      "transform": "checkboxToBool"
+    },
+    {
+      "concept": "spouse.retirement.localities.state_mi.is_retired_as_of_january_1_ten_years_prior",
+      "april": "spouse.retirement.localities.state_mi.is_retired_as_of_january_1_ten_years_prior",
+      "form": "mi_modifications",
+      "dumpId": "OSICheckBox10-239",
+      "transform": "checkboxToBool"
+    },
+    {
+      "concept": "primary.residency_info.localities.state_mi.homestead_property_tax_credit.taxable_value_of_homestead",
+      "april": "primary.residency_info.localities.state_mi.homestead_property_tax_credit.taxable_value_of_homestead",
+      "form": "mi_homestead_credits_cr_cr_2",
+      "dumpId": "field-OSIText11-17-119-120"
+    },
+    {
+      "concept": "primary.residency_info.localities.state_mi.homestead_property_tax_credit.home_sold.taxable_value_amt",
+      "april": "primary.residency_info.localities.state_mi.homestead_property_tax_credit.home_sold.taxable_value_amt",
+      "form": "mi_homestead_credits_cr_cr_2",
+      "dumpId": "field-OSIText11-17-119-120"
+    },
+    {
+      "concept": "primary.affordable_care_act.localities.state_mi.medical_insurance_paid",
+      "april": "primary.affordable_care_act.localities.state_mi.medical_insurance_paid",
+      "form": "mi_household_income_adjustments",
+      "dumpId": "field-OSIText6-23-134-135"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_mn.student_loans_paid_amt",
+      "april": "primary.other_state_adjustments_or_info.state_mn.student_loans_paid_amt",
+      "form": "mn_other_credits",
+      "dumpId": "field-OSICtrlE29-413-label"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_mt.subtractions.msa_beginning_balance_amt",
+      "april": "primary.other_state_adjustments_or_info.state_mt.subtractions.msa_beginning_balance_amt",
+      "form": "mt_modifications",
+      "dumpId": "field-OSICtrlE8-49-label"
+    },
+    {
+      "concept": "primary.residency_info.localities.state_mt.property_tax.other_member_income_amt",
+      "april": "primary.residency_info.localities.state_mt.property_tax.other_member_income_amt",
+      "form": "mt_credits",
+      "dumpId": "field-OSIText69-288-395-396"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_mt.subtractions.msa_earnings_amt",
+      "april": "primary.other_state_adjustments_or_info.state_mt.subtractions.msa_earnings_amt",
+      "form": "mt_modifications",
+      "dumpId": "field-OSICtrlE2-31-label"
+    },
+    {
+      "concept": "primary.residency_info.localities.state_nj.rent_paid_amount",
+      "april": "primary.residency_info.localities.state_nj.rent_paid_amount",
+      "form": "nj_property_tax_deduction_credit",
+      "dumpId": "field-OSIText3-13-40-41"
+    },
+    {
+      "concept": "primary.affordable_care_act.localities.state_nj.unreimbursed_medical_expenses",
+      "april": "primary.affordable_care_act.localities.state_nj.unreimbursed_medical_expenses",
+      "form": "nj_modifications",
+      "dumpId": "field-OSIText8-73-80-81"
+    },
+    {
+      "concept": "primary.residency_info.localities.state_nm.rent_paid_amt",
+      "april": "primary.residency_info.localities.state_nm.rent_paid_amt",
+      "form": "nm_rebate_and_credit_schedule",
+      "dumpId": "field-OSIText16-73-104-105"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_nm.section_529_contribution_amt",
+      "april": "primary.other_state_adjustments_or_info.state_nm.section_529_contribution_amt",
+      "form": "nm_modifications",
+      "dumpId": "field-OSIText5-65-140-141"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_nm.mgi_capital_gains_amt",
+      "april": "primary.other_state_adjustments_or_info.state_nm.mgi_capital_gains_amt",
+      "form": "nm_rebate_and_credit_schedule",
+      "dumpId": "field-OSIText12-115-160-161"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_nm.nation_tribe_name_spouse",
+      "april": "primary.other_state_adjustments_or_info.state_nm.nation_tribe_name_spouse",
+      "form": "nm_modifications",
+      "dumpId": "OSIEdit7-100"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_or.prior_year_fed_tax_paid_in_current_tax_year",
+      "april": "primary.other_state_adjustments_or_info.state_or.prior_year_fed_tax_paid_in_current_tax_year",
+      "form": "or_modifications",
+      "dumpId": "field-OSIText3-71-157-158"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_or.kicker_credit.is_donate_kicker_credit",
+      "april": "primary.other_state_adjustments_or_info.state_or.kicker_credit.is_donate_kicker_credit",
+      "form": "or_credits",
+      "dumpId": "OSICheckBox1-236",
+      "transform": "checkboxToBool"
+    },
+    {
+      "concept": "primary.residency_info.localities.state_ri.property_tax.household_size_under_18",
+      "april": "primary.residency_info.localities.state_ri.property_tax.household_size_under_18",
+      "form": "ri_credits",
+      "dumpId": "field-OSIText14-162-175-176"
+    },
+    {
+      "concept": "primary.residency_info.localities.state_ri.property_tax.public_assistance_amt",
+      "april": "primary.residency_info.localities.state_ri.property_tax.public_assistance_amt",
+      "form": "ri_credits",
+      "dumpId": "field-OSIText20-275-357-358"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_ut.is_eligible_for_at_home_parent_credit",
+      "april": "primary.other_state_adjustments_or_info.state_ut.is_eligible_for_at_home_parent_credit",
+      "form": "ut_credits",
+      "dumpId": "field-OSIText39-57-135-136",
+      "transform": "positiveAmountToBool"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_wv.sctc_a.household_income_others_amt",
+      "april": "primary.other_state_adjustments_or_info.state_wv.sctc_a.household_income_others_amt",
+      "form": "wv_credits",
+      "dumpId": "field-OSIText51-358-388-389"
+    },
+    {
+      "concept": "primary.other_state_adjustments_or_info.state_wv.farm_to_food_credit_amt",
+      "april": "primary.other_state_adjustments_or_info.state_wv.farm_to_food_credit_amt",
+      "form": "wv_credits",
+      "dumpId": "field-OSIText12-43-198-199"
+    },
+    {
+      "concept": "primary.capital_gain_loss.localities.state_wi.prior_year_long_term_capital_loss_carryover_amt",
+      "april": "primary.capital_gain_loss.localities.state_wi.prior_year_long_term_capital_loss_carryover_amt",
+      "form": "wi_modifications",
+      "dumpId": "field-OSICtrlE52-604-label"
+    },
+    {
+      "concept": "primary.capital_gain_loss.localities.state_wi.prior_year_short_term_capital_loss_carryover_amt",
+      "april": "primary.capital_gain_loss.localities.state_wi.prior_year_short_term_capital_loss_carryover_amt",
+      "form": "wi_modifications",
+      "dumpId": "field-OSICtrlE49-601-label"
+    },
+    {
+      "concept": "primary.residency_info.localities.state_wi.property_credits.primary_residence_heat_rent_paid_amt",
+      "april": "primary.residency_info.localities.state_wi.property_credits.primary_residence_heat_rent_paid_amt",
+      "form": "wi_credits",
+      "dumpId": "field-OSIText6-15-31-32"
+    },
+    {
+      "concept": "investment_sale.f1099b_info.fit_withheld",
+      "april": "f1099b_info.fit_withheld",
+      "form": "sch_d",
+      "dumpId": "field-OSIText164-324-593-594",
+      "repeat": "investment_sale",
+      "aprilList": "form_staging_data.capital_gain_loss.capital_gain_loss_items.investment_gain_loss"
+    },
+    {
+      "concept": "gap.f1099div.foreign_source_income_amount",
+      "april": "foreign_source_income_amount",
+      "form": "f1099div",
+      "dumpId": "field-OSIText14-502-561-562",
+      "transform": "amountNotPercent",
+      "repeat": "f1099div",
+      "aprilList": "form_staging_data.dividend_income.f1099div_forms"
+    },
+    {
+      "concept": "gap.f1099int.foreign_source_income_amount",
+      "april": "foreign_source_income_amount",
+      "form": "f1099int",
+      "dumpId": "field-OSIText26-417-470-471",
+      "transform": "amountNotPercent",
+      "repeat": "f1099int",
+      "aprilList": "form_staging_data.interest_income.f1099int_forms"
+    },
+    {
+      "concept": "primary.basic_info.drivers_license_or_state_id.id_type",
+      "april": "primary.basic_info.drivers_license_or_state_id.id_type",
+      "form": "client",
+      "dumpId": "US-201-71-279",
+      "valueMap": {
+        "3": "DRIVERS_LICENSE",
+        "4": "STATE_ID"
+      }
+    },
+    {
+      "concept": "primary.basic_info.drivers_license_or_state_id.drivers_license_sharing_status",
+      "april": "primary.basic_info.drivers_license_or_state_id.drivers_license_sharing_status",
+      "form": "client",
+      "dumpId": "US-201-71-279",
+      "valueMap": {
+        "1": "yes_wont_provide_details",
+        "2": "no",
+        "3": "yes",
+        "4": "yes"
+      }
+    },
+    {
+      "concept": "primary.basic_info.drivers_license_or_state_id.state",
+      "april": "primary.basic_info.drivers_license_or_state_id.state",
+      "form": "client",
+      "dumpId": "US-201-73-280",
+      "transform": "selectCode"
+    },
+    {
+      "concept": "primary.basic_info.drivers_license_or_state_id.issue_date",
+      "april": "primary.basic_info.drivers_license_or_state_id.issue_date",
+      "form": "client",
+      "dumpId": "US-201-74-input"
+    },
+    {
+      "concept": "primary.basic_info.drivers_license_or_state_id.expiration_date",
+      "april": "primary.basic_info.drivers_license_or_state_id.expiration_date",
+      "form": "client",
+      "dumpId": "US-201-75-input"
+    },
+    {
+      "concept": "spouse.basic_info.drivers_license_or_state_id.id_type",
+      "april": "spouse.basic_info.drivers_license_or_state_id.id_type",
+      "form": "client",
+      "dumpId": "US-201-81-281",
+      "valueMap": {
+        "3": "DRIVERS_LICENSE",
+        "4": "STATE_ID"
+      }
+    },
+    {
+      "concept": "spouse.basic_info.drivers_license_or_state_id.drivers_license_sharing_status",
+      "april": "spouse.basic_info.drivers_license_or_state_id.drivers_license_sharing_status",
+      "form": "client",
+      "dumpId": "US-201-81-281",
+      "valueMap": {
+        "1": "yes_wont_provide_details",
+        "2": "no",
+        "3": "yes",
+        "4": "yes"
+      }
+    },
+    {
+      "concept": "spouse.basic_info.drivers_license_or_state_id.state",
+      "april": "spouse.basic_info.drivers_license_or_state_id.state",
+      "form": "client",
+      "dumpId": "US-201-83-282",
+      "transform": "selectCode"
+    },
+    {
+      "concept": "spouse.basic_info.drivers_license_or_state_id.issue_date",
+      "april": "spouse.basic_info.drivers_license_or_state_id.issue_date",
+      "form": "client",
+      "dumpId": "US-201-84-input"
+    },
+    {
+      "concept": "spouse.basic_info.drivers_license_or_state_id.expiration_date",
+      "april": "spouse.basic_info.drivers_license_or_state_id.expiration_date",
+      "form": "client",
+      "dumpId": "US-201-85-input"
+    },
+    {
+      "concept": "primary.other_income.digital_assets_ordinary_income_amt",
+      "april": "primary.other_income.digital_assets_ordinary_income_amt",
+      "form": "ss_misc",
+      "dumpId": "field-OSICtrlE63-249-label"
+    },
+    {
+      "concept": "primary.basic_info.pin.prior_year_agi.federal.prior_year_agi",
+      "april": "primary.basic_info.pin.prior_year_agi.federal.prior_year_agi",
+      "form": "prior_year",
+      "dumpId": "field-OSICtrlE27-200-label"
+    },
+    {
+      "concept": "primary.retirement.plan_contributions.year_end_trad_ira_amt",
+      "april": "primary.retirement.plan_contributions.year_end_trad_ira_amt",
+      "form": "f5329",
+      "dumpId": "field-OSICtrlE15-52-label"
+    },
+    {
+      "concept": "spouse.retirement.plan_contributions.year_end_trad_ira_amt",
+      "april": "spouse.retirement.plan_contributions.year_end_trad_ira_amt",
+      "form": "f5329",
+      "dumpId": "field-OSICtrlE16-55-label"
+    },
+    {
+      "concept": "primary.retirement.plan_contributions.year_end_roth_ira_amt",
+      "april": "primary.retirement.plan_contributions.year_end_roth_ira_amt",
+      "form": "f5329",
+      "dumpId": "field-OSICtrlE47-115-label"
+    },
+    {
+      "concept": "spouse.retirement.plan_contributions.year_end_roth_ira_amt",
+      "april": "spouse.retirement.plan_contributions.year_end_roth_ira_amt",
+      "form": "f5329",
+      "dumpId": "field-OSICtrlE48-118-label"
+    },
+    {
+      "concept": "primary.retirement.plan_contributions.trad_excess_withdrawn_amt",
+      "april": "primary.retirement.plan_contributions.trad_excess_withdrawn_amt",
+      "form": "f5329",
+      "dumpId": "field-OSICtrlE11-40-label"
+    },
+    {
+      "concept": "spouse.retirement.plan_contributions.trad_excess_withdrawn_amt",
+      "april": "spouse.retirement.plan_contributions.trad_excess_withdrawn_amt",
+      "form": "f5329",
+      "dumpId": "field-OSICtrlE12-43-label"
+    },
+    {
+      "concept": "primary.basic_info.person_claimed_as_dependent_check.is_possible_to_be_claimed_as_dependent_of_another",
+      "april": "primary.basic_info.person_claimed_as_dependent_check.is_possible_to_be_claimed_as_dependent_of_another",
+      "form": "client",
+      "dumpId": "US-201-25-272",
+      "valueMap": {
+        "1": false,
+        "2": true,
+        "3": true
+      }
+    },
+    {
+      "concept": "spouse.basic_info.person_claimed_as_dependent_check.is_possible_to_be_claimed_as_dependent_of_another",
+      "april": "spouse.basic_info.person_claimed_as_dependent_check.is_possible_to_be_claimed_as_dependent_of_another",
+      "form": "client",
+      "dumpId": "US-201-36-273",
+      "valueMap": {
+        "1": false,
+        "2": true,
+        "3": true
+      }
+    }
+  ]
+}

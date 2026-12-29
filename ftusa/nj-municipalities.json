@@ -1,0 +1,3389 @@
+{
+  "_comment": "NJ GIT 4-digit county/municipality codes (NJ-1040). First two digits are the county.",
+  "codes": {
+    "0101": {
+      "county": "ATLANTIC",
+      "municipality": "Absecon City",
+      "aprilCounty": "STATE_NJ_ATLANTIC",
+      "aprilMunicipality": "STATE_NJ_ATLANTIC_COUNTY_ABSECON_CITY"
+    },
+    "0102": {
+      "county": "ATLANTIC",
+      "municipality": "Atlantic City",
+      "aprilCounty": "STATE_NJ_ATLANTIC",
+      "aprilMunicipality": "STATE_NJ_ATLANTIC_COUNTY_ATLANTIC_CITY"
+    },
+    "0103": {
+      "county": "ATLANTIC",
+      "municipality": "Brigantine City",
+      "aprilCounty": "STATE_NJ_ATLANTIC",
+      "aprilMunicipality": "STATE_NJ_ATLANTIC_COUNTY_BRIGANTINE_CITY"
+    },
+    "0104": {
+      "county": "ATLANTIC",
+      "municipality": "Buena Borough",
+      "aprilCounty": "STATE_NJ_ATLANTIC",
+      "aprilMunicipality": "STATE_NJ_ATLANTIC_COUNTY_BUENA_BOROUGH"
+    },
+    "0105": {
+      "county": "ATLANTIC",
+      "municipality": "Buena Vista Township",
+      "aprilCounty": "STATE_NJ_ATLANTIC",
+      "aprilMunicipality": "STATE_NJ_ATLANTIC_COUNTY_BUENA_VISTA_TOWNSHIP"
+    },
+    "0106": {
+      "county": "ATLANTIC",
+      "municipality": "Corbin City",
+      "aprilCounty": "STATE_NJ_ATLANTIC",
+      "aprilMunicipality": "STATE_NJ_ATLANTIC_COUNTY_CORBIN_CITY"
+    },
+    "0107": {
+      "county": "ATLANTIC",
+      "municipality": "Egg Harbor City",
+      "aprilCounty": "STATE_NJ_ATLANTIC",
+      "aprilMunicipality": "STATE_NJ_ATLANTIC_COUNTY_EGG_HARBOR_CITY"
+    },
+    "0108": {
+      "county": "ATLANTIC",
+      "municipality": "Egg Harbor Township",
+      "aprilCounty": "STATE_NJ_ATLANTIC",
+      "aprilMunicipality": "STATE_NJ_ATLANTIC_COUNTY_EGG_HARBOR_TOWNSHIP"
+    },
+    "0109": {
+      "county": "ATLANTIC",
+      "municipality": "Estell Manor City",
+      "aprilCounty": "STATE_NJ_ATLANTIC",
+      "aprilMunicipality": "STATE_NJ_ATLANTIC_COUNTY_ESTELL_MANOR_CITY"
+    },
+    "0110": {
+      "county": "ATLANTIC",
+      "municipality": "Folsom Borough",
+      "aprilCounty": "STATE_NJ_ATLANTIC",
+      "aprilMunicipality": "STATE_NJ_ATLANTIC_COUNTY_FOLSOM_BOROUGH"
+    },
+    "0111": {
+      "county": "ATLANTIC",
+      "municipality": "Galloway Township",
+      "aprilCounty": "STATE_NJ_ATLANTIC",
+      "aprilMunicipality": "STATE_NJ_ATLANTIC_COUNTY_GALLOWAY_TOWNSHIP"
+    },
+    "0112": {
+      "county": "ATLANTIC",
+      "municipality": "Hamilton Township",
+      "aprilCounty": "STATE_NJ_ATLANTIC",
+      "aprilMunicipality": "STATE_NJ_ATLANTIC_COUNTY_HAMILTON_TOWNSHIP"
+    },
+    "0113": {
+      "county": "ATLANTIC",
+      "municipality": "Hammonton Town",
+      "aprilCounty": "STATE_NJ_ATLANTIC",
+      "aprilMunicipality": "STATE_NJ_ATLANTIC_COUNTY_HAMMONTON_TOWN"
+    },
+    "0114": {
+      "county": "ATLANTIC",
+      "municipality": "Linwood City",
+      "aprilCounty": "STATE_NJ_ATLANTIC",
+      "aprilMunicipality": "STATE_NJ_ATLANTIC_COUNTY_LINWOOD_CITY"
+    },
+    "0115": {
+      "county": "ATLANTIC",
+      "municipality": "Longport Borough",
+      "aprilCounty": "STATE_NJ_ATLANTIC",
+      "aprilMunicipality": "STATE_NJ_ATLANTIC_COUNTY_LONGPORT_BOROUGH"
+    },
+    "0116": {
+      "county": "ATLANTIC",
+      "municipality": "Margate City",
+      "aprilCounty": "STATE_NJ_ATLANTIC",
+      "aprilMunicipality": "STATE_NJ_ATLANTIC_COUNTY_MARGATE_CITY"
+    },
+    "0117": {
+      "county": "ATLANTIC",
+      "municipality": "Mullica Township",
+      "aprilCounty": "STATE_NJ_ATLANTIC",
+      "aprilMunicipality": "STATE_NJ_ATLANTIC_COUNTY_MULLICA_TOWNSHIP"
+    },
+    "0118": {
+      "county": "ATLANTIC",
+      "municipality": "Northfield City",
+      "aprilCounty": "STATE_NJ_ATLANTIC",
+      "aprilMunicipality": "STATE_NJ_ATLANTIC_COUNTY_NORTHFIELD_CITY"
+    },
+    "0119": {
+      "county": "ATLANTIC",
+      "municipality": "Pleasantville City",
+      "aprilCounty": "STATE_NJ_ATLANTIC",
+      "aprilMunicipality": "STATE_NJ_ATLANTIC_COUNTY_PLEASANTVILLE_CITY"
+    },
+    "0120": {
+      "county": "ATLANTIC",
+      "municipality": "Port Republic City",
+      "aprilCounty": "STATE_NJ_ATLANTIC",
+      "aprilMunicipality": "STATE_NJ_ATLANTIC_COUNTY_PORT_REPUBLIC_CITY"
+    },
+    "0121": {
+      "county": "ATLANTIC",
+      "municipality": "Somers Point City",
+      "aprilCounty": "STATE_NJ_ATLANTIC",
+      "aprilMunicipality": "STATE_NJ_ATLANTIC_COUNTY_SOMERS_POINT_CITY"
+    },
+    "0122": {
+      "county": "ATLANTIC",
+      "municipality": "Ventnor City",
+      "aprilCounty": "STATE_NJ_ATLANTIC",
+      "aprilMunicipality": "STATE_NJ_ATLANTIC_COUNTY_VENTNOR_CITY"
+    },
+    "0123": {
+      "county": "ATLANTIC",
+      "municipality": "Weymouth Township",
+      "aprilCounty": "STATE_NJ_ATLANTIC",
+      "aprilMunicipality": "STATE_NJ_ATLANTIC_COUNTY_WEYMOUTH_TOWNSHIP"
+    },
+    "0201": {
+      "county": "BERGEN",
+      "municipality": "Allendale Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_ALLENDALE_BOROUGH"
+    },
+    "0202": {
+      "county": "BERGEN",
+      "municipality": "Alpine Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_ALPINE_BOROUGH"
+    },
+    "0203": {
+      "county": "BERGEN",
+      "municipality": "Bergenfield Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_BERGENFIELD_BOROUGH"
+    },
+    "0204": {
+      "county": "BERGEN",
+      "municipality": "Bogota Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_BOGOTA_BOROUGH"
+    },
+    "0205": {
+      "county": "BERGEN",
+      "municipality": "Carlstadt Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_CARLSTADT_BOROUGH"
+    },
+    "0206": {
+      "county": "BERGEN",
+      "municipality": "Cliffside Park Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_CLIFFSIDE_PARK_BOROUGH"
+    },
+    "0207": {
+      "county": "BERGEN",
+      "municipality": "Closter Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_CLOSTER_BOROUGH"
+    },
+    "0208": {
+      "county": "BERGEN",
+      "municipality": "Cresskill Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_CRESSKILL_BOROUGH"
+    },
+    "0209": {
+      "county": "BERGEN",
+      "municipality": "Demarest Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_DEMAREST_BOROUGH"
+    },
+    "0210": {
+      "county": "BERGEN",
+      "municipality": "Dumont Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_DUMONT_BOROUGH"
+    },
+    "0211": {
+      "county": "BERGEN",
+      "municipality": "Elmwood Park Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_ELMWOOD_PARK_BOROUGH"
+    },
+    "0212": {
+      "county": "BERGEN",
+      "municipality": "E Rutherford Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_E_RUTHERFORD_BOROUGH"
+    },
+    "0213": {
+      "county": "BERGEN",
+      "municipality": "Edgewater Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_EDGEWATER_BOROUGH"
+    },
+    "0214": {
+      "county": "BERGEN",
+      "municipality": "Emerson Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_EMERSON_BOROUGH"
+    },
+    "0215": {
+      "county": "BERGEN",
+      "municipality": "Englewood City",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_ENGLEWOOD_CITY"
+    },
+    "0216": {
+      "county": "BERGEN",
+      "municipality": "Englewood Cliffs Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_ENGLEWOOD_CLIFFS_BOROUGH"
+    },
+    "0217": {
+      "county": "BERGEN",
+      "municipality": "Fairlawn Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_FAIRLAWN_BOROUGH"
+    },
+    "0218": {
+      "county": "BERGEN",
+      "municipality": "Fairview Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_FAIRVIEW_BOROUGH"
+    },
+    "0219": {
+      "county": "BERGEN",
+      "municipality": "Fort Lee Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_FORT_LEE_BOROUGH"
+    },
+    "0220": {
+      "county": "BERGEN",
+      "municipality": "Franklin Lakes Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_FRANKLIN_LAKES_BOROUGH"
+    },
+    "0221": {
+      "county": "BERGEN",
+      "municipality": "Garfield City",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_GARFIELD_CITY"
+    },
+    "0222": {
+      "county": "BERGEN",
+      "municipality": "Glen Rock Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_GLEN_ROCK_BOROUGH"
+    },
+    "0223": {
+      "county": "BERGEN",
+      "municipality": "Hackensack City",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_HACKENSACK_CITY"
+    },
+    "0224": {
+      "county": "BERGEN",
+      "municipality": "Harrington Park Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_HARRINGTON_PARK_BOROUGH"
+    },
+    "0225": {
+      "county": "BERGEN",
+      "municipality": "Hasbrouck Hghts Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_HASBROUCK_HGHTS_BOROUGH"
+    },
+    "0226": {
+      "county": "BERGEN",
+      "municipality": "Haworth Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_HAWORTH_BOROUGH"
+    },
+    "0227": {
+      "county": "BERGEN",
+      "municipality": "Hillsdale Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_HILLSDALE_BOROUGH"
+    },
+    "0228": {
+      "county": "BERGEN",
+      "municipality": "Hohokus Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_HOHOKUS_BOROUGH"
+    },
+    "0229": {
+      "county": "BERGEN",
+      "municipality": "Leonia Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_LEONIA_BOROUGH"
+    },
+    "0230": {
+      "county": "BERGEN",
+      "municipality": "Little Ferry Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_LITTLE_FERRY_BOROUGH"
+    },
+    "0231": {
+      "county": "BERGEN",
+      "municipality": "Lodi Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_LODI_BOROUGH"
+    },
+    "0232": {
+      "county": "BERGEN",
+      "municipality": "Lyndhurst Township",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_LYNDHURST_TOWNSHIP"
+    },
+    "0233": {
+      "county": "BERGEN",
+      "municipality": "Mahwah Township",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_MAHWAH_TOWNSHIP"
+    },
+    "0234": {
+      "county": "BERGEN",
+      "municipality": "Maywood Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_MAYWOOD_BOROUGH"
+    },
+    "0235": {
+      "county": "BERGEN",
+      "municipality": "Midland Park Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_MIDLAND_PARK_BOROUGH"
+    },
+    "0236": {
+      "county": "BERGEN",
+      "municipality": "Montvale Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_MONTVALE_BOROUGH"
+    },
+    "0237": {
+      "county": "BERGEN",
+      "municipality": "Moonachie Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_MOONACHIE_BOROUGH"
+    },
+    "0238": {
+      "county": "BERGEN",
+      "municipality": "New Milford Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_NEW_MILFORD_BOROUGH"
+    },
+    "0239": {
+      "county": "BERGEN",
+      "municipality": "North Arlington Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_NORTH_ARLINGTON_BOROUGH"
+    },
+    "0240": {
+      "county": "BERGEN",
+      "municipality": "Northvale Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_NORTHVALE_BOROUGH"
+    },
+    "0241": {
+      "county": "BERGEN",
+      "municipality": "Norwood Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_NORWOOD_BOROUGH"
+    },
+    "0242": {
+      "county": "BERGEN",
+      "municipality": "Oakland Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_OAKLAND_BOROUGH"
+    },
+    "0243": {
+      "county": "BERGEN",
+      "municipality": "Old Tappan Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_OLD_TAPPAN_BOROUGH"
+    },
+    "0244": {
+      "county": "BERGEN",
+      "municipality": "Oradell Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_ORADELL_BOROUGH"
+    },
+    "0245": {
+      "county": "BERGEN",
+      "municipality": "Palisades Park Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_PALISADES_PARK_BOROUGH"
+    },
+    "0246": {
+      "county": "BERGEN",
+      "municipality": "Paramus Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_PARAMUS_BOROUGH"
+    },
+    "0247": {
+      "county": "BERGEN",
+      "municipality": "Park Ridge Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_PARK_RIDGE_BOROUGH"
+    },
+    "0248": {
+      "county": "BERGEN",
+      "municipality": "Ramsey Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_RAMSEY_BOROUGH"
+    },
+    "0249": {
+      "county": "BERGEN",
+      "municipality": "Ridgefield Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_RIDGEFIELD_BOROUGH"
+    },
+    "0250": {
+      "county": "BERGEN",
+      "municipality": "Ridgefield Park Village",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_RIDGEFIELD_PARK_VILLAGE"
+    },
+    "0251": {
+      "county": "BERGEN",
+      "municipality": "Ridgewood Village",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_RIDGEWOOD_VILLAGE"
+    },
+    "0252": {
+      "county": "BERGEN",
+      "municipality": "Riveredge Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_RIVEREDGE_BOROUGH"
+    },
+    "0253": {
+      "county": "BERGEN",
+      "municipality": "Rivervale Township",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_RIVERVALE_TOWNSHIP"
+    },
+    "0254": {
+      "county": "BERGEN",
+      "municipality": "Rochelle Park Township",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_ROCHELLE_PARK_TOWNSHIP"
+    },
+    "0255": {
+      "county": "BERGEN",
+      "municipality": "Rockleigh Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_ROCKLEIGH_BOROUGH"
+    },
+    "0256": {
+      "county": "BERGEN",
+      "municipality": "Rutherford Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_RUTHERFORD_BOROUGH"
+    },
+    "0257": {
+      "county": "BERGEN",
+      "municipality": "Saddle Brook Township",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_SADDLE_BROOK_TOWNSHIP"
+    },
+    "0258": {
+      "county": "BERGEN",
+      "municipality": "Saddle River Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_SADDLE_RIVER_BOROUGH"
+    },
+    "0259": {
+      "county": "BERGEN",
+      "municipality": "So Hackensack Township",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_SO_HACKENSACK_TOWNSHIP"
+    },
+    "0260": {
+      "county": "BERGEN",
+      "municipality": "Teaneck Township",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_TEANECK_TOWNSHIP"
+    },
+    "0261": {
+      "county": "BERGEN",
+      "municipality": "Tenafly Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_TENAFLY_BOROUGH"
+    },
+    "0262": {
+      "county": "BERGEN",
+      "municipality": "Teterboro Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_TETERBORO_BOROUGH"
+    },
+    "0263": {
+      "county": "BERGEN",
+      "municipality": "Upper Saddle Riv Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_UPPER_SADDLE_RIV_BOROUGH"
+    },
+    "0264": {
+      "county": "BERGEN",
+      "municipality": "Waldwick Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_WALDWICK_BOROUGH"
+    },
+    "0265": {
+      "county": "BERGEN",
+      "municipality": "Wallington Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_WALLINGTON_BOROUGH"
+    },
+    "0266": {
+      "county": "BERGEN",
+      "municipality": "Washington Township",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_WASHINGTON_TOWNSHIP"
+    },
+    "0267": {
+      "county": "BERGEN",
+      "municipality": "Westwood Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_WESTWOOD_BOROUGH"
+    },
+    "0268": {
+      "county": "BERGEN",
+      "municipality": "Woodcliff Lake Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_WOODCLIFF_LAKE_BOROUGH"
+    },
+    "0269": {
+      "county": "BERGEN",
+      "municipality": "Wood Ridge Borough",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_WOOD_RIDGE_BOROUGH"
+    },
+    "0270": {
+      "county": "BERGEN",
+      "municipality": "Wyckoff Township",
+      "aprilCounty": "STATE_NJ_BERGEN",
+      "aprilMunicipality": "STATE_NJ_BERGEN_COUNTY_WYCKOFF_TOWNSHIP"
+    },
+    "0301": {
+      "county": "BURLINGTON",
+      "municipality": "Bass River Township",
+      "aprilCounty": "STATE_NJ_BURLINGTON",
+      "aprilMunicipality": "STATE_NJ_BURLINGTON_COUNTY_BASS_RIVER_TOWNSHIP"
+    },
+    "0302": {
+      "county": "BURLINGTON",
+      "municipality": "Beverly City",
+      "aprilCounty": "STATE_NJ_BURLINGTON",
+      "aprilMunicipality": "STATE_NJ_BURLINGTON_COUNTY_BEVERLY_CITY"
+    },
+    "0303": {
+      "county": "BURLINGTON",
+      "municipality": "Bordentown City",
+      "aprilCounty": "STATE_NJ_BURLINGTON",
+      "aprilMunicipality": "STATE_NJ_BURLINGTON_COUNTY_BORDENTOWN_CITY"
+    },
+    "0304": {
+      "county": "BURLINGTON",
+      "municipality": "Bordentown Township",
+      "aprilCounty": "STATE_NJ_BURLINGTON",
+      "aprilMunicipality": "STATE_NJ_BURLINGTON_COUNTY_BORDENTOWN_TOWNSHIP"
+    },
+    "0305": {
+      "county": "BURLINGTON",
+      "municipality": "Burlington City",
+      "aprilCounty": "STATE_NJ_BURLINGTON",
+      "aprilMunicipality": "STATE_NJ_BURLINGTON_COUNTY_BURLINGTON_CITY"
+    },
+    "0306": {
+      "county": "BURLINGTON",
+      "municipality": "Burlington Township",
+      "aprilCounty": "STATE_NJ_BURLINGTON",
+      "aprilMunicipality": "STATE_NJ_BURLINGTON_COUNTY_BURLINGTON_TOWNSHIP"
+    },
+    "0307": {
+      "county": "BURLINGTON",
+      "municipality": "Chesterfield Township",
+      "aprilCounty": "STATE_NJ_BURLINGTON",
+      "aprilMunicipality": "STATE_NJ_BURLINGTON_COUNTY_CHESTERFIELD_TOWNSHIP"
+    },
+    "0308": {
+      "county": "BURLINGTON",
+      "municipality": "Cinnaminson Township",
+      "aprilCounty": "STATE_NJ_BURLINGTON",
+      "aprilMunicipality": "STATE_NJ_BURLINGTON_COUNTY_CINNAMINSON_TOWNSHIP"
+    },
+    "0309": {
+      "county": "BURLINGTON",
+      "municipality": "Delanco Township",
+      "aprilCounty": "STATE_NJ_BURLINGTON",
+      "aprilMunicipality": "STATE_NJ_BURLINGTON_COUNTY_DELANCO_TOWNSHIP"
+    },
+    "0310": {
+      "county": "BURLINGTON",
+      "municipality": "Delran Township",
+      "aprilCounty": "STATE_NJ_BURLINGTON",
+      "aprilMunicipality": "STATE_NJ_BURLINGTON_COUNTY_DELRAN_TOWNSHIP"
+    },
+    "0311": {
+      "county": "BURLINGTON",
+      "municipality": "Eastampton Township",
+      "aprilCounty": "STATE_NJ_BURLINGTON",
+      "aprilMunicipality": "STATE_NJ_BURLINGTON_COUNTY_EASTAMPTON_TOWNSHIP"
+    },
+    "0312": {
+      "county": "BURLINGTON",
+      "municipality": "Edgewater Park Township",
+      "aprilCounty": "STATE_NJ_BURLINGTON",
+      "aprilMunicipality": "STATE_NJ_BURLINGTON_COUNTY_EDGEWATER_PARK_TOWNSHIP"
+    },
+    "0313": {
+      "county": "BURLINGTON",
+      "municipality": "Evesham Township",
+      "aprilCounty": "STATE_NJ_BURLINGTON",
+      "aprilMunicipality": "STATE_NJ_BURLINGTON_COUNTY_EVESHAM_TOWNSHIP"
+    },
+    "0314": {
+      "county": "BURLINGTON",
+      "municipality": "Fieldsboro Borough",
+      "aprilCounty": "STATE_NJ_BURLINGTON",
+      "aprilMunicipality": "STATE_NJ_BURLINGTON_COUNTY_FIELDSBORO_BOROUGH"
+    },
+    "0315": {
+      "county": "BURLINGTON",
+      "municipality": "Florence Township",
+      "aprilCounty": "STATE_NJ_BURLINGTON",
+      "aprilMunicipality": "STATE_NJ_BURLINGTON_COUNTY_FLORENCE_TOWNSHIP"
+    },
+    "0316": {
+      "county": "BURLINGTON",
+      "municipality": "Hainesport Township",
+      "aprilCounty": "STATE_NJ_BURLINGTON",
+      "aprilMunicipality": "STATE_NJ_BURLINGTON_COUNTY_HAINESPORT_TOWNSHIP"
+    },
+    "0317": {
+      "county": "BURLINGTON",
+      "municipality": "Lumberton Township",
+      "aprilCounty": "STATE_NJ_BURLINGTON",
+      "aprilMunicipality": "STATE_NJ_BURLINGTON_COUNTY_LUMBERTON_TOWNSHIP"
+    },
+    "0318": {
+      "county": "BURLINGTON",
+      "municipality": "Mansfield Township",
+      "aprilCounty": "STATE_NJ_BURLINGTON",
+      "aprilMunicipality": "STATE_NJ_BURLINGTON_COUNTY_MANSFIELD_TOWNSHIP"
+    },
+    "0319": {
+      "county": "BURLINGTON",
+      "municipality": "Maple Shade Township",
+      "aprilCounty": "STATE_NJ_BURLINGTON",
+      "aprilMunicipality": "STATE_NJ_BURLINGTON_COUNTY_MAPLE_SHADE_TOWNSHIP"
+    },
+    "0320": {
+      "county": "BURLINGTON",
+      "municipality": "Medford Township",
+      "aprilCounty": "STATE_NJ_BURLINGTON",
+      "aprilMunicipality": "STATE_NJ_BURLINGTON_COUNTY_MEDFORD_TOWNSHIP"
+    },
+    "0321": {
+      "county": "BURLINGTON",
+      "municipality": "Medford Lakes Borough",
+      "aprilCounty": "STATE_NJ_BURLINGTON",
+      "aprilMunicipality": "STATE_NJ_BURLINGTON_COUNTY_MEDFORD_LAKES_BOROUGH"
+    },
+    "0322": {
+      "county": "BURLINGTON",
+      "municipality": "Moorestown Township",
+      "aprilCounty": "STATE_NJ_BURLINGTON",
+      "aprilMunicipality": "STATE_NJ_BURLINGTON_COUNTY_MOORESTOWN_TOWNSHIP"
+    },
+    "0323": {
+      "county": "BURLINGTON",
+      "municipality": "Mt Holly Township",
+      "aprilCounty": "STATE_NJ_BURLINGTON",
+      "aprilMunicipality": "STATE_NJ_BURLINGTON_COUNTY_MT_HOLLY_TOWNSHIP"
+    },
+    "0324": {
+      "county": "BURLINGTON",
+      "municipality": "Mt Laurel Township",
+      "aprilCounty": "STATE_NJ_BURLINGTON",
+      "aprilMunicipality": "STATE_NJ_BURLINGTON_COUNTY_MT_LAUREL_TOWNSHIP"
+    },
+    "0325": {
+      "county": "BURLINGTON",
+      "municipality": "New Hanover Township",
+      "aprilCounty": "STATE_NJ_BURLINGTON",
+      "aprilMunicipality": "STATE_NJ_BURLINGTON_COUNTY_NEW_HANOVER_TOWNSHIP"
+    },
+    "0326": {
+      "county": "BURLINGTON",
+      "municipality": "No Hanover Township",
+      "aprilCounty": "STATE_NJ_BURLINGTON",
+      "aprilMunicipality": "STATE_NJ_BURLINGTON_COUNTY_NO_HANOVER_TOWNSHIP"
+    },
+    "0327": {
+      "county": "BURLINGTON",
+      "municipality": "Palmyra Borough",
+      "aprilCounty": "STATE_NJ_BURLINGTON",
+      "aprilMunicipality": "STATE_NJ_BURLINGTON_COUNTY_PALMYRA_BOROUGH"
+    },
+    "0328": {
+      "county": "BURLINGTON",
+      "municipality": "Pemberton Borough",
+      "aprilCounty": "STATE_NJ_BURLINGTON",
+      "aprilMunicipality": "STATE_NJ_BURLINGTON_COUNTY_PEMBERTON_BOROUGH"
+    },
+    "0329": {
+      "county": "BURLINGTON",
+      "municipality": "Pemberton Township",
+      "aprilCounty": "STATE_NJ_BURLINGTON",
+      "aprilMunicipality": "STATE_NJ_BURLINGTON_COUNTY_PEMBERTON_TOWNSHIP"
+    },
+    "0330": {
+      "county": "BURLINGTON",
+      "municipality": "Riverside Township",
+      "aprilCounty": "STATE_NJ_BURLINGTON",
+      "aprilMunicipality": "STATE_NJ_BURLINGTON_COUNTY_RIVERSIDE_TOWNSHIP"
+    },
+    "0331": {
+      "county": "BURLINGTON",
+      "municipality": "Riverton Borough",
+      "aprilCounty": "STATE_NJ_BURLINGTON",
+      "aprilMunicipality": "STATE_NJ_BURLINGTON_COUNTY_RIVERTON_BOROUGH"
+    },
+    "0332": {
+      "county": "BURLINGTON",
+      "municipality": "Shamong Township",
+      "aprilCounty": "STATE_NJ_BURLINGTON",
+      "aprilMunicipality": "STATE_NJ_BURLINGTON_COUNTY_SHAMONG_TOWNSHIP"
+    },
+    "0333": {
+      "county": "BURLINGTON",
+      "municipality": "Southampton Township",
+      "aprilCounty": "STATE_NJ_BURLINGTON",
+      "aprilMunicipality": "STATE_NJ_BURLINGTON_COUNTY_SOUTHAMPTON_TOWNSHIP"
+    },
+    "0334": {
+      "county": "BURLINGTON",
+      "municipality": "Springfield Township",
+      "aprilCounty": "STATE_NJ_BURLINGTON",
+      "aprilMunicipality": "STATE_NJ_BURLINGTON_COUNTY_SPRINGFIELD_TOWNSHIP"
+    },
+    "0335": {
+      "county": "BURLINGTON",
+      "municipality": "Tabernacle Township",
+      "aprilCounty": "STATE_NJ_BURLINGTON",
+      "aprilMunicipality": "STATE_NJ_BURLINGTON_COUNTY_TABERNACLE_TOWNSHIP"
+    },
+    "0336": {
+      "county": "BURLINGTON",
+      "municipality": "Washington Township",
+      "aprilCounty": "STATE_NJ_BURLINGTON",
+      "aprilMunicipality": "STATE_NJ_BURLINGTON_COUNTY_WASHINGTON_TOWNSHIP"
+    },
+    "0337": {
+      "county": "BURLINGTON",
+      "municipality": "Westampton Township",
+      "aprilCounty": "STATE_NJ_BURLINGTON",
+      "aprilMunicipality": "STATE_NJ_BURLINGTON_COUNTY_WESTAMPTON_TOWNSHIP"
+    },
+    "0338": {
+      "county": "BURLINGTON",
+      "municipality": "Willingboro Township",
+      "aprilCounty": "STATE_NJ_BURLINGTON",
+      "aprilMunicipality": "STATE_NJ_BURLINGTON_COUNTY_WILLINGBORO_TOWNSHIP"
+    },
+    "0339": {
+      "county": "BURLINGTON",
+      "municipality": "Woodland Township",
+      "aprilCounty": "STATE_NJ_BURLINGTON",
+      "aprilMunicipality": "STATE_NJ_BURLINGTON_COUNTY_WOODLAND_TOWNSHIP"
+    },
+    "0340": {
+      "county": "BURLINGTON",
+      "municipality": "Wrightstown Borough",
+      "aprilCounty": "STATE_NJ_BURLINGTON",
+      "aprilMunicipality": "STATE_NJ_BURLINGTON_COUNTY_WRIGHTSTOWN_BOROUGH"
+    },
+    "0401": {
+      "county": "CAMDEN",
+      "municipality": "Audubon Borough",
+      "aprilCounty": "STATE_NJ_CAMDEN",
+      "aprilMunicipality": "STATE_NJ_CAMDEN_COUNTY_AUDUBON_BOROUGH"
+    },
+    "0402": {
+      "county": "CAMDEN",
+      "municipality": "Audubon Park Borough",
+      "aprilCounty": "STATE_NJ_CAMDEN",
+      "aprilMunicipality": "STATE_NJ_CAMDEN_COUNTY_AUDUBON_PARK_BOROUGH"
+    },
+    "0403": {
+      "county": "CAMDEN",
+      "municipality": "Barrington Borough",
+      "aprilCounty": "STATE_NJ_CAMDEN",
+      "aprilMunicipality": "STATE_NJ_CAMDEN_COUNTY_BARRINGTON_BOROUGH"
+    },
+    "0404": {
+      "county": "CAMDEN",
+      "municipality": "Bellmawr Borough",
+      "aprilCounty": "STATE_NJ_CAMDEN",
+      "aprilMunicipality": "STATE_NJ_CAMDEN_COUNTY_BELLMAWR_BOROUGH"
+    },
+    "0405": {
+      "county": "CAMDEN",
+      "municipality": "Berlin Borough",
+      "aprilCounty": "STATE_NJ_CAMDEN",
+      "aprilMunicipality": "STATE_NJ_CAMDEN_COUNTY_BERLIN_BOROUGH"
+    },
+    "0406": {
+      "county": "CAMDEN",
+      "municipality": "Berlin Township",
+      "aprilCounty": "STATE_NJ_CAMDEN",
+      "aprilMunicipality": "STATE_NJ_CAMDEN_COUNTY_BERLIN_TOWNSHIP"
+    },
+    "0407": {
+      "county": "CAMDEN",
+      "municipality": "Brooklawn Borough",
+      "aprilCounty": "STATE_NJ_CAMDEN",
+      "aprilMunicipality": "STATE_NJ_CAMDEN_COUNTY_BROOKLAWN_BOROUGH"
+    },
+    "0408": {
+      "county": "CAMDEN",
+      "municipality": "Camden City",
+      "aprilCounty": "STATE_NJ_CAMDEN",
+      "aprilMunicipality": "STATE_NJ_CAMDEN_COUNTY_CAMDEN_CITY"
+    },
+    "0409": {
+      "county": "CAMDEN",
+      "municipality": "Cherry Hill Twnshp",
+      "aprilCounty": "STATE_NJ_CAMDEN",
+      "aprilMunicipality": "STATE_NJ_CAMDEN_COUNTY_CHERRY_HILL_TWNSHP"
+    },
+    "0410": {
+      "county": "CAMDEN",
+      "municipality": "Chesilhurst Borough",
+      "aprilCounty": "STATE_NJ_CAMDEN",
+      "aprilMunicipality": "STATE_NJ_CAMDEN_COUNTY_CHESILHURST_BOROUGH"
+    },
+    "0411": {
+      "county": "CAMDEN",
+      "municipality": "Clementon Borough",
+      "aprilCounty": "STATE_NJ_CAMDEN",
+      "aprilMunicipality": "STATE_NJ_CAMDEN_COUNTY_CLEMENTON_BOROUGH"
+    },
+    "0412": {
+      "county": "CAMDEN",
+      "municipality": "Collingswood Borough",
+      "aprilCounty": "STATE_NJ_CAMDEN",
+      "aprilMunicipality": "STATE_NJ_CAMDEN_COUNTY_COLLINGSWOOD_BOROUGH"
+    },
+    "0413": {
+      "county": "CAMDEN",
+      "municipality": "Gibbsboro Borough",
+      "aprilCounty": "STATE_NJ_CAMDEN",
+      "aprilMunicipality": "STATE_NJ_CAMDEN_COUNTY_GIBBSBORO_BOROUGH"
+    },
+    "0414": {
+      "county": "CAMDEN",
+      "municipality": "Gloucester City",
+      "aprilCounty": "STATE_NJ_CAMDEN",
+      "aprilMunicipality": "STATE_NJ_CAMDEN_COUNTY_GLOUCESTER_CITY"
+    },
+    "0415": {
+      "county": "CAMDEN",
+      "municipality": "Gloucester Township",
+      "aprilCounty": "STATE_NJ_CAMDEN",
+      "aprilMunicipality": "STATE_NJ_CAMDEN_COUNTY_GLOUCESTER_TOWNSHIP"
+    },
+    "0416": {
+      "county": "CAMDEN",
+      "municipality": "Haddon Township",
+      "aprilCounty": "STATE_NJ_CAMDEN",
+      "aprilMunicipality": "STATE_NJ_CAMDEN_COUNTY_HADDON_TOWNSHIP"
+    },
+    "0417": {
+      "county": "CAMDEN",
+      "municipality": "Haddonfield Borough",
+      "aprilCounty": "STATE_NJ_CAMDEN",
+      "aprilMunicipality": "STATE_NJ_CAMDEN_COUNTY_HADDONFIELD_BOROUGH"
+    },
+    "0418": {
+      "county": "CAMDEN",
+      "municipality": "Haddon Heights Borough",
+      "aprilCounty": "STATE_NJ_CAMDEN",
+      "aprilMunicipality": "STATE_NJ_CAMDEN_COUNTY_HADDON_HEIGHTS_BOROUGH"
+    },
+    "0419": {
+      "county": "CAMDEN",
+      "municipality": "Hi Nella Borough",
+      "aprilCounty": "STATE_NJ_CAMDEN",
+      "aprilMunicipality": "STATE_NJ_CAMDEN_COUNTY_HI_NELLA_BOROUGH"
+    },
+    "0420": {
+      "county": "CAMDEN",
+      "municipality": "Laurel Springs Borough",
+      "aprilCounty": "STATE_NJ_CAMDEN",
+      "aprilMunicipality": "STATE_NJ_CAMDEN_COUNTY_LAUREL_SPRINGS_BOROUGH"
+    },
+    "0421": {
+      "county": "CAMDEN",
+      "municipality": "Lawnside Borough",
+      "aprilCounty": "STATE_NJ_CAMDEN",
+      "aprilMunicipality": "STATE_NJ_CAMDEN_COUNTY_LAWNSIDE_BOROUGH"
+    },
+    "0422": {
+      "county": "CAMDEN",
+      "municipality": "Lindenwold Borough",
+      "aprilCounty": "STATE_NJ_CAMDEN",
+      "aprilMunicipality": "STATE_NJ_CAMDEN_COUNTY_LINDENWOLD_BOROUGH"
+    },
+    "0423": {
+      "county": "CAMDEN",
+      "municipality": "Magnolia Borough",
+      "aprilCounty": "STATE_NJ_CAMDEN",
+      "aprilMunicipality": "STATE_NJ_CAMDEN_COUNTY_MAGNOLIA_BOROUGH"
+    },
+    "0424": {
+      "county": "CAMDEN",
+      "municipality": "Merchantville Borough",
+      "aprilCounty": "STATE_NJ_CAMDEN",
+      "aprilMunicipality": "STATE_NJ_CAMDEN_COUNTY_MERCHANTVILLE_BOROUGH"
+    },
+    "0425": {
+      "county": "CAMDEN",
+      "municipality": "Mount Ephraim Borough",
+      "aprilCounty": "STATE_NJ_CAMDEN",
+      "aprilMunicipality": "STATE_NJ_CAMDEN_COUNTY_MOUNT_EPHRAIM_BOROUGH"
+    },
+    "0426": {
+      "county": "CAMDEN",
+      "municipality": "Oaklyn Borough",
+      "aprilCounty": "STATE_NJ_CAMDEN",
+      "aprilMunicipality": "STATE_NJ_CAMDEN_COUNTY_OAKLYN_BOROUGH"
+    },
+    "0427": {
+      "county": "CAMDEN",
+      "municipality": "Pennsauken Township",
+      "aprilCounty": "STATE_NJ_CAMDEN",
+      "aprilMunicipality": "STATE_NJ_CAMDEN_COUNTY_PENNSAUKEN_TOWNSHIP"
+    },
+    "0428": {
+      "county": "CAMDEN",
+      "municipality": "Pine Hill Borough",
+      "aprilCounty": "STATE_NJ_CAMDEN",
+      "aprilMunicipality": "STATE_NJ_CAMDEN_COUNTY_PINE_HILL_BOROUGH"
+    },
+    "0430": {
+      "county": "CAMDEN",
+      "municipality": "Runnemede Borough",
+      "aprilCounty": "STATE_NJ_CAMDEN",
+      "aprilMunicipality": "STATE_NJ_CAMDEN_COUNTY_RUNNEMEDE_BOROUGH"
+    },
+    "0431": {
+      "county": "CAMDEN",
+      "municipality": "Somerdale Borough",
+      "aprilCounty": "STATE_NJ_CAMDEN",
+      "aprilMunicipality": "STATE_NJ_CAMDEN_COUNTY_SOMERDALE_BOROUGH"
+    },
+    "0432": {
+      "county": "CAMDEN",
+      "municipality": "Stratford Borough",
+      "aprilCounty": "STATE_NJ_CAMDEN",
+      "aprilMunicipality": "STATE_NJ_CAMDEN_COUNTY_STRATFORD_BOROUGH"
+    },
+    "0433": {
+      "county": "CAMDEN",
+      "municipality": "Tavistock Borough",
+      "aprilCounty": "STATE_NJ_CAMDEN",
+      "aprilMunicipality": "STATE_NJ_CAMDEN_COUNTY_TAVISTOCK_BOROUGH"
+    },
+    "0434": {
+      "county": "CAMDEN",
+      "municipality": "Voorhees Township",
+      "aprilCounty": "STATE_NJ_CAMDEN",
+      "aprilMunicipality": "STATE_NJ_CAMDEN_COUNTY_VOORHEES_TOWNSHIP"
+    },
+    "0435": {
+      "county": "CAMDEN",
+      "municipality": "Waterford Township",
+      "aprilCounty": "STATE_NJ_CAMDEN",
+      "aprilMunicipality": "STATE_NJ_CAMDEN_COUNTY_WATERFORD_TOWNSHIP"
+    },
+    "0436": {
+      "county": "CAMDEN",
+      "municipality": "Winslow Township",
+      "aprilCounty": "STATE_NJ_CAMDEN",
+      "aprilMunicipality": "STATE_NJ_CAMDEN_COUNTY_WINSLOW_TOWNSHIP"
+    },
+    "0437": {
+      "county": "CAMDEN",
+      "municipality": "Woodlynne Borough",
+      "aprilCounty": "STATE_NJ_CAMDEN",
+      "aprilMunicipality": "STATE_NJ_CAMDEN_COUNTY_WOODLYNNE_BOROUGH"
+    },
+    "0501": {
+      "county": "CAPE_MAY",
+      "municipality": "Avalon Borough",
+      "aprilCounty": "STATE_NJ_CAPE_MAY",
+      "aprilMunicipality": "STATE_NJ_CAPE_MAY_COUNTY_AVALON_BOROUGH"
+    },
+    "0502": {
+      "county": "CAPE_MAY",
+      "municipality": "Cape May City",
+      "aprilCounty": "STATE_NJ_CAPE_MAY",
+      "aprilMunicipality": "STATE_NJ_CAPE_MAY_COUNTY_CAPE_MAY_CITY"
+    },
+    "0503": {
+      "county": "CAPE_MAY",
+      "municipality": "Cape May Point Borough",
+      "aprilCounty": "STATE_NJ_CAPE_MAY",
+      "aprilMunicipality": "STATE_NJ_CAPE_MAY_COUNTY_CAPE_MAY_POINT_BOROUGH"
+    },
+    "0504": {
+      "county": "CAPE_MAY",
+      "municipality": "Dennis Township",
+      "aprilCounty": "STATE_NJ_CAPE_MAY",
+      "aprilMunicipality": "STATE_NJ_CAPE_MAY_COUNTY_DENNIS_TOWNSHIP"
+    },
+    "0505": {
+      "county": "CAPE_MAY",
+      "municipality": "Lower Township",
+      "aprilCounty": "STATE_NJ_CAPE_MAY",
+      "aprilMunicipality": "STATE_NJ_CAPE_MAY_COUNTY_LOWER_TOWNSHIP"
+    },
+    "0506": {
+      "county": "CAPE_MAY",
+      "municipality": "Middle Township",
+      "aprilCounty": "STATE_NJ_CAPE_MAY",
+      "aprilMunicipality": "STATE_NJ_CAPE_MAY_COUNTY_MIDDLE_TOWNSHIP"
+    },
+    "0507": {
+      "county": "CAPE_MAY",
+      "municipality": "North Wildwood City",
+      "aprilCounty": "STATE_NJ_CAPE_MAY",
+      "aprilMunicipality": "STATE_NJ_CAPE_MAY_COUNTY_NORTH_WILDWOOD_CITY"
+    },
+    "0508": {
+      "county": "CAPE_MAY",
+      "municipality": "Ocean City",
+      "aprilCounty": "STATE_NJ_CAPE_MAY",
+      "aprilMunicipality": "STATE_NJ_CAPE_MAY_COUNTY_OCEAN_CITY"
+    },
+    "0509": {
+      "county": "CAPE_MAY",
+      "municipality": "Sea Isle City",
+      "aprilCounty": "STATE_NJ_CAPE_MAY",
+      "aprilMunicipality": "STATE_NJ_CAPE_MAY_COUNTY_SEA_ISLE_CITY"
+    },
+    "0510": {
+      "county": "CAPE_MAY",
+      "municipality": "Stone Harbor Borough",
+      "aprilCounty": "STATE_NJ_CAPE_MAY",
+      "aprilMunicipality": "STATE_NJ_CAPE_MAY_COUNTY_STONE_HARBOR_BOROUGH"
+    },
+    "0511": {
+      "county": "CAPE_MAY",
+      "municipality": "Upper Township",
+      "aprilCounty": "STATE_NJ_CAPE_MAY",
+      "aprilMunicipality": "STATE_NJ_CAPE_MAY_COUNTY_UPPER_TOWNSHIP"
+    },
+    "0512": {
+      "county": "CAPE_MAY",
+      "municipality": "West Cape May Borough",
+      "aprilCounty": "STATE_NJ_CAPE_MAY",
+      "aprilMunicipality": "STATE_NJ_CAPE_MAY_COUNTY_WEST_CAPE_MAY_BOROUGH"
+    },
+    "0513": {
+      "county": "CAPE_MAY",
+      "municipality": "West Wildwood Borough",
+      "aprilCounty": "STATE_NJ_CAPE_MAY",
+      "aprilMunicipality": "STATE_NJ_CAPE_MAY_COUNTY_WEST_WILDWOOD_BOROUGH"
+    },
+    "0514": {
+      "county": "CAPE_MAY",
+      "municipality": "Wildwood City",
+      "aprilCounty": "STATE_NJ_CAPE_MAY",
+      "aprilMunicipality": "STATE_NJ_CAPE_MAY_COUNTY_WILDWOOD_CITY"
+    },
+    "0515": {
+      "county": "CAPE_MAY",
+      "municipality": "Wildwood Crest Borough",
+      "aprilCounty": "STATE_NJ_CAPE_MAY",
+      "aprilMunicipality": "STATE_NJ_CAPE_MAY_COUNTY_WILDWOOD_CREST_BOROUGH"
+    },
+    "0516": {
+      "county": "CAPE_MAY",
+      "municipality": "Woodbine Borough",
+      "aprilCounty": "STATE_NJ_CAPE_MAY",
+      "aprilMunicipality": "STATE_NJ_CAPE_MAY_COUNTY_WOODBINE_BOROUGH"
+    },
+    "0601": {
+      "county": "CUMBERLAND",
+      "municipality": "Bridgeton City",
+      "aprilCounty": "STATE_NJ_CUMBERLAND",
+      "aprilMunicipality": "STATE_NJ_CUMBERLAND_COUNTY_BRIDGETON_CITY"
+    },
+    "0602": {
+      "county": "CUMBERLAND",
+      "municipality": "Commercial Township",
+      "aprilCounty": "STATE_NJ_CUMBERLAND",
+      "aprilMunicipality": "STATE_NJ_CUMBERLAND_COUNTY_COMMERCIAL_TOWNSHIP"
+    },
+    "0603": {
+      "county": "CUMBERLAND",
+      "municipality": "Deerfield Township",
+      "aprilCounty": "STATE_NJ_CUMBERLAND",
+      "aprilMunicipality": "STATE_NJ_CUMBERLAND_COUNTY_DEERFIELD_TOWNSHIP"
+    },
+    "0604": {
+      "county": "CUMBERLAND",
+      "municipality": "Downe Township",
+      "aprilCounty": "STATE_NJ_CUMBERLAND",
+      "aprilMunicipality": "STATE_NJ_CUMBERLAND_COUNTY_DOWNE_TOWNSHIP"
+    },
+    "0605": {
+      "county": "CUMBERLAND",
+      "municipality": "Fairfield Township",
+      "aprilCounty": "STATE_NJ_CUMBERLAND",
+      "aprilMunicipality": "STATE_NJ_CUMBERLAND_COUNTY_FAIRFIELD_TOWNSHIP"
+    },
+    "0606": {
+      "county": "CUMBERLAND",
+      "municipality": "Greenwich Township",
+      "aprilCounty": "STATE_NJ_CUMBERLAND",
+      "aprilMunicipality": "STATE_NJ_CUMBERLAND_COUNTY_GREENWICH_TOWNSHIP"
+    },
+    "0607": {
+      "county": "CUMBERLAND",
+      "municipality": "Hopewell Township",
+      "aprilCounty": "STATE_NJ_CUMBERLAND",
+      "aprilMunicipality": "STATE_NJ_CUMBERLAND_COUNTY_HOPEWELL_TOWNSHIP"
+    },
+    "0608": {
+      "county": "CUMBERLAND",
+      "municipality": "Lawrence Township",
+      "aprilCounty": "STATE_NJ_CUMBERLAND",
+      "aprilMunicipality": "STATE_NJ_CUMBERLAND_COUNTY_LAWRENCE_TOWNSHIP"
+    },
+    "0609": {
+      "county": "CUMBERLAND",
+      "municipality": "Maurice River Township",
+      "aprilCounty": "STATE_NJ_CUMBERLAND",
+      "aprilMunicipality": "STATE_NJ_CUMBERLAND_COUNTY_MAURICE_RIVER_TOWNSHIP"
+    },
+    "0610": {
+      "county": "CUMBERLAND",
+      "municipality": "Millville City",
+      "aprilCounty": "STATE_NJ_CUMBERLAND",
+      "aprilMunicipality": "STATE_NJ_CUMBERLAND_COUNTY_MILLVILLE_CITY"
+    },
+    "0611": {
+      "county": "CUMBERLAND",
+      "municipality": "Shiloh Borough",
+      "aprilCounty": "STATE_NJ_CUMBERLAND",
+      "aprilMunicipality": "STATE_NJ_CUMBERLAND_COUNTY_SHILOH_BOROUGH"
+    },
+    "0612": {
+      "county": "CUMBERLAND",
+      "municipality": "Stow Creek Township",
+      "aprilCounty": "STATE_NJ_CUMBERLAND",
+      "aprilMunicipality": "STATE_NJ_CUMBERLAND_COUNTY_STOW_CREEK_TOWNSHIP"
+    },
+    "0613": {
+      "county": "CUMBERLAND",
+      "municipality": "Upper Deerfield Township",
+      "aprilCounty": "STATE_NJ_CUMBERLAND",
+      "aprilMunicipality": "STATE_NJ_CUMBERLAND_COUNTY_UPPER_DEERFIELD_TOWNSHIP"
+    },
+    "0614": {
+      "county": "CUMBERLAND",
+      "municipality": "Vineland City",
+      "aprilCounty": "STATE_NJ_CUMBERLAND",
+      "aprilMunicipality": "STATE_NJ_CUMBERLAND_COUNTY_VINELAND_CITY"
+    },
+    "0701": {
+      "county": "ESSEX",
+      "municipality": "Belleville Township",
+      "aprilCounty": "STATE_NJ_ESSEX",
+      "aprilMunicipality": "STATE_NJ_ESSEX_COUNTY_BELLEVILLE_TOWNSHIP"
+    },
+    "0702": {
+      "county": "ESSEX",
+      "municipality": "Bloomfield Township",
+      "aprilCounty": "STATE_NJ_ESSEX",
+      "aprilMunicipality": "STATE_NJ_ESSEX_COUNTY_BLOOMFIELD_TOWNSHIP"
+    },
+    "0703": {
+      "county": "ESSEX",
+      "municipality": "Caldwell Boro Township",
+      "aprilCounty": "STATE_NJ_ESSEX",
+      "aprilMunicipality": "STATE_NJ_ESSEX_COUNTY_CALDWELL_BORO_TOWNSHIP"
+    },
+    "0704": {
+      "county": "ESSEX",
+      "municipality": "Cedar Grove Township",
+      "aprilCounty": "STATE_NJ_ESSEX",
+      "aprilMunicipality": "STATE_NJ_ESSEX_COUNTY_CEDAR_GROVE_TOWNSHIP"
+    },
+    "0705": {
+      "county": "ESSEX",
+      "municipality": "East Orange City",
+      "aprilCounty": "STATE_NJ_ESSEX",
+      "aprilMunicipality": "STATE_NJ_ESSEX_COUNTY_EAST_ORANGE_CITY"
+    },
+    "0706": {
+      "county": "ESSEX",
+      "municipality": "Essex Fells Township",
+      "aprilCounty": "STATE_NJ_ESSEX",
+      "aprilMunicipality": "STATE_NJ_ESSEX_COUNTY_ESSEX_FELLS_TOWNSHIP"
+    },
+    "0707": {
+      "county": "ESSEX",
+      "municipality": "Fairfield Township",
+      "aprilCounty": "STATE_NJ_ESSEX",
+      "aprilMunicipality": "STATE_NJ_ESSEX_COUNTY_FAIRFIELD_TOWNSHIP"
+    },
+    "0708": {
+      "county": "ESSEX",
+      "municipality": "Glen Ridge Borough",
+      "aprilCounty": "STATE_NJ_ESSEX",
+      "aprilMunicipality": "STATE_NJ_ESSEX_COUNTY_GLEN_RIDGE_BOROUGH"
+    },
+    "0709": {
+      "county": "ESSEX",
+      "municipality": "Irvington Township",
+      "aprilCounty": "STATE_NJ_ESSEX",
+      "aprilMunicipality": "STATE_NJ_ESSEX_COUNTY_IRVINGTON_TOWNSHIP"
+    },
+    "0710": {
+      "county": "ESSEX",
+      "municipality": "Livingston Township",
+      "aprilCounty": "STATE_NJ_ESSEX",
+      "aprilMunicipality": "STATE_NJ_ESSEX_COUNTY_LIVINGSTON_TOWNSHIP"
+    },
+    "0711": {
+      "county": "ESSEX",
+      "municipality": "Maplewood Township",
+      "aprilCounty": "STATE_NJ_ESSEX",
+      "aprilMunicipality": "STATE_NJ_ESSEX_COUNTY_MAPLEWOOD_TOWNSHIP"
+    },
+    "0712": {
+      "county": "ESSEX",
+      "municipality": "Millburn Township",
+      "aprilCounty": "STATE_NJ_ESSEX",
+      "aprilMunicipality": "STATE_NJ_ESSEX_COUNTY_MILLBURN_TOWNSHIP"
+    },
+    "0713": {
+      "county": "ESSEX",
+      "municipality": "Montclair Township",
+      "aprilCounty": "STATE_NJ_ESSEX",
+      "aprilMunicipality": "STATE_NJ_ESSEX_COUNTY_MONTCLAIR_TOWNSHIP"
+    },
+    "0714": {
+      "county": "ESSEX",
+      "municipality": "Newark City",
+      "aprilCounty": "STATE_NJ_ESSEX",
+      "aprilMunicipality": "STATE_NJ_ESSEX_COUNTY_NEWARK_CITY"
+    },
+    "0715": {
+      "county": "ESSEX",
+      "municipality": "North Caldwell Township",
+      "aprilCounty": "STATE_NJ_ESSEX",
+      "aprilMunicipality": "STATE_NJ_ESSEX_COUNTY_NORTH_CALDWELL_TOWNSHIP"
+    },
+    "0716": {
+      "county": "ESSEX",
+      "municipality": "Nutley Township",
+      "aprilCounty": "STATE_NJ_ESSEX",
+      "aprilMunicipality": "STATE_NJ_ESSEX_COUNTY_NUTLEY_TOWNSHIP"
+    },
+    "0717": {
+      "county": "ESSEX",
+      "municipality": "Orange City Township",
+      "aprilCounty": "STATE_NJ_ESSEX",
+      "aprilMunicipality": "STATE_NJ_ESSEX_COUNTY_ORANGE_CITY_TOWNSHIP"
+    },
+    "0718": {
+      "county": "ESSEX",
+      "municipality": "Roseland Borough",
+      "aprilCounty": "STATE_NJ_ESSEX",
+      "aprilMunicipality": "STATE_NJ_ESSEX_COUNTY_ROSELAND_BOROUGH"
+    },
+    "0719": {
+      "county": "ESSEX",
+      "municipality": "South Orange Village Tw",
+      "aprilCounty": "STATE_NJ_ESSEX",
+      "aprilMunicipality": "STATE_NJ_ESSEX_COUNTY_SOUTH_ORANGE_VILLAGE_TW"
+    },
+    "0720": {
+      "county": "ESSEX",
+      "municipality": "Verona Township",
+      "aprilCounty": "STATE_NJ_ESSEX",
+      "aprilMunicipality": "STATE_NJ_ESSEX_COUNTY_VERONA_TOWNSHIP"
+    },
+    "0721": {
+      "county": "ESSEX",
+      "municipality": "West Caldwell Township",
+      "aprilCounty": "STATE_NJ_ESSEX",
+      "aprilMunicipality": "STATE_NJ_ESSEX_COUNTY_WEST_CALDWELL_TOWNSHIP"
+    },
+    "0722": {
+      "county": "ESSEX",
+      "municipality": "West Orange Township",
+      "aprilCounty": "STATE_NJ_ESSEX",
+      "aprilMunicipality": "STATE_NJ_ESSEX_COUNTY_WEST_ORANGE_TOWNSHIP"
+    },
+    "0801": {
+      "county": "GLOUCESTER",
+      "municipality": "Clayton Borough",
+      "aprilCounty": "STATE_NJ_GLOUCESTER",
+      "aprilMunicipality": "STATE_NJ_GLOUCESTER_COUNTY_CLAYTON_BOROUGH"
+    },
+    "0802": {
+      "county": "GLOUCESTER",
+      "municipality": "Deptford Township",
+      "aprilCounty": "STATE_NJ_GLOUCESTER",
+      "aprilMunicipality": "STATE_NJ_GLOUCESTER_COUNTY_DEPTFORD_TOWNSHIP"
+    },
+    "0803": {
+      "county": "GLOUCESTER",
+      "municipality": "East Greenwich Township",
+      "aprilCounty": "STATE_NJ_GLOUCESTER",
+      "aprilMunicipality": "STATE_NJ_GLOUCESTER_COUNTY_EAST_GREENWICH_TOWNSHIP"
+    },
+    "0804": {
+      "county": "GLOUCESTER",
+      "municipality": "Elk Township",
+      "aprilCounty": "STATE_NJ_GLOUCESTER",
+      "aprilMunicipality": "STATE_NJ_GLOUCESTER_COUNTY_ELK_TOWNSHIP"
+    },
+    "0805": {
+      "county": "GLOUCESTER",
+      "municipality": "Franklin Township",
+      "aprilCounty": "STATE_NJ_GLOUCESTER",
+      "aprilMunicipality": "STATE_NJ_GLOUCESTER_COUNTY_FRANKLIN_TOWNSHIP"
+    },
+    "0806": {
+      "county": "GLOUCESTER",
+      "municipality": "Glassboro Borough",
+      "aprilCounty": "STATE_NJ_GLOUCESTER",
+      "aprilMunicipality": "STATE_NJ_GLOUCESTER_COUNTY_GLASSBORO_BOROUGH"
+    },
+    "0807": {
+      "county": "GLOUCESTER",
+      "municipality": "Greenwich Township",
+      "aprilCounty": "STATE_NJ_GLOUCESTER",
+      "aprilMunicipality": "STATE_NJ_GLOUCESTER_COUNTY_GREENWICH_TOWNSHIP"
+    },
+    "0808": {
+      "county": "GLOUCESTER",
+      "municipality": "Harrison Township",
+      "aprilCounty": "STATE_NJ_GLOUCESTER",
+      "aprilMunicipality": "STATE_NJ_GLOUCESTER_COUNTY_HARRISON_TOWNSHIP"
+    },
+    "0809": {
+      "county": "GLOUCESTER",
+      "municipality": "Logan Township",
+      "aprilCounty": "STATE_NJ_GLOUCESTER",
+      "aprilMunicipality": "STATE_NJ_GLOUCESTER_COUNTY_LOGAN_TOWNSHIP"
+    },
+    "0810": {
+      "county": "GLOUCESTER",
+      "municipality": "Mantua Township",
+      "aprilCounty": "STATE_NJ_GLOUCESTER",
+      "aprilMunicipality": "STATE_NJ_GLOUCESTER_COUNTY_MANTUA_TOWNSHIP"
+    },
+    "0811": {
+      "county": "GLOUCESTER",
+      "municipality": "Monroe Township",
+      "aprilCounty": "STATE_NJ_GLOUCESTER",
+      "aprilMunicipality": "STATE_NJ_GLOUCESTER_COUNTY_MONROE_TOWNSHIP"
+    },
+    "0812": {
+      "county": "GLOUCESTER",
+      "municipality": "National Park Borough",
+      "aprilCounty": "STATE_NJ_GLOUCESTER",
+      "aprilMunicipality": "STATE_NJ_GLOUCESTER_COUNTY_NATIONAL_PARK_BOROUGH"
+    },
+    "0813": {
+      "county": "GLOUCESTER",
+      "municipality": "Newfield Borough",
+      "aprilCounty": "STATE_NJ_GLOUCESTER",
+      "aprilMunicipality": "STATE_NJ_GLOUCESTER_COUNTY_NEWFIELD_BOROUGH"
+    },
+    "0814": {
+      "county": "GLOUCESTER",
+      "municipality": "Paulsboro Borough",
+      "aprilCounty": "STATE_NJ_GLOUCESTER",
+      "aprilMunicipality": "STATE_NJ_GLOUCESTER_COUNTY_PAULSBORO_BOROUGH"
+    },
+    "0815": {
+      "county": "GLOUCESTER",
+      "municipality": "Pitman Borough",
+      "aprilCounty": "STATE_NJ_GLOUCESTER",
+      "aprilMunicipality": "STATE_NJ_GLOUCESTER_COUNTY_PITMAN_BOROUGH"
+    },
+    "0816": {
+      "county": "GLOUCESTER",
+      "municipality": "So Harrison Township",
+      "aprilCounty": "STATE_NJ_GLOUCESTER",
+      "aprilMunicipality": "STATE_NJ_GLOUCESTER_COUNTY_SO_HARRISON_TOWNSHIP"
+    },
+    "0817": {
+      "county": "GLOUCESTER",
+      "municipality": "Swedesboro Borough",
+      "aprilCounty": "STATE_NJ_GLOUCESTER",
+      "aprilMunicipality": "STATE_NJ_GLOUCESTER_COUNTY_SWEDESBORO_BOROUGH"
+    },
+    "0818": {
+      "county": "GLOUCESTER",
+      "municipality": "Washington Township",
+      "aprilCounty": "STATE_NJ_GLOUCESTER",
+      "aprilMunicipality": "STATE_NJ_GLOUCESTER_COUNTY_WASHINGTON_TOWNSHIP"
+    },
+    "0819": {
+      "county": "GLOUCESTER",
+      "municipality": "Wenonah Borough",
+      "aprilCounty": "STATE_NJ_GLOUCESTER",
+      "aprilMunicipality": "STATE_NJ_GLOUCESTER_COUNTY_WENONAH_BOROUGH"
+    },
+    "0820": {
+      "county": "GLOUCESTER",
+      "municipality": "West Deptford Township",
+      "aprilCounty": "STATE_NJ_GLOUCESTER",
+      "aprilMunicipality": "STATE_NJ_GLOUCESTER_COUNTY_WEST_DEPTFORD_TOWNSHIP"
+    },
+    "0821": {
+      "county": "GLOUCESTER",
+      "municipality": "Westville Borough",
+      "aprilCounty": "STATE_NJ_GLOUCESTER",
+      "aprilMunicipality": "STATE_NJ_GLOUCESTER_COUNTY_WESTVILLE_BOROUGH"
+    },
+    "0822": {
+      "county": "GLOUCESTER",
+      "municipality": "Woodbury City",
+      "aprilCounty": "STATE_NJ_GLOUCESTER",
+      "aprilMunicipality": "STATE_NJ_GLOUCESTER_COUNTY_WOODBURY_CITY"
+    },
+    "0823": {
+      "county": "GLOUCESTER",
+      "municipality": "Woodbury Heights Borough",
+      "aprilCounty": "STATE_NJ_GLOUCESTER",
+      "aprilMunicipality": "STATE_NJ_GLOUCESTER_COUNTY_WOODBURY_HEIGHTS_BOROUGH"
+    },
+    "0824": {
+      "county": "GLOUCESTER",
+      "municipality": "Woolwich Township",
+      "aprilCounty": "STATE_NJ_GLOUCESTER",
+      "aprilMunicipality": "STATE_NJ_GLOUCESTER_COUNTY_WOOLWICH_TOWNSHIP"
+    },
+    "0901": {
+      "county": "HUDSON",
+      "municipality": "Bayonne City",
+      "aprilCounty": "STATE_NJ_HUDSON",
+      "aprilMunicipality": "STATE_NJ_HUDSON_COUNTY_BAYONNE_CITY"
+    },
+    "0902": {
+      "county": "HUDSON",
+      "municipality": "East Newark Borough",
+      "aprilCounty": "STATE_NJ_HUDSON",
+      "aprilMunicipality": "STATE_NJ_HUDSON_COUNTY_EAST_NEWARK_BOROUGH"
+    },
+    "0903": {
+      "county": "HUDSON",
+      "municipality": "Guttenberg Town",
+      "aprilCounty": "STATE_NJ_HUDSON",
+      "aprilMunicipality": "STATE_NJ_HUDSON_COUNTY_GUTTENBERG_TOWN"
+    },
+    "0904": {
+      "county": "HUDSON",
+      "municipality": "Harrison Town",
+      "aprilCounty": "STATE_NJ_HUDSON",
+      "aprilMunicipality": "STATE_NJ_HUDSON_COUNTY_HARRISON_TOWN"
+    },
+    "0905": {
+      "county": "HUDSON",
+      "municipality": "Hoboken City",
+      "aprilCounty": "STATE_NJ_HUDSON",
+      "aprilMunicipality": "STATE_NJ_HUDSON_COUNTY_HOBOKEN_CITY"
+    },
+    "0906": {
+      "county": "HUDSON",
+      "municipality": "Jersey City",
+      "aprilCounty": "STATE_NJ_HUDSON",
+      "aprilMunicipality": "STATE_NJ_HUDSON_COUNTY_JERSEY_CITY"
+    },
+    "0907": {
+      "county": "HUDSON",
+      "municipality": "Kearny Town",
+      "aprilCounty": "STATE_NJ_HUDSON",
+      "aprilMunicipality": "STATE_NJ_HUDSON_COUNTY_KEARNY_TOWN"
+    },
+    "0908": {
+      "county": "HUDSON",
+      "municipality": "North Bergen Township",
+      "aprilCounty": "STATE_NJ_HUDSON",
+      "aprilMunicipality": "STATE_NJ_HUDSON_COUNTY_NORTH_BERGEN_TOWNSHIP"
+    },
+    "0909": {
+      "county": "HUDSON",
+      "municipality": "Secaucus Town",
+      "aprilCounty": "STATE_NJ_HUDSON",
+      "aprilMunicipality": "STATE_NJ_HUDSON_COUNTY_SECAUCUS_TOWN"
+    },
+    "0910": {
+      "county": "HUDSON",
+      "municipality": "Union City",
+      "aprilCounty": "STATE_NJ_HUDSON",
+      "aprilMunicipality": "STATE_NJ_HUDSON_COUNTY_UNION_CITY"
+    },
+    "0911": {
+      "county": "HUDSON",
+      "municipality": "Weehawken Township",
+      "aprilCounty": "STATE_NJ_HUDSON",
+      "aprilMunicipality": "STATE_NJ_HUDSON_COUNTY_WEEHAWKEN_TOWNSHIP"
+    },
+    "0912": {
+      "county": "HUDSON",
+      "municipality": "West New York Town",
+      "aprilCounty": "STATE_NJ_HUDSON",
+      "aprilMunicipality": "STATE_NJ_HUDSON_COUNTY_WEST_NEW_YORK_TOWN"
+    },
+    "1001": {
+      "county": "HUNTERDON",
+      "municipality": "Alexandria Township",
+      "aprilCounty": "STATE_NJ_HUNTERDON",
+      "aprilMunicipality": "STATE_NJ_HUNTERDON_COUNTY_ALEXANDRIA_TOWNSHIP"
+    },
+    "1002": {
+      "county": "HUNTERDON",
+      "municipality": "Bethlehem Township",
+      "aprilCounty": "STATE_NJ_HUNTERDON",
+      "aprilMunicipality": "STATE_NJ_HUNTERDON_COUNTY_BETHLEHEM_TOWNSHIP"
+    },
+    "1003": {
+      "county": "HUNTERDON",
+      "municipality": "Bloomsbury Borough",
+      "aprilCounty": "STATE_NJ_HUNTERDON",
+      "aprilMunicipality": "STATE_NJ_HUNTERDON_COUNTY_BLOOMSBURY_BOROUGH"
+    },
+    "1004": {
+      "county": "HUNTERDON",
+      "municipality": "Califon Borough",
+      "aprilCounty": "STATE_NJ_HUNTERDON",
+      "aprilMunicipality": "STATE_NJ_HUNTERDON_COUNTY_CALIFON_BOROUGH"
+    },
+    "1005": {
+      "county": "HUNTERDON",
+      "municipality": "Clinton Town",
+      "aprilCounty": "STATE_NJ_HUNTERDON",
+      "aprilMunicipality": "STATE_NJ_HUNTERDON_COUNTY_CLINTON_TOWN"
+    },
+    "1006": {
+      "county": "HUNTERDON",
+      "municipality": "Clinton Township",
+      "aprilCounty": "STATE_NJ_HUNTERDON",
+      "aprilMunicipality": "STATE_NJ_HUNTERDON_COUNTY_CLINTON_TOWNSHIP"
+    },
+    "1007": {
+      "county": "HUNTERDON",
+      "municipality": "Delaware Township",
+      "aprilCounty": "STATE_NJ_HUNTERDON",
+      "aprilMunicipality": "STATE_NJ_HUNTERDON_COUNTY_DELAWARE_TOWNSHIP"
+    },
+    "1008": {
+      "county": "HUNTERDON",
+      "municipality": "East Amwell Township",
+      "aprilCounty": "STATE_NJ_HUNTERDON",
+      "aprilMunicipality": "STATE_NJ_HUNTERDON_COUNTY_EAST_AMWELL_TOWNSHIP"
+    },
+    "1009": {
+      "county": "HUNTERDON",
+      "municipality": "Flemington Borough",
+      "aprilCounty": "STATE_NJ_HUNTERDON",
+      "aprilMunicipality": "STATE_NJ_HUNTERDON_COUNTY_FLEMINGTON_BOROUGH"
+    },
+    "1010": {
+      "county": "HUNTERDON",
+      "municipality": "Franklin Township",
+      "aprilCounty": "STATE_NJ_HUNTERDON",
+      "aprilMunicipality": "STATE_NJ_HUNTERDON_COUNTY_FRANKLIN_TOWNSHIP"
+    },
+    "1011": {
+      "county": "HUNTERDON",
+      "municipality": "Frenchtown Borough",
+      "aprilCounty": "STATE_NJ_HUNTERDON",
+      "aprilMunicipality": "STATE_NJ_HUNTERDON_COUNTY_FRENCHTOWN_BOROUGH"
+    },
+    "1012": {
+      "county": "HUNTERDON",
+      "municipality": "Glen Gardner Borough",
+      "aprilCounty": "STATE_NJ_HUNTERDON",
+      "aprilMunicipality": "STATE_NJ_HUNTERDON_COUNTY_GLEN_GARDNER_BOROUGH"
+    },
+    "1013": {
+      "county": "HUNTERDON",
+      "municipality": "Hampton Borough",
+      "aprilCounty": "STATE_NJ_HUNTERDON",
+      "aprilMunicipality": "STATE_NJ_HUNTERDON_COUNTY_HAMPTON_BOROUGH"
+    },
+    "1014": {
+      "county": "HUNTERDON",
+      "municipality": "High Bridge Borough",
+      "aprilCounty": "STATE_NJ_HUNTERDON",
+      "aprilMunicipality": "STATE_NJ_HUNTERDON_COUNTY_HIGH_BRIDGE_BOROUGH"
+    },
+    "1015": {
+      "county": "HUNTERDON",
+      "municipality": "Holland Township",
+      "aprilCounty": "STATE_NJ_HUNTERDON",
+      "aprilMunicipality": "STATE_NJ_HUNTERDON_COUNTY_HOLLAND_TOWNSHIP"
+    },
+    "1016": {
+      "county": "HUNTERDON",
+      "municipality": "Kingwood Township",
+      "aprilCounty": "STATE_NJ_HUNTERDON",
+      "aprilMunicipality": "STATE_NJ_HUNTERDON_COUNTY_KINGWOOD_TOWNSHIP"
+    },
+    "1017": {
+      "county": "HUNTERDON",
+      "municipality": "Lambertville City",
+      "aprilCounty": "STATE_NJ_HUNTERDON",
+      "aprilMunicipality": "STATE_NJ_HUNTERDON_COUNTY_LAMBERTVILLE_CITY"
+    },
+    "1018": {
+      "county": "HUNTERDON",
+      "municipality": "Lebanon Borough",
+      "aprilCounty": "STATE_NJ_HUNTERDON",
+      "aprilMunicipality": "STATE_NJ_HUNTERDON_COUNTY_LEBANON_BOROUGH"
+    },
+    "1019": {
+      "county": "HUNTERDON",
+      "municipality": "Lebanon Township",
+      "aprilCounty": "STATE_NJ_HUNTERDON",
+      "aprilMunicipality": "STATE_NJ_HUNTERDON_COUNTY_LEBANON_TOWNSHIP"
+    },
+    "1020": {
+      "county": "HUNTERDON",
+      "municipality": "Milford Borough",
+      "aprilCounty": "STATE_NJ_HUNTERDON",
+      "aprilMunicipality": "STATE_NJ_HUNTERDON_COUNTY_MILFORD_BOROUGH"
+    },
+    "1021": {
+      "county": "HUNTERDON",
+      "municipality": "Raritan Township",
+      "aprilCounty": "STATE_NJ_HUNTERDON",
+      "aprilMunicipality": "STATE_NJ_HUNTERDON_COUNTY_RARITAN_TOWNSHIP"
+    },
+    "1022": {
+      "county": "HUNTERDON",
+      "municipality": "Readington Township",
+      "aprilCounty": "STATE_NJ_HUNTERDON",
+      "aprilMunicipality": "STATE_NJ_HUNTERDON_COUNTY_READINGTON_TOWNSHIP"
+    },
+    "1023": {
+      "county": "HUNTERDON",
+      "municipality": "Stockton Borough",
+      "aprilCounty": "STATE_NJ_HUNTERDON",
+      "aprilMunicipality": "STATE_NJ_HUNTERDON_COUNTY_STOCKTON_BOROUGH"
+    },
+    "1024": {
+      "county": "HUNTERDON",
+      "municipality": "Tewksbury Township",
+      "aprilCounty": "STATE_NJ_HUNTERDON",
+      "aprilMunicipality": "STATE_NJ_HUNTERDON_COUNTY_TEWKSBURY_TOWNSHIP"
+    },
+    "1025": {
+      "county": "HUNTERDON",
+      "municipality": "Union Township",
+      "aprilCounty": "STATE_NJ_HUNTERDON",
+      "aprilMunicipality": "STATE_NJ_HUNTERDON_COUNTY_UNION_TOWNSHIP"
+    },
+    "1026": {
+      "county": "HUNTERDON",
+      "municipality": "West Amwell Township",
+      "aprilCounty": "STATE_NJ_HUNTERDON",
+      "aprilMunicipality": "STATE_NJ_HUNTERDON_COUNTY_WEST_AMWELL_TOWNSHIP"
+    },
+    "1101": {
+      "county": "MERCER",
+      "municipality": "East Windsor Township",
+      "aprilCounty": "STATE_NJ_MERCER",
+      "aprilMunicipality": "STATE_NJ_MERCER_COUNTY_EAST_WINDSOR_TOWNSHIP"
+    },
+    "1102": {
+      "county": "MERCER",
+      "municipality": "Ewing Township",
+      "aprilCounty": "STATE_NJ_MERCER",
+      "aprilMunicipality": "STATE_NJ_MERCER_COUNTY_EWING_TOWNSHIP"
+    },
+    "1103": {
+      "county": "MERCER",
+      "municipality": "Hamilton Township",
+      "aprilCounty": "STATE_NJ_MERCER",
+      "aprilMunicipality": "STATE_NJ_MERCER_COUNTY_HAMILTON_TOWNSHIP"
+    },
+    "1104": {
+      "county": "MERCER",
+      "municipality": "Hightstown Borough",
+      "aprilCounty": "STATE_NJ_MERCER",
+      "aprilMunicipality": "STATE_NJ_MERCER_COUNTY_HIGHTSTOWN_BOROUGH"
+    },
+    "1105": {
+      "county": "MERCER",
+      "municipality": "Hopewell Borough",
+      "aprilCounty": "STATE_NJ_MERCER",
+      "aprilMunicipality": "STATE_NJ_MERCER_COUNTY_HOPEWELL_BOROUGH"
+    },
+    "1106": {
+      "county": "MERCER",
+      "municipality": "Hopewell Township",
+      "aprilCounty": "STATE_NJ_MERCER",
+      "aprilMunicipality": "STATE_NJ_MERCER_COUNTY_HOPEWELL_TOWNSHIP"
+    },
+    "1107": {
+      "county": "MERCER",
+      "municipality": "Lawrence Township",
+      "aprilCounty": "STATE_NJ_MERCER",
+      "aprilMunicipality": "STATE_NJ_MERCER_COUNTY_LAWRENCE_TOWNSHIP"
+    },
+    "1108": {
+      "county": "MERCER",
+      "municipality": "Pennington Borough",
+      "aprilCounty": "STATE_NJ_MERCER",
+      "aprilMunicipality": "STATE_NJ_MERCER_COUNTY_PENNINGTON_BOROUGH"
+    },
+    "1111": {
+      "county": "MERCER",
+      "municipality": "Trenton City",
+      "aprilCounty": "STATE_NJ_MERCER",
+      "aprilMunicipality": "STATE_NJ_MERCER_COUNTY_TRENTON_CITY"
+    },
+    "1112": {
+      "county": "MERCER",
+      "municipality": "Robbinsville Township",
+      "aprilCounty": "STATE_NJ_MERCER",
+      "aprilMunicipality": "STATE_NJ_MERCER_COUNTY_ROBBINSVILLE_TOWNSHIP"
+    },
+    "1113": {
+      "county": "MERCER",
+      "municipality": "West Windsor Township",
+      "aprilCounty": "STATE_NJ_MERCER",
+      "aprilMunicipality": "STATE_NJ_MERCER_COUNTY_WEST_WINDSOR_TOWNSHIP"
+    },
+    "1114": {
+      "county": "MERCER",
+      "municipality": "Princeton**",
+      "aprilCounty": "STATE_NJ_MERCER",
+      "aprilMunicipality": "STATE_NJ_MERCER_COUNTY_PRINCETON"
+    },
+    "1201": {
+      "county": "MIDDLESEX",
+      "municipality": "Carteret Borough",
+      "aprilCounty": "STATE_NJ_MIDDLESEX",
+      "aprilMunicipality": "STATE_NJ_MIDDLESEX_COUNTY_CARTERET_BOROUGH"
+    },
+    "1202": {
+      "county": "MIDDLESEX",
+      "municipality": "Cranbury Township",
+      "aprilCounty": "STATE_NJ_MIDDLESEX",
+      "aprilMunicipality": "STATE_NJ_MIDDLESEX_COUNTY_CRANBURY_TOWNSHIP"
+    },
+    "1203": {
+      "county": "MIDDLESEX",
+      "municipality": "Dunellen Borough",
+      "aprilCounty": "STATE_NJ_MIDDLESEX",
+      "aprilMunicipality": "STATE_NJ_MIDDLESEX_COUNTY_DUNELLEN_BOROUGH"
+    },
+    "1204": {
+      "county": "MIDDLESEX",
+      "municipality": "East Brunswick Township",
+      "aprilCounty": "STATE_NJ_MIDDLESEX",
+      "aprilMunicipality": "STATE_NJ_MIDDLESEX_COUNTY_EAST_BRUNSWICK_TOWNSHIP"
+    },
+    "1205": {
+      "county": "MIDDLESEX",
+      "municipality": "Edison Township",
+      "aprilCounty": "STATE_NJ_MIDDLESEX",
+      "aprilMunicipality": "STATE_NJ_MIDDLESEX_COUNTY_EDISON_TOWNSHIP"
+    },
+    "1206": {
+      "county": "MIDDLESEX",
+      "municipality": "Helmetta Borough",
+      "aprilCounty": "STATE_NJ_MIDDLESEX",
+      "aprilMunicipality": "STATE_NJ_MIDDLESEX_COUNTY_HELMETTA_BOROUGH"
+    },
+    "1207": {
+      "county": "MIDDLESEX",
+      "municipality": "Highland Park Borough",
+      "aprilCounty": "STATE_NJ_MIDDLESEX",
+      "aprilMunicipality": "STATE_NJ_MIDDLESEX_COUNTY_HIGHLAND_PARK_BOROUGH"
+    },
+    "1208": {
+      "county": "MIDDLESEX",
+      "municipality": "Jamesburg Borough",
+      "aprilCounty": "STATE_NJ_MIDDLESEX",
+      "aprilMunicipality": "STATE_NJ_MIDDLESEX_COUNTY_JAMESBURG_BOROUGH"
+    },
+    "1209": {
+      "county": "MIDDLESEX",
+      "municipality": "Metuchen Borough",
+      "aprilCounty": "STATE_NJ_MIDDLESEX",
+      "aprilMunicipality": "STATE_NJ_MIDDLESEX_COUNTY_METUCHEN_BOROUGH"
+    },
+    "1210": {
+      "county": "MIDDLESEX",
+      "municipality": "Middlesex Borough",
+      "aprilCounty": "STATE_NJ_MIDDLESEX",
+      "aprilMunicipality": "STATE_NJ_MIDDLESEX_COUNTY_MIDDLESEX_BOROUGH"
+    },
+    "1211": {
+      "county": "MIDDLESEX",
+      "municipality": "Milltown Borough",
+      "aprilCounty": "STATE_NJ_MIDDLESEX",
+      "aprilMunicipality": "STATE_NJ_MIDDLESEX_COUNTY_MILLTOWN_BOROUGH"
+    },
+    "1212": {
+      "county": "MIDDLESEX",
+      "municipality": "Monroe Township",
+      "aprilCounty": "STATE_NJ_MIDDLESEX",
+      "aprilMunicipality": "STATE_NJ_MIDDLESEX_COUNTY_MONROE_TOWNSHIP"
+    },
+    "1213": {
+      "county": "MIDDLESEX",
+      "municipality": "New Brunswick City",
+      "aprilCounty": "STATE_NJ_MIDDLESEX",
+      "aprilMunicipality": "STATE_NJ_MIDDLESEX_COUNTY_NEW_BRUNSWICK_CITY"
+    },
+    "1214": {
+      "county": "MIDDLESEX",
+      "municipality": "North Brunswick Township",
+      "aprilCounty": "STATE_NJ_MIDDLESEX",
+      "aprilMunicipality": "STATE_NJ_MIDDLESEX_COUNTY_NORTH_BRUNSWICK_TOWNSHIP"
+    },
+    "1215": {
+      "county": "MIDDLESEX",
+      "municipality": "Old Bridge Township",
+      "aprilCounty": "STATE_NJ_MIDDLESEX",
+      "aprilMunicipality": "STATE_NJ_MIDDLESEX_COUNTY_OLD_BRIDGE_TOWNSHIP"
+    },
+    "1216": {
+      "county": "MIDDLESEX",
+      "municipality": "Perth Amboy City",
+      "aprilCounty": "STATE_NJ_MIDDLESEX",
+      "aprilMunicipality": "STATE_NJ_MIDDLESEX_COUNTY_PERTH_AMBOY_CITY"
+    },
+    "1217": {
+      "county": "MIDDLESEX",
+      "municipality": "Piscataway Township",
+      "aprilCounty": "STATE_NJ_MIDDLESEX",
+      "aprilMunicipality": "STATE_NJ_MIDDLESEX_COUNTY_PISCATAWAY_TOWNSHIP"
+    },
+    "1218": {
+      "county": "MIDDLESEX",
+      "municipality": "Plainsboro Township",
+      "aprilCounty": "STATE_NJ_MIDDLESEX",
+      "aprilMunicipality": "STATE_NJ_MIDDLESEX_COUNTY_PLAINSBORO_TOWNSHIP"
+    },
+    "1219": {
+      "county": "MIDDLESEX",
+      "municipality": "Sayreville Borough",
+      "aprilCounty": "STATE_NJ_MIDDLESEX",
+      "aprilMunicipality": "STATE_NJ_MIDDLESEX_COUNTY_SAYREVILLE_BOROUGH"
+    },
+    "1220": {
+      "county": "MIDDLESEX",
+      "municipality": "South Amboy City",
+      "aprilCounty": "STATE_NJ_MIDDLESEX",
+      "aprilMunicipality": "STATE_NJ_MIDDLESEX_COUNTY_SOUTH_AMBOY_CITY"
+    },
+    "1221": {
+      "county": "MIDDLESEX",
+      "municipality": "South Brunswick Township",
+      "aprilCounty": "STATE_NJ_MIDDLESEX",
+      "aprilMunicipality": "STATE_NJ_MIDDLESEX_COUNTY_SOUTH_BRUNSWICK_TOWNSHIP"
+    },
+    "1222": {
+      "county": "MIDDLESEX",
+      "municipality": "South Plainfield Borough",
+      "aprilCounty": "STATE_NJ_MIDDLESEX",
+      "aprilMunicipality": "STATE_NJ_MIDDLESEX_COUNTY_SOUTH_PLAINFIELD_BOROUGH"
+    },
+    "1223": {
+      "county": "MIDDLESEX",
+      "municipality": "South River Borough",
+      "aprilCounty": "STATE_NJ_MIDDLESEX",
+      "aprilMunicipality": "STATE_NJ_MIDDLESEX_COUNTY_SOUTH_RIVER_BOROUGH"
+    },
+    "1224": {
+      "county": "MIDDLESEX",
+      "municipality": "Spotswood Borough",
+      "aprilCounty": "STATE_NJ_MIDDLESEX",
+      "aprilMunicipality": "STATE_NJ_MIDDLESEX_COUNTY_SPOTSWOOD_BOROUGH"
+    },
+    "1225": {
+      "county": "MIDDLESEX",
+      "municipality": "Woodbridge Township",
+      "aprilCounty": "STATE_NJ_MIDDLESEX",
+      "aprilMunicipality": "STATE_NJ_MIDDLESEX_COUNTY_WOODBRIDGE_TOWNSHIP"
+    },
+    "1301": {
+      "county": "MONMOUTH",
+      "municipality": "Aberdeen Township",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_ABERDEEN_TOWNSHIP"
+    },
+    "1302": {
+      "county": "MONMOUTH",
+      "municipality": "Allenhurst Borough",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_ALLENHURST_BOROUGH"
+    },
+    "1303": {
+      "county": "MONMOUTH",
+      "municipality": "Allentown Borough",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_ALLENTOWN_BOROUGH"
+    },
+    "1304": {
+      "county": "MONMOUTH",
+      "municipality": "Asbury Park City",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_ASBURY_PARK_CITY"
+    },
+    "1305": {
+      "county": "MONMOUTH",
+      "municipality": "Atlantic Highlands Borough",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_ATLANTIC_HIGHLANDS_BOROUGH"
+    },
+    "1306": {
+      "county": "MONMOUTH",
+      "municipality": "Avon By the Sea Borough",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_AVON_BY_THE_SEA_BOROUGH"
+    },
+    "1307": {
+      "county": "MONMOUTH",
+      "municipality": "Belmar Borough",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_BELMAR_BOROUGH"
+    },
+    "1308": {
+      "county": "MONMOUTH",
+      "municipality": "Bradley Beach Borough",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_BRADLEY_BEACH_BOROUGH"
+    },
+    "1309": {
+      "county": "MONMOUTH",
+      "municipality": "Brielle Borough",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_BRIELLE_BOROUGH"
+    },
+    "1310": {
+      "county": "MONMOUTH",
+      "municipality": "Colts Neck Township",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_COLTS_NECK_TOWNSHIP"
+    },
+    "1311": {
+      "county": "MONMOUTH",
+      "municipality": "Deal Borough",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_DEAL_BOROUGH"
+    },
+    "1312": {
+      "county": "MONMOUTH",
+      "municipality": "Eatontown Borough",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_EATONTOWN_BOROUGH"
+    },
+    "1313": {
+      "county": "MONMOUTH",
+      "municipality": "Englishtown Borough",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_ENGLISHTOWN_BOROUGH"
+    },
+    "1314": {
+      "county": "MONMOUTH",
+      "municipality": "Fair Haven Borough",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_FAIR_HAVEN_BOROUGH"
+    },
+    "1315": {
+      "county": "MONMOUTH",
+      "municipality": "Farmingdale Borough",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_FARMINGDALE_BOROUGH"
+    },
+    "1316": {
+      "county": "MONMOUTH",
+      "municipality": "Freehold Borough",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_FREEHOLD_BOROUGH"
+    },
+    "1317": {
+      "county": "MONMOUTH",
+      "municipality": "Freehold Township",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_FREEHOLD_TOWNSHIP"
+    },
+    "1318": {
+      "county": "MONMOUTH",
+      "municipality": "Hazlet Township",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_HAZLET_TOWNSHIP"
+    },
+    "1319": {
+      "county": "MONMOUTH",
+      "municipality": "Highlands Borough",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_HIGHLANDS_BOROUGH"
+    },
+    "1320": {
+      "county": "MONMOUTH",
+      "municipality": "Holmdel Township",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_HOLMDEL_TOWNSHIP"
+    },
+    "1321": {
+      "county": "MONMOUTH",
+      "municipality": "Howell Township",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_HOWELL_TOWNSHIP"
+    },
+    "1322": {
+      "county": "MONMOUTH",
+      "municipality": "Interlaken Borough",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_INTERLAKEN_BOROUGH"
+    },
+    "1323": {
+      "county": "MONMOUTH",
+      "municipality": "Keansburg Borough",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_KEANSBURG_BOROUGH"
+    },
+    "1324": {
+      "county": "MONMOUTH",
+      "municipality": "Keyport Borough",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_KEYPORT_BOROUGH"
+    },
+    "1325": {
+      "county": "MONMOUTH",
+      "municipality": "Little Silver Borough",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_LITTLE_SILVER_BOROUGH"
+    },
+    "1326": {
+      "county": "MONMOUTH",
+      "municipality": "Loch Arbour Village",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_LOCH_ARBOUR_VILLAGE"
+    },
+    "1327": {
+      "county": "MONMOUTH",
+      "municipality": "Long Branch City",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_LONG_BRANCH_CITY"
+    },
+    "1328": {
+      "county": "MONMOUTH",
+      "municipality": "Manalapan Township",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_MANALAPAN_TOWNSHIP"
+    },
+    "1329": {
+      "county": "MONMOUTH",
+      "municipality": "Manasquan Borough",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_MANASQUAN_BOROUGH"
+    },
+    "1330": {
+      "county": "MONMOUTH",
+      "municipality": "Marlboro Township",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_MARLBORO_TOWNSHIP"
+    },
+    "1331": {
+      "county": "MONMOUTH",
+      "municipality": "Matawan Borough",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_MATAWAN_BOROUGH"
+    },
+    "1332": {
+      "county": "MONMOUTH",
+      "municipality": "Middletown Township",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_MIDDLETOWN_TOWNSHIP"
+    },
+    "1333": {
+      "county": "MONMOUTH",
+      "municipality": "Millstone Township",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_MILLSTONE_TOWNSHIP"
+    },
+    "1334": {
+      "county": "MONMOUTH",
+      "municipality": "Monmouth Beach Borough",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_MONMOUTH_BEACH_BOROUGH"
+    },
+    "1335": {
+      "county": "MONMOUTH",
+      "municipality": "Neptune Township",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_NEPTUNE_TOWNSHIP"
+    },
+    "1336": {
+      "county": "MONMOUTH",
+      "municipality": "Neptune City Borough",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_NEPTUNE_CITY_BOROUGH"
+    },
+    "1337": {
+      "county": "MONMOUTH",
+      "municipality": "Ocean Township",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_OCEAN_TOWNSHIP"
+    },
+    "1338": {
+      "county": "MONMOUTH",
+      "municipality": "Oceanport Borough",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_OCEANPORT_BOROUGH"
+    },
+    "1339": {
+      "county": "MONMOUTH",
+      "municipality": "Red Bank Borough",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_RED_BANK_BOROUGH"
+    },
+    "1340": {
+      "county": "MONMOUTH",
+      "municipality": "Roosevelt Borough",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_ROOSEVELT_BOROUGH"
+    },
+    "1341": {
+      "county": "MONMOUTH",
+      "municipality": "Rumson Borough",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_RUMSON_BOROUGH"
+    },
+    "1342": {
+      "county": "MONMOUTH",
+      "municipality": "Sea Bright Borough",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_SEA_BRIGHT_BOROUGH"
+    },
+    "1343": {
+      "county": "MONMOUTH",
+      "municipality": "Sea Girt Borough",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_SEA_GIRT_BOROUGH"
+    },
+    "1344": {
+      "county": "MONMOUTH",
+      "municipality": "Shrewsbury Borough",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_SHREWSBURY_BOROUGH"
+    },
+    "1345": {
+      "county": "MONMOUTH",
+      "municipality": "Shrewsbury Township",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_SHREWSBURY_TOWNSHIP"
+    },
+    "1346": {
+      "county": "MONMOUTH",
+      "municipality": "Lake Como Borough",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_LAKE_COMO_BOROUGH"
+    },
+    "1347": {
+      "county": "MONMOUTH",
+      "municipality": "Spring Lake Borough",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_SPRING_LAKE_BOROUGH"
+    },
+    "1348": {
+      "county": "MONMOUTH",
+      "municipality": "Spring Lake Heights Bor",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_SPRING_LAKE_HEIGHTS_BOR"
+    },
+    "1349": {
+      "county": "MONMOUTH",
+      "municipality": "Tinton Falls Borough",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_TINTON_FALLS_BOROUGH"
+    },
+    "1350": {
+      "county": "MONMOUTH",
+      "municipality": "Union Beach Borough",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_UNION_BEACH_BOROUGH"
+    },
+    "1351": {
+      "county": "MONMOUTH",
+      "municipality": "Upper Freehold Township",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_UPPER_FREEHOLD_TOWNSHIP"
+    },
+    "1352": {
+      "county": "MONMOUTH",
+      "municipality": "Wall Township",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_WALL_TOWNSHIP"
+    },
+    "1353": {
+      "county": "MONMOUTH",
+      "municipality": "West Long Branch Borough",
+      "aprilCounty": "STATE_NJ_MONMOUTH",
+      "aprilMunicipality": "STATE_NJ_MONMOUTH_COUNTY_WEST_LONG_BRANCH_BOROUGH"
+    },
+    "1401": {
+      "county": "MORRIS",
+      "municipality": "Boonton Town",
+      "aprilCounty": "STATE_NJ_MORRIS",
+      "aprilMunicipality": "STATE_NJ_MORRIS_COUNTY_BOONTON_TOWN"
+    },
+    "1402": {
+      "county": "MORRIS",
+      "municipality": "Boonton Township",
+      "aprilCounty": "STATE_NJ_MORRIS",
+      "aprilMunicipality": "STATE_NJ_MORRIS_COUNTY_BOONTON_TOWNSHIP"
+    },
+    "1403": {
+      "county": "MORRIS",
+      "municipality": "Butler Borough",
+      "aprilCounty": "STATE_NJ_MORRIS",
+      "aprilMunicipality": "STATE_NJ_MORRIS_COUNTY_BUTLER_BOROUGH"
+    },
+    "1404": {
+      "county": "MORRIS",
+      "municipality": "Chatham Borough",
+      "aprilCounty": "STATE_NJ_MORRIS",
+      "aprilMunicipality": "STATE_NJ_MORRIS_COUNTY_CHATHAM_BOROUGH"
+    },
+    "1405": {
+      "county": "MORRIS",
+      "municipality": "Chatham Township",
+      "aprilCounty": "STATE_NJ_MORRIS",
+      "aprilMunicipality": "STATE_NJ_MORRIS_COUNTY_CHATHAM_TOWNSHIP"
+    },
+    "1406": {
+      "county": "MORRIS",
+      "municipality": "Chester Borough",
+      "aprilCounty": "STATE_NJ_MORRIS",
+      "aprilMunicipality": "STATE_NJ_MORRIS_COUNTY_CHESTER_BOROUGH"
+    },
+    "1407": {
+      "county": "MORRIS",
+      "municipality": "Chester Township",
+      "aprilCounty": "STATE_NJ_MORRIS",
+      "aprilMunicipality": "STATE_NJ_MORRIS_COUNTY_CHESTER_TOWNSHIP"
+    },
+    "1408": {
+      "county": "MORRIS",
+      "municipality": "Denville Township",
+      "aprilCounty": "STATE_NJ_MORRIS",
+      "aprilMunicipality": "STATE_NJ_MORRIS_COUNTY_DENVILLE_TOWNSHIP"
+    },
+    "1409": {
+      "county": "MORRIS",
+      "municipality": "Dover Town",
+      "aprilCounty": "STATE_NJ_MORRIS",
+      "aprilMunicipality": "STATE_NJ_MORRIS_COUNTY_DOVER_TOWN"
+    },
+    "1410": {
+      "county": "MORRIS",
+      "municipality": "East Hanover Township",
+      "aprilCounty": "STATE_NJ_MORRIS",
+      "aprilMunicipality": "STATE_NJ_MORRIS_COUNTY_EAST_HANOVER_TOWNSHIP"
+    },
+    "1411": {
+      "county": "MORRIS",
+      "municipality": "Florham Park Borough",
+      "aprilCounty": "STATE_NJ_MORRIS",
+      "aprilMunicipality": "STATE_NJ_MORRIS_COUNTY_FLORHAM_PARK_BOROUGH"
+    },
+    "1412": {
+      "county": "MORRIS",
+      "municipality": "Hanover Township",
+      "aprilCounty": "STATE_NJ_MORRIS",
+      "aprilMunicipality": "STATE_NJ_MORRIS_COUNTY_HANOVER_TOWNSHIP"
+    },
+    "1413": {
+      "county": "MORRIS",
+      "municipality": "Harding Township",
+      "aprilCounty": "STATE_NJ_MORRIS",
+      "aprilMunicipality": "STATE_NJ_MORRIS_COUNTY_HARDING_TOWNSHIP"
+    },
+    "1414": {
+      "county": "MORRIS",
+      "municipality": "Jefferson Township",
+      "aprilCounty": "STATE_NJ_MORRIS",
+      "aprilMunicipality": "STATE_NJ_MORRIS_COUNTY_JEFFERSON_TOWNSHIP"
+    },
+    "1415": {
+      "county": "MORRIS",
+      "municipality": "Kinnelon Borough",
+      "aprilCounty": "STATE_NJ_MORRIS",
+      "aprilMunicipality": "STATE_NJ_MORRIS_COUNTY_KINNELON_BOROUGH"
+    },
+    "1416": {
+      "county": "MORRIS",
+      "municipality": "Lincoln Park Borough",
+      "aprilCounty": "STATE_NJ_MORRIS",
+      "aprilMunicipality": "STATE_NJ_MORRIS_COUNTY_LINCOLN_PARK_BOROUGH"
+    },
+    "1417": {
+      "county": "MORRIS",
+      "municipality": "Madison Borough",
+      "aprilCounty": "STATE_NJ_MORRIS",
+      "aprilMunicipality": "STATE_NJ_MORRIS_COUNTY_MADISON_BOROUGH"
+    },
+    "1418": {
+      "county": "MORRIS",
+      "municipality": "Mendham Borough",
+      "aprilCounty": "STATE_NJ_MORRIS",
+      "aprilMunicipality": "STATE_NJ_MORRIS_COUNTY_MENDHAM_BOROUGH"
+    },
+    "1419": {
+      "county": "MORRIS",
+      "municipality": "Mendham Township",
+      "aprilCounty": "STATE_NJ_MORRIS",
+      "aprilMunicipality": "STATE_NJ_MORRIS_COUNTY_MENDHAM_TOWNSHIP"
+    },
+    "1420": {
+      "county": "MORRIS",
+      "municipality": "Mine Hill Township",
+      "aprilCounty": "STATE_NJ_MORRIS",
+      "aprilMunicipality": "STATE_NJ_MORRIS_COUNTY_MINE_HILL_TOWNSHIP"
+    },
+    "1421": {
+      "county": "MORRIS",
+      "municipality": "Montville Township",
+      "aprilCounty": "STATE_NJ_MORRIS",
+      "aprilMunicipality": "STATE_NJ_MORRIS_COUNTY_MONTVILLE_TOWNSHIP"
+    },
+    "1422": {
+      "county": "MORRIS",
+      "municipality": "Morris Township",
+      "aprilCounty": "STATE_NJ_MORRIS",
+      "aprilMunicipality": "STATE_NJ_MORRIS_COUNTY_MORRIS_TOWNSHIP"
+    },
+    "1423": {
+      "county": "MORRIS",
+      "municipality": "Morris Plains Borough",
+      "aprilCounty": "STATE_NJ_MORRIS",
+      "aprilMunicipality": "STATE_NJ_MORRIS_COUNTY_MORRIS_PLAINS_BOROUGH"
+    },
+    "1424": {
+      "county": "MORRIS",
+      "municipality": "Morristown Town",
+      "aprilCounty": "STATE_NJ_MORRIS",
+      "aprilMunicipality": "STATE_NJ_MORRIS_COUNTY_MORRISTOWN_TOWN"
+    },
+    "1425": {
+      "county": "MORRIS",
+      "municipality": "Mountain Lakes Borough",
+      "aprilCounty": "STATE_NJ_MORRIS",
+      "aprilMunicipality": "STATE_NJ_MORRIS_COUNTY_MOUNTAIN_LAKES_BOROUGH"
+    },
+    "1426": {
+      "county": "MORRIS",
+      "municipality": "Mount Arlington Borough",
+      "aprilCounty": "STATE_NJ_MORRIS",
+      "aprilMunicipality": "STATE_NJ_MORRIS_COUNTY_MOUNT_ARLINGTON_BOROUGH"
+    },
+    "1427": {
+      "county": "MORRIS",
+      "municipality": "Mount Olive Township",
+      "aprilCounty": "STATE_NJ_MORRIS",
+      "aprilMunicipality": "STATE_NJ_MORRIS_COUNTY_MOUNT_OLIVE_TOWNSHIP"
+    },
+    "1428": {
+      "county": "MORRIS",
+      "municipality": "Netcong Borough",
+      "aprilCounty": "STATE_NJ_MORRIS",
+      "aprilMunicipality": "STATE_NJ_MORRIS_COUNTY_NETCONG_BOROUGH"
+    },
+    "1429": {
+      "county": "MORRIS",
+      "municipality": "Parsippany Tr Hls Township",
+      "aprilCounty": "STATE_NJ_MORRIS",
+      "aprilMunicipality": "STATE_NJ_MORRIS_COUNTY_PARSIPPANY_TR_HLS_TOWNSHIP"
+    },
+    "1430": {
+      "county": "MORRIS",
+      "municipality": "Long Hill Township",
+      "aprilCounty": "STATE_NJ_MORRIS",
+      "aprilMunicipality": "STATE_NJ_MORRIS_COUNTY_LONG_HILL_TOWNSHIP"
+    },
+    "1431": {
+      "county": "MORRIS",
+      "municipality": "Pequannock Township",
+      "aprilCounty": "STATE_NJ_MORRIS",
+      "aprilMunicipality": "STATE_NJ_MORRIS_COUNTY_PEQUANNOCK_TOWNSHIP"
+    },
+    "1432": {
+      "county": "MORRIS",
+      "municipality": "Randolph Township",
+      "aprilCounty": "STATE_NJ_MORRIS",
+      "aprilMunicipality": "STATE_NJ_MORRIS_COUNTY_RANDOLPH_TOWNSHIP"
+    },
+    "1433": {
+      "county": "MORRIS",
+      "municipality": "Riverdale Borough",
+      "aprilCounty": "STATE_NJ_MORRIS",
+      "aprilMunicipality": "STATE_NJ_MORRIS_COUNTY_RIVERDALE_BOROUGH"
+    },
+    "1434": {
+      "county": "MORRIS",
+      "municipality": "Rockaway Borough",
+      "aprilCounty": "STATE_NJ_MORRIS",
+      "aprilMunicipality": "STATE_NJ_MORRIS_COUNTY_ROCKAWAY_BOROUGH"
+    },
+    "1435": {
+      "county": "MORRIS",
+      "municipality": "Rockaway Township",
+      "aprilCounty": "STATE_NJ_MORRIS",
+      "aprilMunicipality": "STATE_NJ_MORRIS_COUNTY_ROCKAWAY_TOWNSHIP"
+    },
+    "1436": {
+      "county": "MORRIS",
+      "municipality": "Roxbury Township",
+      "aprilCounty": "STATE_NJ_MORRIS",
+      "aprilMunicipality": "STATE_NJ_MORRIS_COUNTY_ROXBURY_TOWNSHIP"
+    },
+    "1437": {
+      "county": "MORRIS",
+      "municipality": "Victory Gardens Borough",
+      "aprilCounty": "STATE_NJ_MORRIS",
+      "aprilMunicipality": "STATE_NJ_MORRIS_COUNTY_VICTORY_GARDENS_BOROUGH"
+    },
+    "1438": {
+      "county": "MORRIS",
+      "municipality": "Washington Township",
+      "aprilCounty": "STATE_NJ_MORRIS",
+      "aprilMunicipality": "STATE_NJ_MORRIS_COUNTY_WASHINGTON_TOWNSHIP"
+    },
+    "1439": {
+      "county": "MORRIS",
+      "municipality": "Wharton Borough",
+      "aprilCounty": "STATE_NJ_MORRIS",
+      "aprilMunicipality": "STATE_NJ_MORRIS_COUNTY_WHARTON_BOROUGH"
+    },
+    "1501": {
+      "county": "OCEAN",
+      "municipality": "Barnegat Township",
+      "aprilCounty": "STATE_NJ_OCEAN",
+      "aprilMunicipality": "STATE_NJ_OCEAN_COUNTY_BARNEGAT_TOWNSHIP"
+    },
+    "1502": {
+      "county": "OCEAN",
+      "municipality": "Barnegat Light Borough",
+      "aprilCounty": "STATE_NJ_OCEAN",
+      "aprilMunicipality": "STATE_NJ_OCEAN_COUNTY_BARNEGAT_LIGHT_BOROUGH"
+    },
+    "1503": {
+      "county": "OCEAN",
+      "municipality": "Bay Head Borough",
+      "aprilCounty": "STATE_NJ_OCEAN",
+      "aprilMunicipality": "STATE_NJ_OCEAN_COUNTY_BAY_HEAD_BOROUGH"
+    },
+    "1504": {
+      "county": "OCEAN",
+      "municipality": "Beach Haven Borough",
+      "aprilCounty": "STATE_NJ_OCEAN",
+      "aprilMunicipality": "STATE_NJ_OCEAN_COUNTY_BEACH_HAVEN_BOROUGH"
+    },
+    "1505": {
+      "county": "OCEAN",
+      "municipality": "Beachwood Borough",
+      "aprilCounty": "STATE_NJ_OCEAN",
+      "aprilMunicipality": "STATE_NJ_OCEAN_COUNTY_BEACHWOOD_BOROUGH"
+    },
+    "1506": {
+      "county": "OCEAN",
+      "municipality": "Berkeley Township",
+      "aprilCounty": "STATE_NJ_OCEAN",
+      "aprilMunicipality": "STATE_NJ_OCEAN_COUNTY_BERKELEY_TOWNSHIP"
+    },
+    "1507": {
+      "county": "OCEAN",
+      "municipality": "Brick Township",
+      "aprilCounty": "STATE_NJ_OCEAN",
+      "aprilMunicipality": "STATE_NJ_OCEAN_COUNTY_BRICK_TOWNSHIP"
+    },
+    "1508": {
+      "county": "OCEAN",
+      "municipality": "Toms River Township",
+      "aprilCounty": "STATE_NJ_OCEAN",
+      "aprilMunicipality": "STATE_NJ_OCEAN_COUNTY_TOMS_RIVER_TOWNSHIP"
+    },
+    "1509": {
+      "county": "OCEAN",
+      "municipality": "Eagleswood Township",
+      "aprilCounty": "STATE_NJ_OCEAN",
+      "aprilMunicipality": "STATE_NJ_OCEAN_COUNTY_EAGLESWOOD_TOWNSHIP"
+    },
+    "1510": {
+      "county": "OCEAN",
+      "municipality": "Harvey Cedars Borough",
+      "aprilCounty": "STATE_NJ_OCEAN",
+      "aprilMunicipality": "STATE_NJ_OCEAN_COUNTY_HARVEY_CEDARS_BOROUGH"
+    },
+    "1511": {
+      "county": "OCEAN",
+      "municipality": "Island Heights Borough",
+      "aprilCounty": "STATE_NJ_OCEAN",
+      "aprilMunicipality": "STATE_NJ_OCEAN_COUNTY_ISLAND_HEIGHTS_BOROUGH"
+    },
+    "1512": {
+      "county": "OCEAN",
+      "municipality": "Jackson Township",
+      "aprilCounty": "STATE_NJ_OCEAN",
+      "aprilMunicipality": "STATE_NJ_OCEAN_COUNTY_JACKSON_TOWNSHIP"
+    },
+    "1513": {
+      "county": "OCEAN",
+      "municipality": "Lacey Township",
+      "aprilCounty": "STATE_NJ_OCEAN",
+      "aprilMunicipality": "STATE_NJ_OCEAN_COUNTY_LACEY_TOWNSHIP"
+    },
+    "1514": {
+      "county": "OCEAN",
+      "municipality": "Lakehurst Borough",
+      "aprilCounty": "STATE_NJ_OCEAN",
+      "aprilMunicipality": "STATE_NJ_OCEAN_COUNTY_LAKEHURST_BOROUGH"
+    },
+    "1515": {
+      "county": "OCEAN",
+      "municipality": "Lakewood Township",
+      "aprilCounty": "STATE_NJ_OCEAN",
+      "aprilMunicipality": "STATE_NJ_OCEAN_COUNTY_LAKEWOOD_TOWNSHIP"
+    },
+    "1516": {
+      "county": "OCEAN",
+      "municipality": "Lavallette Borough",
+      "aprilCounty": "STATE_NJ_OCEAN",
+      "aprilMunicipality": "STATE_NJ_OCEAN_COUNTY_LAVALLETTE_BOROUGH"
+    },
+    "1517": {
+      "county": "OCEAN",
+      "municipality": "Little Egg Harbor Township",
+      "aprilCounty": "STATE_NJ_OCEAN",
+      "aprilMunicipality": "STATE_NJ_OCEAN_COUNTY_LITTLE_EGG_HARBOR_TOWNSHIP"
+    },
+    "1518": {
+      "county": "OCEAN",
+      "municipality": "Long Beach Township",
+      "aprilCounty": "STATE_NJ_OCEAN",
+      "aprilMunicipality": "STATE_NJ_OCEAN_COUNTY_LONG_BEACH_TOWNSHIP"
+    },
+    "1519": {
+      "county": "OCEAN",
+      "municipality": "Manchester Township",
+      "aprilCounty": "STATE_NJ_OCEAN",
+      "aprilMunicipality": "STATE_NJ_OCEAN_COUNTY_MANCHESTER_TOWNSHIP"
+    },
+    "1520": {
+      "county": "OCEAN",
+      "municipality": "Mantoloking Borough",
+      "aprilCounty": "STATE_NJ_OCEAN",
+      "aprilMunicipality": "STATE_NJ_OCEAN_COUNTY_MANTOLOKING_BOROUGH"
+    },
+    "1521": {
+      "county": "OCEAN",
+      "municipality": "Ocean Township",
+      "aprilCounty": "STATE_NJ_OCEAN",
+      "aprilMunicipality": "STATE_NJ_OCEAN_COUNTY_OCEAN_TOWNSHIP"
+    },
+    "1522": {
+      "county": "OCEAN",
+      "municipality": "Ocean Gate Borough",
+      "aprilCounty": "STATE_NJ_OCEAN",
+      "aprilMunicipality": "STATE_NJ_OCEAN_COUNTY_OCEAN_GATE_BOROUGH"
+    },
+    "1523": {
+      "county": "OCEAN",
+      "municipality": "Pine Beach Borough",
+      "aprilCounty": "STATE_NJ_OCEAN",
+      "aprilMunicipality": "STATE_NJ_OCEAN_COUNTY_PINE_BEACH_BOROUGH"
+    },
+    "1524": {
+      "county": "OCEAN",
+      "municipality": "Plumsted Township",
+      "aprilCounty": "STATE_NJ_OCEAN",
+      "aprilMunicipality": "STATE_NJ_OCEAN_COUNTY_PLUMSTED_TOWNSHIP"
+    },
+    "1525": {
+      "county": "OCEAN",
+      "municipality": "Point Pleasant Borough",
+      "aprilCounty": "STATE_NJ_OCEAN",
+      "aprilMunicipality": "STATE_NJ_OCEAN_COUNTY_POINT_PLEASANT_BOROUGH"
+    },
+    "1526": {
+      "county": "OCEAN",
+      "municipality": "Pt Pleasant Beach Borough",
+      "aprilCounty": "STATE_NJ_OCEAN",
+      "aprilMunicipality": "STATE_NJ_OCEAN_COUNTY_PT_PLEASANT_BEACH_BOROUGH"
+    },
+    "1527": {
+      "county": "OCEAN",
+      "municipality": "Seaside Heights Borough",
+      "aprilCounty": "STATE_NJ_OCEAN",
+      "aprilMunicipality": "STATE_NJ_OCEAN_COUNTY_SEASIDE_HEIGHTS_BOROUGH"
+    },
+    "1528": {
+      "county": "OCEAN",
+      "municipality": "Seaside Park Borough",
+      "aprilCounty": "STATE_NJ_OCEAN",
+      "aprilMunicipality": "STATE_NJ_OCEAN_COUNTY_SEASIDE_PARK_BOROUGH"
+    },
+    "1529": {
+      "county": "OCEAN",
+      "municipality": "Ship Bottom Borough",
+      "aprilCounty": "STATE_NJ_OCEAN",
+      "aprilMunicipality": "STATE_NJ_OCEAN_COUNTY_SHIP_BOTTOM_BOROUGH"
+    },
+    "1530": {
+      "county": "OCEAN",
+      "municipality": "South Toms River Borough",
+      "aprilCounty": "STATE_NJ_OCEAN",
+      "aprilMunicipality": "STATE_NJ_OCEAN_COUNTY_SOUTH_TOMS_RIVER_BOROUGH"
+    },
+    "1531": {
+      "county": "OCEAN",
+      "municipality": "Stafford Township",
+      "aprilCounty": "STATE_NJ_OCEAN",
+      "aprilMunicipality": "STATE_NJ_OCEAN_COUNTY_STAFFORD_TOWNSHIP"
+    },
+    "1532": {
+      "county": "OCEAN",
+      "municipality": "Surf City Borough",
+      "aprilCounty": "STATE_NJ_OCEAN",
+      "aprilMunicipality": "STATE_NJ_OCEAN_COUNTY_SURF_CITY_BOROUGH"
+    },
+    "1533": {
+      "county": "OCEAN",
+      "municipality": "Tuckerton Borough",
+      "aprilCounty": "STATE_NJ_OCEAN",
+      "aprilMunicipality": "STATE_NJ_OCEAN_COUNTY_TUCKERTON_BOROUGH"
+    },
+    "1601": {
+      "county": "PASSAIC",
+      "municipality": "Bloomingdale Borough",
+      "aprilCounty": "STATE_NJ_PASSAIC",
+      "aprilMunicipality": "STATE_NJ_PASSAIC_COUNTY_BLOOMINGDALE_BOROUGH"
+    },
+    "1602": {
+      "county": "PASSAIC",
+      "municipality": "Clifton City",
+      "aprilCounty": "STATE_NJ_PASSAIC",
+      "aprilMunicipality": "STATE_NJ_PASSAIC_COUNTY_CLIFTON_CITY"
+    },
+    "1603": {
+      "county": "PASSAIC",
+      "municipality": "Haledon Borough",
+      "aprilCounty": "STATE_NJ_PASSAIC",
+      "aprilMunicipality": "STATE_NJ_PASSAIC_COUNTY_HALEDON_BOROUGH"
+    },
+    "1604": {
+      "county": "PASSAIC",
+      "municipality": "Hawthorne Borough",
+      "aprilCounty": "STATE_NJ_PASSAIC",
+      "aprilMunicipality": "STATE_NJ_PASSAIC_COUNTY_HAWTHORNE_BOROUGH"
+    },
+    "1605": {
+      "county": "PASSAIC",
+      "municipality": "Little Falls Township",
+      "aprilCounty": "STATE_NJ_PASSAIC",
+      "aprilMunicipality": "STATE_NJ_PASSAIC_COUNTY_LITTLE_FALLS_TOWNSHIP"
+    },
+    "1606": {
+      "county": "PASSAIC",
+      "municipality": "North Haledon Borough",
+      "aprilCounty": "STATE_NJ_PASSAIC",
+      "aprilMunicipality": "STATE_NJ_PASSAIC_COUNTY_NORTH_HALEDON_BOROUGH"
+    },
+    "1607": {
+      "county": "PASSAIC",
+      "municipality": "Passaic City",
+      "aprilCounty": "STATE_NJ_PASSAIC",
+      "aprilMunicipality": "STATE_NJ_PASSAIC_COUNTY_PASSAIC_CITY"
+    },
+    "1608": {
+      "county": "PASSAIC",
+      "municipality": "Paterson City",
+      "aprilCounty": "STATE_NJ_PASSAIC",
+      "aprilMunicipality": "STATE_NJ_PASSAIC_COUNTY_PATERSON_CITY"
+    },
+    "1609": {
+      "county": "PASSAIC",
+      "municipality": "Pompton Lakes Borough",
+      "aprilCounty": "STATE_NJ_PASSAIC",
+      "aprilMunicipality": "STATE_NJ_PASSAIC_COUNTY_POMPTON_LAKES_BOROUGH"
+    },
+    "1610": {
+      "county": "PASSAIC",
+      "municipality": "Prospect Park Borough",
+      "aprilCounty": "STATE_NJ_PASSAIC",
+      "aprilMunicipality": "STATE_NJ_PASSAIC_COUNTY_PROSPECT_PARK_BOROUGH"
+    },
+    "1611": {
+      "county": "PASSAIC",
+      "municipality": "Ringwood Borough",
+      "aprilCounty": "STATE_NJ_PASSAIC",
+      "aprilMunicipality": "STATE_NJ_PASSAIC_COUNTY_RINGWOOD_BOROUGH"
+    },
+    "1612": {
+      "county": "PASSAIC",
+      "municipality": "Totowa Borough",
+      "aprilCounty": "STATE_NJ_PASSAIC",
+      "aprilMunicipality": "STATE_NJ_PASSAIC_COUNTY_TOTOWA_BOROUGH"
+    },
+    "1613": {
+      "county": "PASSAIC",
+      "municipality": "Wanaque Borough",
+      "aprilCounty": "STATE_NJ_PASSAIC",
+      "aprilMunicipality": "STATE_NJ_PASSAIC_COUNTY_WANAQUE_BOROUGH"
+    },
+    "1614": {
+      "county": "PASSAIC",
+      "municipality": "Wayne Township",
+      "aprilCounty": "STATE_NJ_PASSAIC",
+      "aprilMunicipality": "STATE_NJ_PASSAIC_COUNTY_WAYNE_TOWNSHIP"
+    },
+    "1615": {
+      "county": "PASSAIC",
+      "municipality": "West Milford Township",
+      "aprilCounty": "STATE_NJ_PASSAIC",
+      "aprilMunicipality": "STATE_NJ_PASSAIC_COUNTY_WEST_MILFORD_TOWNSHIP"
+    },
+    "1616": {
+      "county": "PASSAIC",
+      "municipality": "Woodland Park Borough",
+      "aprilCounty": "STATE_NJ_PASSAIC",
+      "aprilMunicipality": "STATE_NJ_PASSAIC_COUNTY_WOODLAND_PARK_BOROUGH"
+    },
+    "1701": {
+      "county": "SALEM",
+      "municipality": "Alloway Township",
+      "aprilCounty": "STATE_NJ_SALEM",
+      "aprilMunicipality": "STATE_NJ_SALEM_COUNTY_ALLOWAY_TOWNSHIP"
+    },
+    "1702": {
+      "county": "SALEM",
+      "municipality": "Carneys Point Township",
+      "aprilCounty": "STATE_NJ_SALEM",
+      "aprilMunicipality": "STATE_NJ_SALEM_COUNTY_CARNEYS_POINT_TOWNSHIP"
+    },
+    "1703": {
+      "county": "SALEM",
+      "municipality": "Elmer Borough",
+      "aprilCounty": "STATE_NJ_SALEM",
+      "aprilMunicipality": "STATE_NJ_SALEM_COUNTY_ELMER_BOROUGH"
+    },
+    "1704": {
+      "county": "SALEM",
+      "municipality": "Elsinboro Township",
+      "aprilCounty": "STATE_NJ_SALEM",
+      "aprilMunicipality": "STATE_NJ_SALEM_COUNTY_ELSINBORO_TOWNSHIP"
+    },
+    "1705": {
+      "county": "SALEM",
+      "municipality": "Lower Alloway Creek Township",
+      "aprilCounty": "STATE_NJ_SALEM",
+      "aprilMunicipality": "STATE_NJ_SALEM_COUNTY_LOWER_ALLOWAY_CREEK_TOWNSHIP"
+    },
+    "1706": {
+      "county": "SALEM",
+      "municipality": "Mannington Township",
+      "aprilCounty": "STATE_NJ_SALEM",
+      "aprilMunicipality": "STATE_NJ_SALEM_COUNTY_MANNINGTON_TOWNSHIP"
+    },
+    "1707": {
+      "county": "SALEM",
+      "municipality": "Oldmans Township",
+      "aprilCounty": "STATE_NJ_SALEM",
+      "aprilMunicipality": "STATE_NJ_SALEM_COUNTY_OLDMANS_TOWNSHIP"
+    },
+    "1708": {
+      "county": "SALEM",
+      "municipality": "Penns Grove Borough",
+      "aprilCounty": "STATE_NJ_SALEM",
+      "aprilMunicipality": "STATE_NJ_SALEM_COUNTY_PENNS_GROVE_BOROUGH"
+    },
+    "1709": {
+      "county": "SALEM",
+      "municipality": "Pennsville Township",
+      "aprilCounty": "STATE_NJ_SALEM",
+      "aprilMunicipality": "STATE_NJ_SALEM_COUNTY_PENNSVILLE_TOWNSHIP"
+    },
+    "1710": {
+      "county": "SALEM",
+      "municipality": "Pilesgrove Township",
+      "aprilCounty": "STATE_NJ_SALEM",
+      "aprilMunicipality": "STATE_NJ_SALEM_COUNTY_PILESGROVE_TOWNSHIP"
+    },
+    "1711": {
+      "county": "SALEM",
+      "municipality": "Pittsgrove Township",
+      "aprilCounty": "STATE_NJ_SALEM",
+      "aprilMunicipality": "STATE_NJ_SALEM_COUNTY_PITTSGROVE_TOWNSHIP"
+    },
+    "1712": {
+      "county": "SALEM",
+      "municipality": "Quinton Township",
+      "aprilCounty": "STATE_NJ_SALEM",
+      "aprilMunicipality": "STATE_NJ_SALEM_COUNTY_QUINTON_TOWNSHIP"
+    },
+    "1713": {
+      "county": "SALEM",
+      "municipality": "Salem City",
+      "aprilCounty": "STATE_NJ_SALEM",
+      "aprilMunicipality": "STATE_NJ_SALEM_COUNTY_SALEM_CITY"
+    },
+    "1714": {
+      "county": "SALEM",
+      "municipality": "Upper Pittsgrove Township",
+      "aprilCounty": "STATE_NJ_SALEM",
+      "aprilMunicipality": "STATE_NJ_SALEM_COUNTY_UPPER_PITTSGROVE_TOWNSHIP"
+    },
+    "1715": {
+      "county": "SALEM",
+      "municipality": "Woodstown Borough",
+      "aprilCounty": "STATE_NJ_SALEM",
+      "aprilMunicipality": "STATE_NJ_SALEM_COUNTY_WOODSTOWN_BOROUGH"
+    },
+    "1801": {
+      "county": "SOMERSET",
+      "municipality": "Bedminster Township",
+      "aprilCounty": "STATE_NJ_SOMERSET",
+      "aprilMunicipality": "STATE_NJ_SOMERSET_COUNTY_BEDMINSTER_TOWNSHIP"
+    },
+    "1802": {
+      "county": "SOMERSET",
+      "municipality": "Bernards Township",
+      "aprilCounty": "STATE_NJ_SOMERSET",
+      "aprilMunicipality": "STATE_NJ_SOMERSET_COUNTY_BERNARDS_TOWNSHIP"
+    },
+    "1803": {
+      "county": "SOMERSET",
+      "municipality": "Bernardsville Borough",
+      "aprilCounty": "STATE_NJ_SOMERSET",
+      "aprilMunicipality": "STATE_NJ_SOMERSET_COUNTY_BERNARDSVILLE_BOROUGH"
+    },
+    "1804": {
+      "county": "SOMERSET",
+      "municipality": "Bound Brook Borough",
+      "aprilCounty": "STATE_NJ_SOMERSET",
+      "aprilMunicipality": "STATE_NJ_SOMERSET_COUNTY_BOUND_BROOK_BOROUGH"
+    },
+    "1805": {
+      "county": "SOMERSET",
+      "municipality": "Branchburg Township",
+      "aprilCounty": "STATE_NJ_SOMERSET",
+      "aprilMunicipality": "STATE_NJ_SOMERSET_COUNTY_BRANCHBURG_TOWNSHIP"
+    },
+    "1806": {
+      "county": "SOMERSET",
+      "municipality": "Bridgewater Township",
+      "aprilCounty": "STATE_NJ_SOMERSET",
+      "aprilMunicipality": "STATE_NJ_SOMERSET_COUNTY_BRIDGEWATER_TOWNSHIP"
+    },
+    "1807": {
+      "county": "SOMERSET",
+      "municipality": "Far Hills Borough",
+      "aprilCounty": "STATE_NJ_SOMERSET",
+      "aprilMunicipality": "STATE_NJ_SOMERSET_COUNTY_FAR_HILLS_BOROUGH"
+    },
+    "1808": {
+      "county": "SOMERSET",
+      "municipality": "Franklin Township",
+      "aprilCounty": "STATE_NJ_SOMERSET",
+      "aprilMunicipality": "STATE_NJ_SOMERSET_COUNTY_FRANKLIN_TOWNSHIP"
+    },
+    "1809": {
+      "county": "SOMERSET",
+      "municipality": "Green Brook Township",
+      "aprilCounty": "STATE_NJ_SOMERSET",
+      "aprilMunicipality": "STATE_NJ_SOMERSET_COUNTY_GREEN_BROOK_TOWNSHIP"
+    },
+    "1810": {
+      "county": "SOMERSET",
+      "municipality": "Hillsborough Township",
+      "aprilCounty": "STATE_NJ_SOMERSET",
+      "aprilMunicipality": "STATE_NJ_SOMERSET_COUNTY_HILLSBOROUGH_TOWNSHIP"
+    },
+    "1811": {
+      "county": "SOMERSET",
+      "municipality": "Manville Borough",
+      "aprilCounty": "STATE_NJ_SOMERSET",
+      "aprilMunicipality": "STATE_NJ_SOMERSET_COUNTY_MANVILLE_BOROUGH"
+    },
+    "1812": {
+      "county": "SOMERSET",
+      "municipality": "Millstone Borough",
+      "aprilCounty": "STATE_NJ_SOMERSET",
+      "aprilMunicipality": "STATE_NJ_SOMERSET_COUNTY_MILLSTONE_BOROUGH"
+    },
+    "1813": {
+      "county": "SOMERSET",
+      "municipality": "Montgomery Township",
+      "aprilCounty": "STATE_NJ_SOMERSET",
+      "aprilMunicipality": "STATE_NJ_SOMERSET_COUNTY_MONTGOMERY_TOWNSHIP"
+    },
+    "1814": {
+      "county": "SOMERSET",
+      "municipality": "North Plainfield Borough",
+      "aprilCounty": "STATE_NJ_SOMERSET",
+      "aprilMunicipality": "STATE_NJ_SOMERSET_COUNTY_NORTH_PLAINFIELD_BOROUGH"
+    },
+    "1815": {
+      "county": "SOMERSET",
+      "municipality": "Peapack Gladstone Borough",
+      "aprilCounty": "STATE_NJ_SOMERSET",
+      "aprilMunicipality": "STATE_NJ_SOMERSET_COUNTY_PEAPACK_GLADSTONE_BOROUGH"
+    },
+    "1816": {
+      "county": "SOMERSET",
+      "municipality": "Raritan Borough",
+      "aprilCounty": "STATE_NJ_SOMERSET",
+      "aprilMunicipality": "STATE_NJ_SOMERSET_COUNTY_RARITAN_BOROUGH"
+    },
+    "1817": {
+      "county": "SOMERSET",
+      "municipality": "Rocky Hill Borough",
+      "aprilCounty": "STATE_NJ_SOMERSET",
+      "aprilMunicipality": "STATE_NJ_SOMERSET_COUNTY_ROCKY_HILL_BOROUGH"
+    },
+    "1818": {
+      "county": "SOMERSET",
+      "municipality": "Somerville Borough",
+      "aprilCounty": "STATE_NJ_SOMERSET",
+      "aprilMunicipality": "STATE_NJ_SOMERSET_COUNTY_SOMERVILLE_BOROUGH"
+    },
+    "1819": {
+      "county": "SOMERSET",
+      "municipality": "So Bound Brook Borough",
+      "aprilCounty": "STATE_NJ_SOMERSET",
+      "aprilMunicipality": "STATE_NJ_SOMERSET_COUNTY_SO_BOUND_BROOK_BOROUGH"
+    },
+    "1820": {
+      "county": "SOMERSET",
+      "municipality": "Warren Township",
+      "aprilCounty": "STATE_NJ_SOMERSET",
+      "aprilMunicipality": "STATE_NJ_SOMERSET_COUNTY_WARREN_TOWNSHIP"
+    },
+    "1821": {
+      "county": "SOMERSET",
+      "municipality": "Watchung Borough",
+      "aprilCounty": "STATE_NJ_SOMERSET",
+      "aprilMunicipality": "STATE_NJ_SOMERSET_COUNTY_WATCHUNG_BOROUGH"
+    },
+    "1901": {
+      "county": "SUSSEX",
+      "municipality": "Andover Borough",
+      "aprilCounty": "STATE_NJ_SUSSEX",
+      "aprilMunicipality": "STATE_NJ_SUSSEX_COUNTY_ANDOVER_BOROUGH"
+    },
+    "1902": {
+      "county": "SUSSEX",
+      "municipality": "Andover Township",
+      "aprilCounty": "STATE_NJ_SUSSEX",
+      "aprilMunicipality": "STATE_NJ_SUSSEX_COUNTY_ANDOVER_TOWNSHIP"
+    },
+    "1903": {
+      "county": "SUSSEX",
+      "municipality": "Branchville Borough",
+      "aprilCounty": "STATE_NJ_SUSSEX",
+      "aprilMunicipality": "STATE_NJ_SUSSEX_COUNTY_BRANCHVILLE_BOROUGH"
+    },
+    "1904": {
+      "county": "SUSSEX",
+      "municipality": "Byram Township",
+      "aprilCounty": "STATE_NJ_SUSSEX",
+      "aprilMunicipality": "STATE_NJ_SUSSEX_COUNTY_BYRAM_TOWNSHIP"
+    },
+    "1905": {
+      "county": "SUSSEX",
+      "municipality": "Frankford Township",
+      "aprilCounty": "STATE_NJ_SUSSEX",
+      "aprilMunicipality": "STATE_NJ_SUSSEX_COUNTY_FRANKFORD_TOWNSHIP"
+    },
+    "1906": {
+      "county": "SUSSEX",
+      "municipality": "Franklin Borough",
+      "aprilCounty": "STATE_NJ_SUSSEX",
+      "aprilMunicipality": "STATE_NJ_SUSSEX_COUNTY_FRANKLIN_BOROUGH"
+    },
+    "1907": {
+      "county": "SUSSEX",
+      "municipality": "Fredon Township",
+      "aprilCounty": "STATE_NJ_SUSSEX",
+      "aprilMunicipality": "STATE_NJ_SUSSEX_COUNTY_FREDON_TOWNSHIP"
+    },
+    "1908": {
+      "county": "SUSSEX",
+      "municipality": "Green Township",
+      "aprilCounty": "STATE_NJ_SUSSEX",
+      "aprilMunicipality": "STATE_NJ_SUSSEX_COUNTY_GREEN_TOWNSHIP"
+    },
+    "1909": {
+      "county": "SUSSEX",
+      "municipality": "Hamburg Borough",
+      "aprilCounty": "STATE_NJ_SUSSEX",
+      "aprilMunicipality": "STATE_NJ_SUSSEX_COUNTY_HAMBURG_BOROUGH"
+    },
+    "1910": {
+      "county": "SUSSEX",
+      "municipality": "Hampton Township",
+      "aprilCounty": "STATE_NJ_SUSSEX",
+      "aprilMunicipality": "STATE_NJ_SUSSEX_COUNTY_HAMPTON_TOWNSHIP"
+    },
+    "1911": {
+      "county": "SUSSEX",
+      "municipality": "Hardyston Township",
+      "aprilCounty": "STATE_NJ_SUSSEX",
+      "aprilMunicipality": "STATE_NJ_SUSSEX_COUNTY_HARDYSTON_TOWNSHIP"
+    },
+    "1912": {
+      "county": "SUSSEX",
+      "municipality": "Hopatcong Borough",
+      "aprilCounty": "STATE_NJ_SUSSEX",
+      "aprilMunicipality": "STATE_NJ_SUSSEX_COUNTY_HOPATCONG_BOROUGH"
+    },
+    "1913": {
+      "county": "SUSSEX",
+      "municipality": "Lafayette Township",
+      "aprilCounty": "STATE_NJ_SUSSEX",
+      "aprilMunicipality": "STATE_NJ_SUSSEX_COUNTY_LAFAYETTE_TOWNSHIP"
+    },
+    "1914": {
+      "county": "SUSSEX",
+      "municipality": "Montague Township",
+      "aprilCounty": "STATE_NJ_SUSSEX",
+      "aprilMunicipality": "STATE_NJ_SUSSEX_COUNTY_MONTAGUE_TOWNSHIP"
+    },
+    "1915": {
+      "county": "SUSSEX",
+      "municipality": "Newton Town",
+      "aprilCounty": "STATE_NJ_SUSSEX",
+      "aprilMunicipality": "STATE_NJ_SUSSEX_COUNTY_NEWTON_TOWN"
+    },
+    "1916": {
+      "county": "SUSSEX",
+      "municipality": "Ogdensburg Borough",
+      "aprilCounty": "STATE_NJ_SUSSEX",
+      "aprilMunicipality": "STATE_NJ_SUSSEX_COUNTY_OGDENSBURG_BOROUGH"
+    },
+    "1917": {
+      "county": "SUSSEX",
+      "municipality": "Sandyston Township",
+      "aprilCounty": "STATE_NJ_SUSSEX",
+      "aprilMunicipality": "STATE_NJ_SUSSEX_COUNTY_SANDYSTON_TOWNSHIP"
+    },
+    "1918": {
+      "county": "SUSSEX",
+      "municipality": "Sparta Township",
+      "aprilCounty": "STATE_NJ_SUSSEX",
+      "aprilMunicipality": "STATE_NJ_SUSSEX_COUNTY_SPARTA_TOWNSHIP"
+    },
+    "1919": {
+      "county": "SUSSEX",
+      "municipality": "Stanhope Borough",
+      "aprilCounty": "STATE_NJ_SUSSEX",
+      "aprilMunicipality": "STATE_NJ_SUSSEX_COUNTY_STANHOPE_BOROUGH"
+    },
+    "1920": {
+      "county": "SUSSEX",
+      "municipality": "Stillwater Township",
+      "aprilCounty": "STATE_NJ_SUSSEX",
+      "aprilMunicipality": "STATE_NJ_SUSSEX_COUNTY_STILLWATER_TOWNSHIP"
+    },
+    "1921": {
+      "county": "SUSSEX",
+      "municipality": "Sussex Borough",
+      "aprilCounty": "STATE_NJ_SUSSEX",
+      "aprilMunicipality": "STATE_NJ_SUSSEX_COUNTY_SUSSEX_BOROUGH"
+    },
+    "1922": {
+      "county": "SUSSEX",
+      "municipality": "Vernon Township",
+      "aprilCounty": "STATE_NJ_SUSSEX",
+      "aprilMunicipality": "STATE_NJ_SUSSEX_COUNTY_VERNON_TOWNSHIP"
+    },
+    "1923": {
+      "county": "SUSSEX",
+      "municipality": "Walpack Township",
+      "aprilCounty": "STATE_NJ_SUSSEX",
+      "aprilMunicipality": "STATE_NJ_SUSSEX_COUNTY_WALPACK_TOWNSHIP"
+    },
+    "1924": {
+      "county": "SUSSEX",
+      "municipality": "Wantage Township",
+      "aprilCounty": "STATE_NJ_SUSSEX",
+      "aprilMunicipality": "STATE_NJ_SUSSEX_COUNTY_WANTAGE_TOWNSHIP"
+    },
+    "2001": {
+      "county": "UNION",
+      "municipality": "Berkeley Heights Township",
+      "aprilCounty": "STATE_NJ_UNION",
+      "aprilMunicipality": "STATE_NJ_UNION_COUNTY_BERKELEY_HEIGHTS_TOWNSHIP"
+    },
+    "2002": {
+      "county": "UNION",
+      "municipality": "Clark Township",
+      "aprilCounty": "STATE_NJ_UNION",
+      "aprilMunicipality": "STATE_NJ_UNION_COUNTY_CLARK_TOWNSHIP"
+    },
+    "2003": {
+      "county": "UNION",
+      "municipality": "Cranford Township",
+      "aprilCounty": "STATE_NJ_UNION",
+      "aprilMunicipality": "STATE_NJ_UNION_COUNTY_CRANFORD_TOWNSHIP"
+    },
+    "2004": {
+      "county": "UNION",
+      "municipality": "Elizabeth City",
+      "aprilCounty": "STATE_NJ_UNION",
+      "aprilMunicipality": "STATE_NJ_UNION_COUNTY_ELIZABETH_CITY"
+    },
+    "2005": {
+      "county": "UNION",
+      "municipality": "Fanwood Borough",
+      "aprilCounty": "STATE_NJ_UNION",
+      "aprilMunicipality": "STATE_NJ_UNION_COUNTY_FANWOOD_BOROUGH"
+    },
+    "2006": {
+      "county": "UNION",
+      "municipality": "Garwood Borough",
+      "aprilCounty": "STATE_NJ_UNION",
+      "aprilMunicipality": "STATE_NJ_UNION_COUNTY_GARWOOD_BOROUGH"
+    },
+    "2007": {
+      "county": "UNION",
+      "municipality": "Hillside Township",
+      "aprilCounty": "STATE_NJ_UNION",
+      "aprilMunicipality": "STATE_NJ_UNION_COUNTY_HILLSIDE_TOWNSHIP"
+    },
+    "2008": {
+      "county": "UNION",
+      "municipality": "Kenilworth Borough",
+      "aprilCounty": "STATE_NJ_UNION",
+      "aprilMunicipality": "STATE_NJ_UNION_COUNTY_KENILWORTH_BOROUGH"
+    },
+    "2009": {
+      "county": "UNION",
+      "municipality": "Linden City",
+      "aprilCounty": "STATE_NJ_UNION",
+      "aprilMunicipality": "STATE_NJ_UNION_COUNTY_LINDEN_CITY"
+    },
+    "2010": {
+      "county": "UNION",
+      "municipality": "Mountainside Borough",
+      "aprilCounty": "STATE_NJ_UNION",
+      "aprilMunicipality": "STATE_NJ_UNION_COUNTY_MOUNTAINSIDE_BOROUGH"
+    },
+    "2011": {
+      "county": "UNION",
+      "municipality": "New Providence Borough",
+      "aprilCounty": "STATE_NJ_UNION",
+      "aprilMunicipality": "STATE_NJ_UNION_COUNTY_NEW_PROVIDENCE_BOROUGH"
+    },
+    "2012": {
+      "county": "UNION",
+      "municipality": "Plainfield City",
+      "aprilCounty": "STATE_NJ_UNION",
+      "aprilMunicipality": "STATE_NJ_UNION_COUNTY_PLAINFIELD_CITY"
+    },
+    "2013": {
+      "county": "UNION",
+      "municipality": "Rahway City",
+      "aprilCounty": "STATE_NJ_UNION",
+      "aprilMunicipality": "STATE_NJ_UNION_COUNTY_RAHWAY_CITY"
+    },
+    "2014": {
+      "county": "UNION",
+      "municipality": "Roselle Borough",
+      "aprilCounty": "STATE_NJ_UNION",
+      "aprilMunicipality": "STATE_NJ_UNION_COUNTY_ROSELLE_BOROUGH"
+    },
+    "2015": {
+      "county": "UNION",
+      "municipality": "Roselle Park Borough",
+      "aprilCounty": "STATE_NJ_UNION",
+      "aprilMunicipality": "STATE_NJ_UNION_COUNTY_ROSELLE_PARK_BOROUGH"
+    },
+    "2016": {
+      "county": "UNION",
+      "municipality": "Scotch Plains Township",
+      "aprilCounty": "STATE_NJ_UNION",
+      "aprilMunicipality": "STATE_NJ_UNION_COUNTY_SCOTCH_PLAINS_TOWNSHIP"
+    },
+    "2017": {
+      "county": "UNION",
+      "municipality": "Springfield Township",
+      "aprilCounty": "STATE_NJ_UNION",
+      "aprilMunicipality": "STATE_NJ_UNION_COUNTY_SPRINGFIELD_TOWNSHIP"
+    },
+    "2018": {
+      "county": "UNION",
+      "municipality": "Summit City",
+      "aprilCounty": "STATE_NJ_UNION",
+      "aprilMunicipality": "STATE_NJ_UNION_COUNTY_SUMMIT_CITY"
+    },
+    "2019": {
+      "county": "UNION",
+      "municipality": "Union Township",
+      "aprilCounty": "STATE_NJ_UNION",
+      "aprilMunicipality": "STATE_NJ_UNION_COUNTY_UNION_TOWNSHIP"
+    },
+    "2020": {
+      "county": "UNION",
+      "municipality": "Westfield Town",
+      "aprilCounty": "STATE_NJ_UNION",
+      "aprilMunicipality": "STATE_NJ_UNION_COUNTY_WESTFIELD_TOWN"
+    },
+    "2021": {
+      "county": "UNION",
+      "municipality": "Winfield Township",
+      "aprilCounty": "STATE_NJ_UNION",
+      "aprilMunicipality": "STATE_NJ_UNION_COUNTY_WINFIELD_TOWNSHIP"
+    },
+    "2101": {
+      "county": "WARREN",
+      "municipality": "Allamuchy Township",
+      "aprilCounty": "STATE_NJ_WARREN",
+      "aprilMunicipality": "STATE_NJ_WARREN_COUNTY_ALLAMUCHY_TOWNSHIP"
+    },
+    "2102": {
+      "county": "WARREN",
+      "municipality": "Alpha Borough",
+      "aprilCounty": "STATE_NJ_WARREN",
+      "aprilMunicipality": "STATE_NJ_WARREN_COUNTY_ALPHA_BOROUGH"
+    },
+    "2103": {
+      "county": "WARREN",
+      "municipality": "Belvidere Town",
+      "aprilCounty": "STATE_NJ_WARREN",
+      "aprilMunicipality": "STATE_NJ_WARREN_COUNTY_BELVIDERE_TOWN"
+    },
+    "2104": {
+      "county": "WARREN",
+      "municipality": "Blairstown Township",
+      "aprilCounty": "STATE_NJ_WARREN",
+      "aprilMunicipality": "STATE_NJ_WARREN_COUNTY_BLAIRSTOWN_TOWNSHIP"
+    },
+    "2105": {
+      "county": "WARREN",
+      "municipality": "Franklin Township",
+      "aprilCounty": "STATE_NJ_WARREN",
+      "aprilMunicipality": "STATE_NJ_WARREN_COUNTY_FRANKLIN_TOWNSHIP"
+    },
+    "2106": {
+      "county": "WARREN",
+      "municipality": "Frelinghuysen Township",
+      "aprilCounty": "STATE_NJ_WARREN",
+      "aprilMunicipality": "STATE_NJ_WARREN_COUNTY_FRELINGHUYSEN_TOWNSHIP"
+    },
+    "2107": {
+      "county": "WARREN",
+      "municipality": "Greenwich Township",
+      "aprilCounty": "STATE_NJ_WARREN",
+      "aprilMunicipality": "STATE_NJ_WARREN_COUNTY_GREENWICH_TOWNSHIP"
+    },
+    "2108": {
+      "county": "WARREN",
+      "municipality": "Hackettstown Town",
+      "aprilCounty": "STATE_NJ_WARREN",
+      "aprilMunicipality": "STATE_NJ_WARREN_COUNTY_HACKETTSTOWN_TOWN"
+    },
+    "2109": {
+      "county": "WARREN",
+      "municipality": "Hardwick Township",
+      "aprilCounty": "STATE_NJ_WARREN",
+      "aprilMunicipality": "STATE_NJ_WARREN_COUNTY_HARDWICK_TOWNSHIP"
+    },
+    "2110": {
+      "county": "WARREN",
+      "municipality": "Harmony Township",
+      "aprilCounty": "STATE_NJ_WARREN",
+      "aprilMunicipality": "STATE_NJ_WARREN_COUNTY_HARMONY_TOWNSHIP"
+    },
+    "2111": {
+      "county": "WARREN",
+      "municipality": "Hope Township",
+      "aprilCounty": "STATE_NJ_WARREN",
+      "aprilMunicipality": "STATE_NJ_WARREN_COUNTY_HOPE_TOWNSHIP"
+    },
+    "2112": {
+      "county": "WARREN",
+      "municipality": "Independence Township",
+      "aprilCounty": "STATE_NJ_WARREN",
+      "aprilMunicipality": "STATE_NJ_WARREN_COUNTY_INDEPENDENCE_TOWNSHIP"
+    },
+    "2113": {
+      "county": "WARREN",
+      "municipality": "Knowlton Township",
+      "aprilCounty": "STATE_NJ_WARREN",
+      "aprilMunicipality": "STATE_NJ_WARREN_COUNTY_KNOWLTON_TOWNSHIP"
+    },
+    "2114": {
+      "county": "WARREN",
+      "municipality": "Liberty Township",
+      "aprilCounty": "STATE_NJ_WARREN",
+      "aprilMunicipality": "STATE_NJ_WARREN_COUNTY_LIBERTY_TOWNSHIP"
+    },
+    "2115": {
+      "county": "WARREN",
+      "municipality": "Lopatcong Township",
+      "aprilCounty": "STATE_NJ_WARREN",
+      "aprilMunicipality": "STATE_NJ_WARREN_COUNTY_LOPATCONG_TOWNSHIP"
+    },
+    "2116": {
+      "county": "WARREN",
+      "municipality": "Mansfield Township",
+      "aprilCounty": "STATE_NJ_WARREN",
+      "aprilMunicipality": "STATE_NJ_WARREN_COUNTY_MANSFIELD_TOWNSHIP"
+    },
+    "2117": {
+      "county": "WARREN",
+      "municipality": "Oxford Township",
+      "aprilCounty": "STATE_NJ_WARREN",
+      "aprilMunicipality": "STATE_NJ_WARREN_COUNTY_OXFORD_TOWNSHIP"
+    },
+    "2119": {
+      "county": "WARREN",
+      "municipality": "Phillipsburg Town",
+      "aprilCounty": "STATE_NJ_WARREN",
+      "aprilMunicipality": "STATE_NJ_WARREN_COUNTY_PHILLIPSBURG_TOWN"
+    },
+    "2120": {
+      "county": "WARREN",
+      "municipality": "Pohatcong Township",
+      "aprilCounty": "STATE_NJ_WARREN",
+      "aprilMunicipality": "STATE_NJ_WARREN_COUNTY_POHATCONG_TOWNSHIP"
+    },
+    "2121": {
+      "county": "WARREN",
+      "municipality": "Washington Borough",
+      "aprilCounty": "STATE_NJ_WARREN",
+      "aprilMunicipality": "STATE_NJ_WARREN_COUNTY_WASHINGTON_BOROUGH"
+    },
+    "2122": {
+      "county": "WARREN",
+      "municipality": "Washington Township",
+      "aprilCounty": "STATE_NJ_WARREN",
+      "aprilMunicipality": "STATE_NJ_WARREN_COUNTY_WASHINGTON_TOWNSHIP"
+    },
+    "2123": {
+      "county": "WARREN",
+      "municipality": "White Township",
+      "aprilCounty": "STATE_NJ_WARREN",
+      "aprilMunicipality": "STATE_NJ_WARREN_COUNTY_WHITE_TOWNSHIP"
+    }
+  }
+}

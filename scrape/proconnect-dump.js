@@ -86,9 +86,11 @@ const CONFIG = {
   navGroupSelector: 'li, [role="treeitem"]',
   // Loading indicators to wait out after each click.
   busySelector: '[aria-busy="true"], .spinner, .loading-spinner, [class*="Spinner"]',
-  navigationTimeoutMs: 20000,
-  maxWaitForChangeMs: 8000,
+  // After the spinner is gone, fields can still render: settle waits for the pane to stay unchanged
+  // for stableWindowMs (up to settleGraceMs); other waits keep checking for loadGraceMs.
   stableWindowMs: 900,
+  settleGraceMs: 3000,
+  loadGraceMs: 1500,
   postClickPauseMs: 450,
   delayBetweenScreensMs: 150,
   maxItems: 1500, // safety cap on clicks
@@ -138,12 +140,10 @@ const CONFIG = {
   // Intuit footer / privacy chrome reused the same Link + zero-prefix-button widget.
   chromeLinkPattern: '^(Legal|Privacy|Security|Your Privacy Choices|Terms(?: of (?:Use|Service))?|Cookie(?:s| Settings)?)$',
   maxZeroReturnClicks: 20,
-  zeroReturnRevealMs: 15000,
   // Input-addon count badge (e.g. "3") beside a field; clicking it opens that field's itemized
   // breakdown (multistate W-2 wages by source, …). Only badges showing a count are clicked.
   addonButtonSelector: '[class*="Input-addon"] [data-testid$="-icon-control"]',
   maxAddonClicks: 40,
-  addonRevealMs: 7500,
   // PC's breakdown opens in data-testid="stacked-modal" (clicks_2026-10-26T13-05-11-259Z.json).
   dialogSelector: '[data-testid="stacked-modal"], [role="dialog"], [aria-modal="true"]',
   dialogCloseNames: ['cancel', 'close', 'done', 'x', '×'],
@@ -297,15 +297,54 @@ async function waitIfPaused(page) {
 // ---------------------------------------------------------------------------
 // Frame helpers (nav and content may live in iframes)
 // ---------------------------------------------------------------------------
-async function findFrame(page, selector, timeoutMs = CONFIG.navigationTimeoutMs) {
-  const deadline = Date.now() + timeoutMs;
-  do {
+async function findFrame(page, selector) {
+  const since = Date.now();
+  for (;;) {
     for (const frame of page.frames()) {
       try { if (await frame.$(selector)) return frame; } catch { /* frame detached */ }
     }
+    if (!(await stillLoading(page, since))) return null;
     await page.waitForTimeout(250);
-  } while (Date.now() < deadline);
-  return null;
+  }
+}
+
+// Waits only last while a loading spinner (busySelector) is showing, with no time limit.
+async function isLoading(page) {
+  for (const frame of page.frames()) {
+    const busy = await frame.evaluate((sel) => Array.from(document.querySelectorAll(sel)).some((e) => {
+      const r = e.getBoundingClientRect();
+      return r.width > 0 && r.height > 0;
+    }), CONFIG.busySelector).catch(() => false);
+    if (busy) return true;
+  }
+  return false;
+}
+
+let loadingLoggedAt = 0;
+
+// isLoading for wait loops: Ctrl-C still stops, and a load past 15 s is logged.
+async function stillLoading(page, since) {
+  if (stopRequested) throw new ScrapeStopped('stopped with Ctrl-C');
+  if (!(await isLoading(page))) return false;
+  if (Date.now() - since > 15000 && Date.now() - loadingLoggedAt > 15000) {
+    loadingLoggedAt = Date.now();
+    console.log(`  … still loading after ${Math.round((Date.now() - since) / 1000)}s`);
+  }
+  return true;
+}
+
+// Wait-loop gate: true while loading, then for graceMs more once the spinner is gone.
+function waitGate(page, graceMs = CONFIG.loadGraceMs) {
+  const since = Date.now();
+  let quietSince = null;
+  return async () => {
+    if (await stillLoading(page, since)) {
+      quietSince = null;
+      return true;
+    }
+    quietSince ??= Date.now();
+    return Date.now() - quietSince < graceMs;
+  };
 }
 
 // ---------------------------------------------------------------------------
@@ -424,47 +463,46 @@ async function contentSignature(frame) {
 }
 
 async function waitForContentChange(page, before) {
-  const deadline = Date.now() + CONFIG.maxWaitForChangeMs;
-  while (Date.now() < deadline) {
-    const sig = await contentSignature(await findFrame(page, CONFIG.contentSelector, 1000));
+  const more = waitGate(page);
+  for (;;) {
+    const sig = await contentSignature(await findFrame(page, CONFIG.contentSelector));
     if (sig && sig !== before) return true;
+    if (!(await more())) return false;
     await page.waitForTimeout(200);
   }
-  return false;
 }
 
+// Spinner gone, then the pane unchanged for stableWindowMs (an empty chunk bar counts as changing).
 async function waitForSettled(page) {
-  const deadline = Date.now() + CONFIG.navigationTimeoutMs;
+  const more = waitGate(page, CONFIG.settleGraceMs);
   let last = null;
   let stableSince = Date.now();
-  while (Date.now() < deadline) {
-    const frame = await findFrame(page, CONFIG.contentSelector, 1000);
-    const busy = frame
-      ? await frame.evaluate((sel) => Array.from(document.querySelectorAll(sel)).some((e) => {
-          const r = e.getBoundingClientRect();
-          return r.width > 0 && r.height > 0;
-        }), CONFIG.busySelector).catch(() => false)
-      : true;
-    const sig = await contentSignature(frame);
-    const emptyChunkShell = frame
-      ? await frame.evaluate((cfg) => {
-          if (document.querySelector(cfg.chunkItemSelector)) return false;
-          return Array.from(document.querySelectorAll(cfg.chunkBarSelector)).some((bar) => {
-            const r = bar.getBoundingClientRect();
-            if (!(r.width > 0 && r.height > 0)) return false;
-            return !bar.querySelector('button, [role="tab"], li, .chunk-bar-item, .applicable-chunk');
-          });
-        }, CONFIG).catch(() => false)
-      : false;
-    if (busy || emptyChunkShell || !sig || sig !== last) {
-      last = sig;
+  for (;;) {
+    if (await isLoading(page)) {
+      last = null;
       stableSince = Date.now();
-    } else if (Date.now() - stableSince >= CONFIG.stableWindowMs) {
-      return true;
+    } else {
+      const frame = await findFrame(page, CONFIG.contentSelector);
+      const sig = await contentSignature(frame);
+      const emptyChunkShell = frame
+        ? await frame.evaluate((cfg) => {
+            if (document.querySelector(cfg.chunkItemSelector)) return false;
+            return Array.from(document.querySelectorAll(cfg.chunkBarSelector)).some((bar) => {
+              const r = bar.getBoundingClientRect();
+              return r.width > 0 && r.height > 0 && !bar.querySelector('button, [role="tab"], li, .chunk-bar-item, .applicable-chunk');
+            });
+          }, CONFIG).catch(() => false)
+        : false;
+      if (emptyChunkShell || !sig || sig !== last) {
+        last = sig;
+        stableSince = Date.now();
+      } else if (Date.now() - stableSince >= CONFIG.stableWindowMs) {
+        return true;
+      }
     }
+    if (!(await more())) return false;
     await page.waitForTimeout(150);
   }
-  return false;
 }
 
 // ---------------------------------------------------------------------------
@@ -530,9 +568,13 @@ async function extractScreen(frame) {
       const tag = el.tagName.toLowerCase();
       if (tag === 'select') {
         const sel = Array.from(el.selectedOptions || []);
+        // Every choice ("85" / "85 = MACRS 27.5-year SL Residential Rental Building"), minus the blank prompt.
+        const options = Array.from(el.options || [])
+          .map((o) => ({ value: o.value, text: clean(o.text) }))
+          .filter((o) => o.value !== '' || (o.text && o.text !== 'Select'));
         return el.multiple
-          ? { value: sel.map((o) => o.value), displayValue: sel.map((o) => clean(o.text)) }
-          : { value: sel[0]?.value ?? '', displayValue: clean(sel[0]?.text ?? '') };
+          ? { value: sel.map((o) => o.value), displayValue: sel.map((o) => clean(o.text)), options }
+          : { value: sel[0]?.value ?? '', displayValue: clean(sel[0]?.text ?? ''), options };
       }
       if (tag === 'input') {
         const t = (el.type || 'text').toLowerCase();
@@ -720,7 +762,7 @@ async function currentScreenView(page) {
   const title = await detailsHeading(page);
   const fromTitle = screenView(title);
   if (fromTitle) return fromTitle;
-  const frame = await findFrame(page, CONFIG.contentSelector, 800);
+  const frame = await findFrame(page, CONFIG.contentSelector);
   const qeRows = frame
     ? await frame.evaluate((sel) => {
         const root = document.querySelector(sel);
@@ -730,13 +772,14 @@ async function currentScreenView(page) {
   return qeRows > 0 ? 'quick-entry' : null;
 }
 
-async function waitForDetailsView(page, timeoutMs = CONFIG.navigationTimeoutMs) {
-  const deadline = Date.now() + timeoutMs;
-  while (Date.now() < deadline) {
+async function waitForDetailsView(page) {
+  const more = waitGate(page);
+  for (;;) {
     if (await currentScreenView(page) === 'details') {
       await waitForSettled(page);
       return (await currentScreenView(page)) === 'details';
     }
+    if (!(await more())) break;
     await page.waitForTimeout(200);
   }
   return (await currentScreenView(page)) === 'details';
@@ -770,20 +813,21 @@ async function quickEntryRows(frame) {
 }
 
 async function listQuickEntryRows(page) {
-  const frame = await findFrame(page, CONFIG.quickEntryDetailsSelector, 2000)
-    || await findFrame(page, CONFIG.contentSelector, 1500);
+  const frame = await findFrame(page, CONFIG.quickEntryDetailsSelector)
+    || await findFrame(page, CONFIG.contentSelector);
   if (!frame) return [];
   const rows = await quickEntryRows(frame).catch(() => []);
   return rows.filter((r) => r.hasData).sort((a, b) => a.row - b.row);
 }
 
-async function waitForQuickEntryView(page, timeoutMs = CONFIG.navigationTimeoutMs) {
-  const deadline = Date.now() + timeoutMs;
-  while (Date.now() < deadline) {
+async function waitForQuickEntryView(page) {
+  const more = waitGate(page);
+  for (;;) {
     if (await currentScreenView(page) === 'quick-entry') {
       await waitForSettled(page);
       return (await currentScreenView(page)) === 'quick-entry';
     }
+    if (!(await more())) break;
     await page.waitForTimeout(200);
   }
   return (await currentScreenView(page)) === 'quick-entry';
@@ -791,15 +835,15 @@ async function waitForQuickEntryView(page, timeoutMs = CONFIG.navigationTimeoutM
 
 // Row-level Details on the Quick Entry grid (not the title-bar hamburger).
 async function openQuickEntryRowByIndex(page, index) {
-  if (!(await waitForQuickEntryView(page, 4000))) return false;
+  if (!(await waitForQuickEntryView(page))) return false;
   const rows = await listQuickEntryRows(page);
   const row = rows.find((r) => r.row === index) || rows[index];
   if (!row) {
     console.warn(`  ! Quick Entry row ${index + 1} not found (${rows.length} data row(s))`);
     return false;
   }
-  const frame = await findFrame(page, CONFIG.quickEntryDetailsSelector, 2000)
-    || await findFrame(page, CONFIG.contentSelector, 1500);
+  const frame = await findFrame(page, CONFIG.quickEntryDetailsSelector)
+    || await findFrame(page, CONFIG.contentSelector);
   if (!frame) return false;
   console.log(`  → Quick Entry: Details on row ${row.row + 1}/${rows.length}`);
   const clicked = await frame.evaluate((id) => {
@@ -826,7 +870,7 @@ async function robustClick(locator) {
 }
 
 async function clickAndSettle(page, locator) {
-  const before = await contentSignature(await findFrame(page, CONFIG.contentSelector, 1000));
+  const before = await contentSignature(await findFrame(page, CONFIG.contentSelector));
   await locator.scrollIntoViewIfNeeded({ timeout: 5000 });
   await robustClick(locator);
   await page.waitForTimeout(CONFIG.postClickPauseMs);
@@ -851,7 +895,7 @@ async function visibleControlCount(frame) {
 }
 
 async function screenShape(page) {
-  const frame = await findFrame(page, CONFIG.contentSelector, 400);
+  const frame = await findFrame(page, CONFIG.contentSelector);
   const tabs = frame ? await detailTabs(frame).catch(() => []) : [];
   let chunks = frame ? await chunkButtons(frame).catch(() => []) : [];
   if (!chunks.length) {
@@ -884,9 +928,9 @@ async function detailsHeading(page) {
 
 async function waitForZeroReturnReveal(page, before) {
   const startTitle = await detailsHeading(page);
-  const deadline = Date.now() + CONFIG.zeroReturnRevealMs;
+  const more = waitGate(page);
   let logged = false;
-  while (Date.now() < deadline) {
+  for (;;) {
     await page.waitForTimeout(300);
     const title = await detailsHeading(page);
     const now = await screenShape(page);
@@ -904,6 +948,7 @@ async function waitForZeroReturnReveal(page, before) {
         return { ...now, title: settledTitle };
       }
     }
+    if (!(await more())) break;
   }
   return null;
 }
@@ -964,7 +1009,7 @@ async function zeroReturnToggles(frame) {
       if (nav && !headerNav && !inFormHeader(btn) && !/^back to /i.test(text)) return null;
       btn.setAttribute('data-pcx-zr', String(idx));
       seen[text] = (seen[text] || 0) + 1;
-      return { idx, key: `${text}#${seen[text]}`, text, nav, testid: btn.getAttribute('data-testid') || '' };
+      return { idx, key: `${text}#${seen[text]}`, text, nav, inZeroWrap, testid: btn.getAttribute('data-testid') || '' };
     }).filter(Boolean);
   }, CONFIG).catch(() => []);
 }
@@ -998,7 +1043,7 @@ async function expandZeroReturn(page) {
   const opened = [];
   for (let n = 0; n < CONFIG.maxZeroReturnClicks; n++) {
     await waitIfPaused(page);
-    const frame = await findFrame(page, CONFIG.zeroReturnSelector, 300);
+    const frame = await findFrame(page, CONFIG.zeroReturnSelector);
     if (!frame) break;
     const toggle = (await zeroReturnToggles(frame)).find((t) => !t.nav && !tried.has(t.key));
     if (!toggle) break;
@@ -1197,11 +1242,11 @@ async function captureAddonDetails(page, frame, screen) {
       let clickedBy = null;
       for (const [how, click] of BADGE_CLICKS) {
         await click(loc).catch(() => {});
-        const deadline = Date.now() + CONFIG.addonRevealMs / BADGE_CLICKS.length;
-        while (Date.now() < deadline) {
+        const more = waitGate(page);
+        for (;;) {
           await page.waitForTimeout(250);
           detail = await revealedDetail(page);
-          if (detail.dialogs.length || detail.inputs.length) break;
+          if (detail.dialogs.length || detail.inputs.length || !(await more())) break;
         }
         if (detail.dialogs.length || detail.inputs.length) {
           clickedBy = how;
@@ -1322,7 +1367,10 @@ async function chunkButtons(frame) {
     }
 
     if (buttons?.length) {
-      const known = buttons.filter((b) => labelRe.test(clean(b.innerText || b.textContent)));
+      const known = buttons.filter((b) => {
+        const t = clean(b.innerText || b.textContent);
+        return labelRe.test(t) || /^\d+\s+more\b/i.test(t);
+      });
       if (known.length >= 2) buttons = known;
     }
 
@@ -1338,9 +1386,12 @@ async function chunkButtons(frame) {
     const anyMarked = buttons.some((b) => b.querySelector?.(cfg.applicableChunkSelector) || b.matches?.(cfg.applicableChunkSelector));
     return buttons.map((b, idx) => {
       b.setAttribute('data-pcx-chunk', String(idx));
+      const label = clean(b.innerText || b.textContent);
       return {
         idx,
-        label: clean(b.innerText || b.textContent),
+        label,
+        // "3 more Overflow": opens a menu holding the chunks that don't fit in the bar.
+        overflow: /^\d+\s+more\b/i.test(label),
         active: isActive(b),
         applicable: !anyMarked || !!(b.querySelector?.(cfg.applicableChunkSelector) || b.matches?.(cfg.applicableChunkSelector)),
       };
@@ -1348,11 +1399,10 @@ async function chunkButtons(frame) {
   }, CONFIG);
 }
 
-// The frame holding the visible chunk bar and its applicable buttons. Waits
-// up to timeoutMs, since a chunk bar can render after the fields settle, and
-// up to emptyBarTimeoutMs while a visible bar is still empty (K-1 / Sch C
-// player-v2 mounts an empty <ul class="nav nav-tabs"> first).
-async function findChunkBar(page, timeoutMs = 1500, emptyBarTimeoutMs = 15000) {
+// The frame holding the visible chunk bar and its applicable buttons. Waits only while the page is
+// loading, or up to emptyBarTimeoutMs while a visible bar is still empty (K-1 / Sch C player-v2
+// mounts an empty <ul> first; a bar PC never fills is handled by refreshing the tab).
+async function findChunkBar(page, emptyBarTimeoutMs = 5000) {
   const start = Date.now();
   for (;;) {
     let emptyBar = false;
@@ -1364,10 +1414,75 @@ async function findChunkBar(page, timeoutMs = 1500, emptyBarTimeoutMs = 15000) {
         return r.width > 0 && r.height > 0;
       }), CONFIG.chunkBarSelector).catch(() => false);
     }
-    if (Date.now() - start >= (emptyBar ? emptyBarTimeoutMs : timeoutMs)) break;
+    if (await stillLoading(page, start)) {
+      await page.waitForTimeout(250);
+      continue;
+    }
+    if (!emptyBar || Date.now() - start >= emptyBarTimeoutMs) break;
     await page.waitForTimeout(250);
   }
   return { frame: null, chunks: [] };
+}
+
+const OVERFLOW_ITEM_SELECTOR = '[role="menuitem"], [role="option"], .dropdown-item, li, button, a';
+
+// Clicks the chunk bar's "N more" button and tags the menu items it shows with data-pcx-more.
+// The menu can render in a portal and the bar may re-render, so items are matched by text that
+// wasn't visible before the click; real menu items (role="menuitem", …) win over plain leaves.
+async function openChunkOverflow(page, frame, overflow) {
+  const visibleTexts = (f) => f.evaluate((sel) => Array.from(document.querySelectorAll(sel))
+    .filter((e) => {
+      const r = e.getBoundingClientRect();
+      return r.width > 0 && r.height > 0;
+    })
+    .map((e) => (e.innerText || '').replace(/\s+/g, ' ').trim()), OVERFLOW_ITEM_SELECTOR).catch(() => []);
+  const before = new Set();
+  for (const f of page.frames()) for (const t of await visibleTexts(f)) before.add(t);
+  await robustClick(frame.locator(`[data-pcx-chunk="${overflow.idx}"]`));
+  await page.waitForTimeout(400);
+  const items = [];
+  for (const f of page.frames()) {
+    const labels = await f.evaluate(([sel, seen]) => {
+      const clean = (s) => (s || '').replace(/\s+/g, ' ').trim();
+      const visible = (e) => {
+        const r = e.getBoundingClientRect();
+        const s = getComputedStyle(e);
+        return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none';
+      };
+      document.querySelectorAll('[data-pcx-more]').forEach((e) => e.removeAttribute('data-pcx-more'));
+      const old = new Set(seen);
+      const fresh = Array.from(document.querySelectorAll(sel)).filter((e) => {
+        const t = clean(e.innerText);
+        return t && t.length <= 60 && !old.has(t) && visible(e);
+      });
+      const menu = fresh.filter((e) => e.matches('[role="menuitem"], [role="option"], .dropdown-item'));
+      const pool = menu.length ? menu : fresh;
+      const leaves = pool.filter((e) => !pool.some((o) => o !== e && e.contains(o)));
+      return leaves.map((e, i) => {
+        e.setAttribute('data-pcx-more', String(i));
+        return clean(e.innerText);
+      });
+    }, [OVERFLOW_ITEM_SELECTOR, [...before]]).catch(() => []);
+    labels.forEach((label, idx) => items.push({ frame: f, idx, label }));
+  }
+  return items;
+}
+
+async function overflowChunkLabels(page, frame, overflow) {
+  const items = await openChunkOverflow(page, frame, overflow);
+  await page.keyboard.press('Escape').catch(() => {});
+  await page.waitForTimeout(200);
+  return items.map((i) => i.label);
+}
+
+async function clickOverflowChunk(page, frame, overflow, label) {
+  const item = (await openChunkOverflow(page, frame, overflow)).find((i) => i.label === label);
+  if (!item) {
+    await page.keyboard.press('Escape').catch(() => {});
+    return false;
+  }
+  await clickAndSettle(page, item.frame.locator(`[data-pcx-more="${item.idx}"]`));
+  return true;
 }
 
 // What every chunk bar on the page looks like, for a dump record when a bar
@@ -1403,32 +1518,57 @@ async function chunkBarDebug(page) {
   return out;
 }
 
-// Player-v2 mounts an empty <ul> first; a click (or its overflow control) is
-// sometimes what hydrates the section buttons.
-async function pokeEmptyChunkBar(page) {
-  for (const frame of page.frames()) {
-    const clicked = await frame.evaluate((cfg) => {
-      const isVisible = (e) => {
-        const r = e.getBoundingClientRect();
-        return r.width > 0 && r.height > 0;
-      };
-      const empty = Array.from(document.querySelectorAll(cfg.chunkBarSelector)).find((b) => {
-        if (!isVisible(b)) return false;
-        return !b.querySelector('button, [role="tab"], li, .chunk-bar-item, .applicable-chunk');
-      });
-      if (!empty) return false;
-      empty.click();
-      const more = empty.parentElement?.querySelector(
-        'button[aria-label*="more" i], button[aria-label*="overflow" i], [data-testid*="overflow"], [class*="overflow"]'
-      );
-      if (more && isVisible(more)) more.click();
-      return true;
-    }, CONFIG).catch(() => false);
-    if (clicked) {
-      await page.waitForTimeout(400);
-      break;
-    }
+// Single-entry sections have no other tab to refresh through: switch to the nearest sibling sidebar
+// item (same level, never a level-0 section) and back so PC re-renders the section.
+async function reloadNavSection(page, navFrame, item) {
+  if (!item || item.level === 0) return false;
+  navFrame = (await findFrame(page, CONFIG.navSelector)) || navFrame;
+  let items = await collectNavItems(navFrame);
+  const at = items.findIndex((it) => it.key === item.key);
+  if (at < 0) return false;
+  const here = items[at];
+  const level = here.level ?? null;
+  // Leaf items only (clicking a group header would collapse/expand it), never level 0.
+  const leafAt = (i, lvl) => {
+    const it = items[i];
+    return it && it.expanded === null && !isNavSection(it) && it.level !== 0 && (it.level ?? null) === lvl;
+  };
+  // Nearest match scanning outward from `at`, without crossing an item above `floor` level (the parent).
+  const nearest = (lvl, floor) => {
+    const inside = (i) => items[i] && !isNavSection(items[i]) && (floor == null || items[i].level == null || items[i].level >= floor);
+    for (let i = at - 1; i >= 0 && inside(i); i--) if (leafAt(i, lvl)) return items[i];
+    for (let i = at + 1; i < items.length && inside(i); i++) if (leafAt(i, lvl)) return items[i];
+    return null;
+  };
+  // A sibling under the same parent group; an only child (level 2+) falls back to a leaf one level up.
+  let pick = nearest(level, level);
+  if (!pick && level != null && level >= 2) pick = nearest(level - 1, level - 1);
+  if (!pick) return false;
+  console.log(`    ↻ refresh: "${pick.label}" and back to "${item.label}"`);
+  await robustClick(navFrame.locator(`[data-pcx-idx="${pick.idx}"]`), `"${pick.key}"`);
+  await waitForSettled(page);
+  let frame = await findFrame(page, CONFIG.navSelector);
+  if (!frame) {
+    await openInputReturn(page);
+    frame = await findFrame(page, CONFIG.navSelector);
+    if (!frame) return false;
   }
+  items = await collectNavItems(frame);
+  const back = items.find((it) => it.key === item.key);
+  if (!back) return false;
+  await robustClick(frame.locator(`[data-pcx-idx="${back.idx}"]`), `"${back.key}"`);
+  await waitForSettled(page);
+  return true;
+}
+
+// A Details tab whose chunk bar is still empty (the section buttons never rendered).
+async function emptyChunkBarShowing(page) {
+  for (const frame of page.frames()) {
+    const empty = await frame.evaluate((cfg) => Array.from(document.querySelectorAll(cfg.chunkBarSelector))
+      .some((b) => !b.querySelector('button, [role="tab"], li, .chunk-bar-item, .applicable-chunk')), CONFIG).catch(() => false);
+    if (empty) return true;
+  }
+  return false;
 }
 
 // Tags the Details screen's entry tabs with data-pcx-tab and returns
@@ -1481,7 +1621,7 @@ async function detailTabs(frame) {
 // to Income), plus its tab and chunk labels. Returns null when the screen has
 // neither tabs nor chunks, i.e. nothing to walk.
 async function detailsSectionKey(page, title, navLabel) {
-  const frame = await findFrame(page, CONFIG.contentSelector, 1000);
+  const frame = await findFrame(page, CONFIG.contentSelector);
   const tabs = frame ? await detailTabs(frame) : [];
   const { chunks } = await findChunkBar(page);
   if (!tabs.length && !chunks.length) return null;
@@ -1558,11 +1698,11 @@ async function returnToQuickEntry(page, base) {
   if (sel) {
     await page.waitForTimeout(CONFIG.postClickPauseMs);
     await waitForSettled(page);
-    if (await waitForQuickEntryView(page, 4000)) return true;
+    if (await waitForQuickEntryView(page)) return true;
   }
   const navKey = base?.detailsOf;
   if (!navKey) return false;
-  const navFrame = await findFrame(page, CONFIG.navSelector, 3000);
+  const navFrame = await findFrame(page, CONFIG.navSelector);
   if (!navFrame) return false;
   const items = await collectNavItems(navFrame);
   const item = items.find((it) => it.key === navKey);
@@ -1571,7 +1711,7 @@ async function returnToQuickEntry(page, base) {
   await robustClick(navFrame.locator(`[data-pcx-idx="${item.idx}"]`), `"${item.key}"`);
   await page.waitForTimeout(CONFIG.postClickPauseMs);
   await waitForSettled(page);
-  return waitForQuickEntryView(page, 4000);
+  return waitForQuickEntryView(page);
 }
 
 async function recordDetailsScreen(page, rec, onRecord) {
@@ -1584,7 +1724,8 @@ async function recordDetailsScreen(page, rec, onRecord) {
     console.warn(`  ! skipped dump of ${rec.key} (Quick Entry after expand)`);
     return 0;
   }
-  const contentFrame = await findFrame(page, CONFIG.contentSelector, 3000);
+  await waitForSettled(page);
+  const contentFrame = await findFrame(page, CONFIG.contentSelector);
   const screen = contentFrame ? await extractScreen(contentFrame) : null;
   await captureAddonDetails(page, contentFrame, screen);
   const view = screen ? screenView(screen.title) : null;
@@ -1602,17 +1743,14 @@ async function recordDetailsScreen(page, rec, onRecord) {
 }
 
 // Tab list can mount after a chunk click; wait briefly so we don't skip it.
-async function waitForDetailTabs(page, timeoutMs = 4000) {
-  const start = Date.now();
-  let frame = null;
-  let tabs = [];
-  do {
-    frame = await findFrame(page, CONFIG.contentSelector, 500);
-    tabs = frame ? await detailTabs(frame).catch(() => []) : [];
-    if (tabs.length) return { frame, tabs };
+async function waitForDetailTabs(page) {
+  const more = waitGate(page);
+  for (;;) {
+    const frame = await findFrame(page, CONFIG.contentSelector);
+    const tabs = frame ? await detailTabs(frame).catch(() => []) : [];
+    if (tabs.length || !(await more())) return { frame, tabs };
     await page.waitForTimeout(200);
-  } while (Date.now() - start < timeoutMs);
-  return { frame, tabs };
+  }
 }
 
 // After the current tabs/chunks are dumped, a zero-return link (e.g. "Back to
@@ -1687,8 +1825,9 @@ function dropEntryTabChunks(chunks, tabs) {
   return (chunks ?? []).filter((c) => !names.has(tabLabelKey(c.label)));
 }
 
-// For each entry tab, dump every chunk-bar section. After the last chunk of a
-// tab, click the first chunk again before the next tab. Keys stay
+// For each entry tab, dump every chunk-bar section (including the ones in the
+// "N more" menu) before moving to the next tab. After the last chunk of the last
+// tab, follow the .pro-input-zero-return link. Keys stay
 // "{nav} > Details > {chunk} > Entry #n" so extract still merges by entry.
 async function walkDetails(page, base, onRecord, seenNav = new Set(), opts = {}) {
   let qeRows = [...(opts.qeRows ?? [])];
@@ -1703,11 +1842,7 @@ async function walkDetails(page, base, onRecord, seenNav = new Set(), opts = {})
       return 0;
     }
   }
-  let { chunks } = await findChunkBar(page);
-  if (!chunks.length) {
-    await pokeEmptyChunkBar(page);
-    ({ chunks } = await findChunkBar(page, 2000, 15000));
-  }
+  const { chunks } = await findChunkBar(page);
   const chunkDebug = chunks.length ? null : (await chunkBarDebug(page)).filter((b) => b.visible);
   let attachedChunkDebug = false;
   await expandZeroReturn(page);
@@ -1721,28 +1856,25 @@ async function walkDetails(page, base, onRecord, seenNav = new Set(), opts = {})
   }
   const { tabs: rawTabs } = await waitForDetailTabs(page);
   const initialTabs = rawTabs.filter((t) => !/^add$/i.test(String(t.label ?? '').trim()));
-  chunks = dropEntryTabChunks(chunks, initialTabs);
   const tabCount = Math.max(initialTabs.length, qeRows.length, 1);
   console.log(`  → Details walk: ${tabCount} entr${tabCount === 1 ? 'y' : 'ies'} (${initialTabs.length} tab(s), ${qeRows.length} Quick Entry row(s))`);
 
   let dumped = 0;
+  let maxControls = 0;
+  const walkedSigs = new Set();
+  const openedToggles = new Set();
   for (let i = opts.startRow ?? 0; i < tabCount; i++) {
     await waitIfPaused(page);
     if (!(await ensureEntry(i))) continue;
+    if (await tabLooksUnloaded()) await refreshTab(i);
     const tabState = await tabStateFor(i, initialTabs.length);
     const { count, backToQuickEntry } = await walkChunksOnTab(i, tabState);
     dumped += count;
     if (backToQuickEntry) continue;
     if (await currentScreenView(page) !== 'quick-entry') await returnToFirstChunk();
   }
-  const hasChunksOrTabs = initialTabs.length > 0 || qeRows.length > 0 || (chunks?.length ?? 0) > 0;
-  if (hasChunksOrTabs && await currentScreenView(page) === 'details') {
-    console.log('  → header link once after all chunks/tabs');
-    const followed = await followZeroReturnLinks(page, base, onRecord, seenNav, {
-      onlyZeroPrefix: true,
-      tabIndex: Math.max(0, tabCount - 1),
-    });
-    dumped += followed.extra;
+  if (await currentScreenView(page) === 'details') {
+    dumped += await followZeroReturnPanes(Math.max(0, tabCount - 1));
   }
   return dumped;
 
@@ -1772,7 +1904,7 @@ async function walkDetails(page, base, onRecord, seenNav = new Set(), opts = {})
     if (await currentScreenView(page) === 'quick-entry') {
       return { changed: true, settled: true, tabLabel: qeRows[i] ? `row ${qeRows[i].row + 1}` : null, tabName: null, missing: false };
     }
-    const frame = await findFrame(page, CONFIG.contentSelector, 2000);
+    const frame = await findFrame(page, CONFIG.contentSelector);
     const tabs = (frame ? await detailTabs(frame).catch(() => []) : []).filter((t) => !/^add$/i.test(String(t.label ?? '').trim()));
     const tab = tabs[i];
     return {
@@ -1790,7 +1922,7 @@ async function walkDetails(page, base, onRecord, seenNav = new Set(), opts = {})
     let tabLabel = null;
     let tabName = null;
     if (!hasTabs) return { changed, settled, tabLabel, tabName, missing: false };
-    const frame = await findFrame(page, CONFIG.contentSelector, 3000);
+    const frame = await findFrame(page, CONFIG.contentSelector);
     const tabs = (frame ? await detailTabs(frame) : []).filter((t) => !/^add$/i.test(String(t.label ?? '').trim()));
     const tab = tabs[i];
     if (!tab) {
@@ -1812,11 +1944,11 @@ async function walkDetails(page, base, onRecord, seenNav = new Set(), opts = {})
   }
 
   async function waitForTabReady(page, tab, prevSig, alreadyActive) {
-    const deadline = Date.now() + CONFIG.navigationTimeoutMs;
+    const more = waitGate(page);
     const short = String(tab.label || '').replace(/\.\.\.\s*$/, '').trim();
-    while (Date.now() < deadline) {
+    for (;;) {
       if (await currentScreenView(page) === 'quick-entry') return false;
-      const frame = await findFrame(page, CONFIG.contentSelector, 800);
+      const frame = await findFrame(page, CONFIG.contentSelector);
       const title = await detailsHeading(page);
       const tabs = frame ? await detailTabs(frame).catch(() => []) : [];
       const active = tabs.find((t) => t.active);
@@ -1828,70 +1960,156 @@ async function walkDetails(page, base, onRecord, seenNav = new Set(), opts = {})
         await waitForSettled(page);
         return true;
       }
+      if (!(await more())) break;
       await page.waitForTimeout(200);
     }
     await waitForSettled(page);
     return false;
   }
 
-  async function listChunks() {
-    let found = await findChunkBar(page, 1500);
-    if (!found.chunks.length) {
-      await pokeEmptyChunkBar(page);
-      found = await findChunkBar(page, 2000, 15000);
-    }
+  async function listChunks(emptyBarMs = 3000) {
+    const found = await findChunkBar(page, emptyBarMs);
     return { ...found, chunks: dropEntryTabChunks(found.chunks, initialTabs) };
   }
 
+  // Bar chunks in order, then the ones behind its "N more" menu.
+  async function plannedChunks() {
+    const { frame, chunks: now } = await listChunks(5000);
+    const labels = now.filter((c) => !c.overflow).map((c) => c.label);
+    const overflow = now.find((c) => c.overflow);
+    if (overflow && frame) {
+      for (const label of await overflowChunkLabels(page, frame, overflow)) {
+        if (!labels.includes(label)) labels.push(label);
+      }
+    }
+    return labels;
+  }
+
+  async function ensureTabActive(i) {
+    if (!initialTabs.length) return;
+    const frame = await findFrame(page, CONFIG.contentSelector);
+    const tabs = (frame ? await detailTabs(frame).catch(() => []) : []).filter((t) => !/^add$/i.test(String(t.label ?? '').trim()));
+    if (tabs[i] && !tabs[i].active && tabs.some((t) => t.active)) await activateTab(i, initialTabs.length);
+  }
+
+  // PC sometimes doesn't load a tab's chunks/fields on the first click: empty chunk bar, no inputs, or
+  // far fewer inputs than an earlier entry of this section.
+  async function tabLooksUnloaded() {
+    if (await currentScreenView(page) !== 'details') return false;
+    const frame = await findFrame(page, CONFIG.contentSelector);
+    const controls = frame ? await visibleControlCount(frame) : 0;
+    const unloaded = controls === 0 || (maxControls > 0 && controls < maxControls / 2) || await emptyChunkBarShowing(page);
+    maxControls = Math.max(maxControls, controls);
+    return unloaded;
+  }
+
+  // Refresh the current entry tab: previous tab (else next) and back; a single-entry section goes to a
+  // sibling sidebar item and back. Never for a level-0 nav section (General, …).
+  async function refreshTab(i) {
+    if (opts.navLevel === 0) return;
+    const others = initialTabs.length;
+    if (others > 1) {
+      const other = i > 0 ? i - 1 : i + 1;
+      console.log(`    ↻ refresh Entry #${i + 1}: tab #${other + 1} and back`);
+      await activateTab(other, others);
+      await activateTab(i, others);
+    } else if (opts.navItem) {
+      if (!(await reloadNavSection(page, opts.navFrame, opts.navItem))) return;
+      if (await currentScreenView(page) === 'quick-entry') await ensureEntry(i);
+    }
+    maxControls = Math.max(maxControls, await (async () => {
+      const frame = await findFrame(page, CONFIG.contentSelector);
+      return frame ? visibleControlCount(frame) : 0;
+    })());
+  }
+
+  // A chunk in the bar is clicked directly; one hidden in the "N more" menu through that menu.
   async function activateChunk(label, planned) {
     const { frame, chunks: now } = await listChunks();
     for (const c of now) {
-      if (!planned.includes(c.label)) planned.push(c.label);
+      if (!c.overflow && !planned.includes(c.label)) planned.push(c.label);
     }
-    const current = frame
-      ? (await chunkButtons(frame).catch(() => [])).find((c) => c.label === label)
-      : null;
-    if (!current) return false;
-    if (!current.active) await clickAndSettle(page, frame.locator(`[data-pcx-chunk="${current.idx}"]`));
-    return true;
+    if (!frame) return false;
+    const current = now.find((c) => c.label === label && !c.overflow);
+    if (current) {
+      if (!current.active) await clickAndSettle(page, frame.locator(`[data-pcx-chunk="${current.idx}"]`));
+      return true;
+    }
+    const overflow = now.find((c) => c.overflow);
+    return overflow ? clickOverflowChunk(page, frame, overflow, label) : false;
   }
 
   async function returnToFirstChunk() {
     const { chunks: now } = await listChunks();
     const first = now[0];
-    if (!first || first.active) return;
+    if (!first || first.active || first.overflow) return;
     await activateChunk(first.label, [first.label]);
   }
 
-  async function walkChunksOnTab(tabIndex, tabState) {
-    const { chunks: now } = await listChunks();
-    const planned = now.map((c) => c.label);
+  // Every chunk of this entry tab, in bar order, before the walk moves to the next tab.
+  // `pane` names a view reached through the zero-return link (keys stay apart from the tab's own chunks).
+  async function walkChunksOnTab(tabIndex, tabState, pane = null) {
+    const planned = await plannedChunks();
     if (!planned.length) planned.push(null);
-    console.log(`    Entry #${tabIndex + 1}${tabState.tabLabel ? ` (${tabState.tabLabel})` : ''}: ${planned.filter(Boolean).length || 1} chunk(s)`);
+    console.log(`    Entry #${tabIndex + 1}${tabState.tabLabel ? ` (${tabState.tabLabel})` : ''}${pane ? ` [${pane}]` : ''}: ${planned.filter(Boolean).length || 1} chunk(s)${planned[0] ? ` — ${planned.join(', ')}` : ''}`);
     let count = 0;
     for (let ci = 0; ci < planned.length; ci++) {
       await waitIfPaused(page);
       if (await currentScreenView(page) === 'quick-entry') return { count, backToQuickEntry: true };
+      if (ci > 0) await ensureTabActive(tabIndex);
       const chunkLabel = planned[ci];
+      const recLabel = pane ? [pane, chunkLabel].filter(Boolean).join(' / ') : chunkLabel;
       if (chunkLabel !== null && !(await activateChunk(chunkLabel, planned))) {
         if (await currentScreenView(page) === 'quick-entry') return { count, backToQuickEntry: true };
         onRecord({
-          key: `${base.key} > ${chunkLabel} > Entry #${tabIndex + 1}`,
+          key: `${base.key} > ${recLabel} > Entry #${tabIndex + 1}`,
           detailsGroup: base.key,
           detailsTab: tabIndex,
-          chunk: chunkLabel,
+          chunk: recLabel,
           error: `chunk "${chunkLabel}" not found`,
         });
         continue;
       }
-      const { dumped, backToQuickEntry } = await dumpChunk(chunkLabel, tabIndex, tabState);
+      const { dumped, backToQuickEntry } = await dumpChunk(recLabel, tabIndex, tabState);
       count += dumped;
+      walkedSigs.add(await contentSignature(await findFrame(page, CONFIG.contentSelector)));
       if (backToQuickEntry) return { count, backToQuickEntry: true };
-      if (tabState.tabLabel != null && await currentScreenView(page) !== 'quick-entry') {
-        await activateTab(tabIndex, true);
-      }
     }
     return { count, backToQuickEntry: await currentScreenView(page) === 'quick-entry' };
+  }
+
+  // After the last chunk of the last tab: the link button in .pro-input-zero-return switches the pane
+  // to another view ("Cur. Yr NOL / Misc.", "Back to Loss"); walk that view's chunks too. Stops when
+  // there is no unfollowed link or the link leads back to a view already dumped.
+  async function followZeroReturnPanes(tabIndex) {
+    let count = 0;
+    for (let n = 0; n < CONFIG.maxZeroReturnClicks; n++) {
+      await waitIfPaused(page);
+      if (await currentScreenView(page) !== 'details') break;
+      const link = (await zeroReturnLinksOnPage(page))
+        .find((t) => t.inZeroWrap && !openedToggles.has(t.key) && !seenNav.has(`${t.key}@${tabIndex}`));
+      if (!link) break;
+      seenNav.add(`${link.key}@${tabIndex}`);
+      const before = await contentSignature(await findFrame(page, CONFIG.contentSelector));
+      console.log(`  → .pro-input-zero-return link "${link.text}"`);
+      if (!(await clickZeroReturnLink(page, link))) continue;
+      await page.waitForTimeout(CONFIG.postClickPauseMs);
+      const changed = await waitForContentChange(page, before);
+      if (await currentScreenView(page) !== 'details') break;
+      if (!changed) {
+        console.warn(`  ! zero-return link "${link.text}" did not change the pane`);
+        continue;
+      }
+      await waitForSettled(page);
+      if (walkedSigs.has(await contentSignature(await findFrame(page, CONFIG.contentSelector)))) {
+        console.log(`    "${link.text}" returned to a view already dumped`);
+        break;
+      }
+      const tabState = await tabStateFor(tabIndex, initialTabs.length);
+      const { count: dumped } = await walkChunksOnTab(tabIndex, tabState, link.text);
+      count += dumped;
+    }
+    return count;
   }
 
   async function dumpChunk(chunkLabel, tabIndex, tabState) {
@@ -1911,6 +2129,7 @@ async function walkDetails(page, base, onRecord, seenNav = new Set(), opts = {})
         settled: tabState.settled,
       };
       const dumped = await recordDetailsScreen(page, rec, (record) => {
+        for (const k of record.zeroReturnOpened ?? []) openedToggles.add(k);
         if (!attachedChunkDebug && chunkDebug?.length) {
           record.chunkBarDebug = chunkDebug;
           attachedChunkDebug = true;
@@ -1946,7 +2165,7 @@ async function inspectReturn(page, navFrame, outPath) {
   const s = stamp();
   fs.writeFileSync(path.join(dir, `inspect_leftnav_${s}.html`),
     await navFrame.$eval(CONFIG.navSelector, (e) => e.outerHTML));
-  const contentFrame = await findFrame(page, CONFIG.contentSelector, 5000);
+  const contentFrame = await findFrame(page, CONFIG.contentSelector);
   if (contentFrame) {
     fs.writeFileSync(path.join(dir, `inspect_content_${s}.html`),
       await contentFrame.$eval(CONFIG.contentSelector, (e) => e.outerHTML));
@@ -1986,7 +2205,7 @@ async function pageSnapshot(page) {
 }
 
 // Waits until the text of every frame stops changing (the summary loads after the tab click).
-async function waitForPageStable(page, timeoutMs = 20000, stableMs = 1500) {
+async function waitForPageStable(page, timeoutMs = 5000, stableMs = 1500) {
   await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});
   const deadline = Date.now() + timeoutMs;
   let last = null;
@@ -2038,7 +2257,7 @@ async function taxSummaryItems(page) {
 // Dumps every Tax summary item. With clickTab, opens Check return first (it lands on the federal summary).
 async function dumpTaxSummaries(page, { clickTab = true } = {}) {
   if (clickTab) {
-    const tabFrame = await findFrame(page, CHECK_RETURN_TAB, 5000);
+    const tabFrame = await findFrame(page, CHECK_RETURN_TAB);
     if (!tabFrame) return { error: 'Check return tab not found' };
     await robustClick(tabFrame.locator(CHECK_RETURN_TAB).first(), 'Check return');
   }
@@ -2079,7 +2298,7 @@ const dumpCheckReturn = (page) => dumpTaxSummaries(page, { clickTab: true });
 
 // Puts the return on Input return (the scrape walks its left nav). No-op when the tab isn't there.
 async function openInputReturn(page) {
-  const frame = await findFrame(page, INPUT_RETURN_TAB, 3000);
+  const frame = await findFrame(page, INPUT_RETURN_TAB);
   if (!frame) return;
   const tab = frame.locator(INPUT_RETURN_TAB).first();
   const current = await tab.evaluate((e) => /\bactive\b/.test(e.className) || e.getAttribute('aria-current') != null || e.getAttribute('aria-selected') === 'true').catch(() => false);
@@ -2113,7 +2332,7 @@ function upsertScreen(result, r, save) {
 
 // Click one left-nav item, dump it, and walk its Details tabs/chunks.
 async function visitNavItem(page, item, navFrame, { walkedSections, onRecord }) {
-  const before = await contentSignature(await findFrame(page, CONFIG.contentSelector, 1000));
+  const before = await contentSignature(await findFrame(page, CONFIG.contentSelector));
   const loc = navFrame.locator(`[data-pcx-idx="${item.idx}"]`);
   await loc.scrollIntoViewIfNeeded({ timeout: 5000 });
   await robustClick(loc, `"${item.key}"`);
@@ -2129,7 +2348,7 @@ async function visitNavItem(page, item, navFrame, { walkedSections, onRecord }) 
       const zeroReturnOpened = await expandZeroReturn(page);
       if (zeroReturnOpened.length) record.zeroReturnOpened = zeroReturnOpened;
     }
-    frame = await findFrame(page, CONFIG.contentSelector, 3000);
+    frame = await findFrame(page, CONFIG.contentSelector);
     const screen = frame ? await extractScreen(frame) : null;
     await captureAddonDetails(page, frame, screen);
     if (screen) Object.assign(record, screen, { view: screenView(screen.title) });
@@ -2154,9 +2373,12 @@ async function visitNavItem(page, item, navFrame, { walkedSections, onRecord }) 
     viewNow = (await switchToDetailsMode(page)) ? 'details' : viewNow;
   }
   const onDetails = viewNow === 'details' || (fresh && record.view === 'details');
+  // Plain input screens can have a chunk bar too (Itemized Deductions: Medical / Taxes / Interest / …).
+  const chunkScreen = !onDetails && fresh && viewNow !== 'quick-entry'
+    && (await findChunkBar(page)).chunks.length > 0;
   let walkedDetails = false;
-  if (onDetails) {
-    const detailsFrame = await findFrame(page, CONFIG.contentSelector, 3000);
+  if (onDetails || chunkScreen) {
+    const detailsFrame = await findFrame(page, CONFIG.contentSelector);
     const title = detailsFrame ? (await extractScreen(detailsFrame))?.title : '';
     const sectionKey = (await detailsSectionKey(page, title, item.label))
       ?? (walkBase.detailsOf ? `from-grid:${walkBase.detailsOf}` : null)
@@ -2164,7 +2386,7 @@ async function visitNavItem(page, item, navFrame, { walkedSections, onRecord }) 
     if (sectionKey && !walkedSections.has(sectionKey)) {
       walkedSections.add(sectionKey);
       walkedDetails = true;
-      const n = await walkDetails(page, walkBase, onRecord, seenNav, { qeRows, startRow: 0 });
+      const n = await walkDetails(page, walkBase, onRecord, seenNav, { qeRows, startRow: 0, navItem: item, navFrame, navLevel: item.level });
       if (n > 0 && record.view !== 'quick-entry') record.supersededBy = walkBase.key;
     } else if (sectionKey) {
       record.supersededBy = 'Details section already walked from another nav item';
@@ -2215,7 +2437,7 @@ async function scrollNavToEnd(navFrame) {
 // `from` skips earlier siblings and starts at that left-nav label (inclusive).
 async function walkNavSection(page, context, sectionName, { onRecord, errors, from } = {}) {
   await openInputReturn(page);
-  let navFrame = await findFrame(page, CONFIG.navSelector, 5000);
+  let navFrame = await findFrame(page, CONFIG.navSelector);
   if (!navFrame) throw new Error('left nav not found');
 
   let items = await collectNavItems(navFrame);
@@ -2236,7 +2458,7 @@ async function walkNavSection(page, context, sectionName, { onRecord, errors, fr
       await robustClick(navFrame.locator(`[data-pcx-idx="${section.idx}"]`), `"${section.key}"`);
       await waitForSettled(page);
     }
-    navFrame = (await findFrame(page, CONFIG.navSelector, 5000)) || navFrame;
+    navFrame = (await findFrame(page, CONFIG.navSelector)) || navFrame;
     await scrollNavToEnd(navFrame);
     items = await collectNavItems(navFrame);
     section = items.find((it) => matchesSection(it, sectionName)) ?? section;
@@ -2266,7 +2488,7 @@ async function walkNavSection(page, context, sectionName, { onRecord, errors, fr
 
   for (let n = 0; n < CONFIG.maxItems; n++) {
     await waitIfPaused(page);
-    navFrame = (await findFrame(page, CONFIG.navSelector, 5000)) || navFrame;
+    navFrame = (await findFrame(page, CONFIG.navSelector)) || navFrame;
     items = await collectNavItems(navFrame);
     section = items.find((it) => matchesSection(it, sectionName)) ?? section;
     if (section.expanded === 'false') {
@@ -2323,7 +2545,7 @@ async function scrapeReturn(page, context, navFrame, outPath, run, aprilId) {
   const onRecord = (r) => upsertScreen(result, r, save);
 
   await openInputReturn(page);
-  navFrame = (await findFrame(page, CONFIG.navSelector, 5000)) || navFrame;
+  navFrame = (await findFrame(page, CONFIG.navSelector)) || navFrame;
   let visited = 0;
   if (SECTION_ARG) {
     const walked = await walkNavSection(page, context, SECTION_ARG, { onRecord, errors: result.errors, from: FROM_ARG });
@@ -2334,7 +2556,7 @@ async function scrapeReturn(page, context, navFrame, outPath, run, aprilId) {
     const expandTried = new Set();
     for (let n = 0; n < CONFIG.maxItems; n++) {
       await waitIfPaused(page);
-      navFrame = (await findFrame(page, CONFIG.navSelector, 5000)) || navFrame;
+      navFrame = (await findFrame(page, CONFIG.navSelector)) || navFrame;
       const items = await collectNavItems(navFrame);
       const item = items.find((it) => !seen.has(it.key));
       if (!item) {
@@ -2423,13 +2645,13 @@ async function currentNavItem(navFrame) {
 // Same key/path shape as scrapeReturn and walkDetails, so the normalizer and
 // dictionary builder can't tell a manual record from a scraped one.
 async function manualRecord(page, item) {
-  const frame = await findFrame(page, CONFIG.contentSelector, 3000);
+  const frame = await findFrame(page, CONFIG.contentSelector);
   const screen = frame ? await extractScreen(frame) : null;
   if (!screen) return null;
   await captureAddonDetails(page, frame, screen);
   const view = screenView(screen.title);
   const tabs = await detailTabs(frame);
-  const { chunks } = await findChunkBar(page, 500, 1500);
+  const { chunks } = await findChunkBar(page, 1500);
   if (view === 'quick-entry' || (view !== 'details' && !tabs.length && !chunks.length)) {
     return { key: item.key, path: item.path, navLabel: item.label, manual: true, ...screen, view };
   }
@@ -2497,7 +2719,7 @@ async function manualDump(page, context, outPath, aprilId) {
       const fromSplit = !fromOnly && named.match(/^(.*?)\s+from\s+(.+)$/i);
       const sectionPart = fromOnly ? '' : (fromSplit ? fromSplit[1].trim() : named);
       const fromPart = fromOnly ? fromOnly[1].trim() : (fromSplit ? fromSplit[2].trim() : FROM_ARG);
-      const navFrame = await findFrame(page, CONFIG.navSelector, 3000);
+      const navFrame = await findFrame(page, CONFIG.navSelector);
       const current = navFrame ? await currentNavItem(navFrame) : null;
       const sectionName = sectionPart
         || SECTION_ARG
@@ -2534,7 +2756,7 @@ async function manualDump(page, context, outPath, aprilId) {
     }
     if (cmd && cmd !== 'w') { console.log('  Enter, w, s, c, f or q.'); continue; }
     try {
-      const navFrame = await findFrame(page, CONFIG.navSelector, 3000);
+      const navFrame = await findFrame(page, CONFIG.navSelector);
       const item = navFrame ? await currentNavItem(navFrame) : null;
       if (!item) {
         console.warn('  ! No left-nav item selected: click the screen\'s item in the left nav, then try again.');
@@ -2703,4 +2925,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { CONFIG, captureAddonDetails, chunkButtons };
+module.exports = { CONFIG, captureAddonDetails, chunkButtons, walkDetails, reloadNavSection, extractScreen };

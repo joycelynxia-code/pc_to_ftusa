@@ -292,6 +292,41 @@ export function entryOf(screen) {
   return m ? Number(m[1]) : null;
 }
 
+// Dropdown choices ({ value, text }) from every dump that captured them, by value, first text wins.
+// null when neither side has any (dumps scraped before options were recorded).
+function mergeOptions(a, b) {
+  const out = [...(a ?? [])];
+  const seen = new Set(out.map((o) => o.value));
+  for (const o of b ?? []) {
+    if (o == null || seen.has(o.value)) continue;
+    seen.add(o.value);
+    out.push({ value: o.value, text: o.text });
+  }
+  return out.length ? out : null;
+}
+
+// Text typed into a dump's inputs; a dropdown option equal to one is the return's own data.
+function typedValues(dump) {
+  const out = new Set();
+  for (const s of dump.screens ?? []) {
+    for (const f of s.fields ?? []) {
+      if (f.type !== "select" && typeof f.value === "string" && f.value.trim().length > 2) out.add(f.value.trim());
+    }
+  }
+  return out;
+}
+
+// PC's fixed choices only: no "Select" placeholder, no "name or number" pick-lists (they list the
+// return's own Sch C / 2555 / dependent entries) and no option repeating a value typed into the return.
+function staticOptions(f, typed) {
+  if (!f.options?.length || /name or number/i.test(f.label ?? "")) return null;
+  const out = f.options.filter((o) => {
+    const text = String(o?.text ?? "").trim();
+    return text && !/^select$/i.test(text) && !typed.has(text);
+  });
+  return out.length ? out : null;
+}
+
 // Only control state is a PC default; text values in the "empty" return are client PII (name).
 function defaultOf(f) {
   if (f.type === "checkbox" || f.type === "radio") return f.checked === true ? true : undefined;
@@ -539,7 +574,10 @@ async function main() {
   const primaryPath = positional[0] ?? "dumps/empty_pc_dump.json";
   const dumps = [{ path: primaryPath, dump: await loadJson(primaryPath), primary: true }];
   for (const d of added) dumps.push({ ...d, dump: await loadJson(d.path) });
-  for (const d of dumps) d.recaptured = recapturedScreens(d.dump);
+  for (const d of dumps) {
+    d.recaptured = recapturedScreens(d.dump);
+    d.typed = typedValues(d.dump);
+  }
 
   const pcToConcepts = invertBindings();
   const labelsByScreen = new Map();
@@ -566,7 +604,7 @@ async function main() {
     const screens = [...(d.dump.screens ?? [])].sort((a, b) => Number(!a.detailsGroup) - Number(!b.detailsGroup));
     for (const s of screens) (!d.primary && entryOf(s) > 1 ? deferred : work).push({ ...d, s });
   }
-  for (const { primary, extend, recaptured, s } of [...work, ...deferred]) {
+  for (const { primary, extend, recaptured, typed, s } of [...work, ...deferred]) {
     if (SKIP_SCREEN.test(s.key) || !s.fields?.length || recaptured.has(s)) {
       skippedScreens.push(s.key);
       continue;
@@ -594,7 +632,12 @@ async function main() {
       const unlabeled = !label || JUNK_LABEL.test(label) || label === id;
       // Labeled keys never move; an id-slug key gives way when a newer empty scrape labels the field.
       const prev = rows.get(rowKey);
-      if (prev && !(extend && prev.unlabeled && !unlabeled)) continue;
+      if (prev && !(extend && prev.unlabeled && !unlabeled)) {
+        // The row stays as first seen, but every dump's dropdown choices count.
+        const options = mergeOptions(prev.options, staticOptions(f, typed));
+        if (options) prev.options = options;
+        continue;
+      }
       if (prev) keys.delete(prev.key);
       const quick = s.view === "quick-entry" || /^QuickEntry-/.test(id);
       let base = [form, tab && slug(tab, 24), quick && "quick_entry", section && slug(section, 24), slug(relativeYear(row), 40), unlabeled ? slug(id) : slug(relativeYear(label))]
@@ -626,6 +669,7 @@ async function main() {
         ...(entry && !SINGLE_INSTANCE.has(form) ? { repeat: true } : {}),
         ...(f.disabled ? { disabled: true } : {}),
         ...(def !== undefined ? { default: def } : {}),
+        ...(mergeOptions(prev?.options, staticOptions(f, typed)) ? { options: mergeOptions(prev?.options, staticOptions(f, typed)) } : {}),
         ...(f.attributes?.name && f.type === "radio" ? { radioGroup: f.attributes.name } : {}),
         dumpId: id,
         screen: s.key,
@@ -638,6 +682,25 @@ async function main() {
   }
 
   const fields = [...rows.values()];
+  // Lists many dropdowns share (state codes on ~4,000 rows) are stored once in optionSets; rows name them.
+  const listUse = new Map();
+  for (const f of fields) {
+    if (!f.options) continue;
+    const sig = JSON.stringify(f.options);
+    listUse.set(sig, (listUse.get(sig) ?? 0) + 1);
+  }
+  const optionSets = {};
+  const setIdBySig = new Map();
+  [...listUse.entries()].filter(([, n]) => n >= 5).sort((a, b) => b[1] - a[1]).forEach(([sig], i) => {
+    setIdBySig.set(sig, `set${i + 1}`);
+    optionSets[`set${i + 1}`] = { used: listUse.get(sig), options: JSON.parse(sig) };
+  });
+  for (const f of fields) {
+    const id = f.options && setIdBySig.get(JSON.stringify(f.options));
+    if (!id) continue;
+    delete f.options;
+    f.optionSet = id;
+  }
   const forms = {};
   for (const [form, v] of visitedForms) {
     const fs = fields.filter((f) => f.form === form);
@@ -655,7 +718,7 @@ async function main() {
 
   const dict = {
     _comment:
-      "Flattened federal ProConnect input catalog, one row per (form, dumpId). `key` is a stable slug for joining to FTUSA concepts (ftusa/ftusa-dictionary.json); `pc` is the payload path extract-pc-dump already writes; `ftusa` comes from mapping/bindings.json. Regenerate with: node mapping/build-pc-dictionary.js",
+      "Flattened federal ProConnect input catalog, one row per (form, dumpId). `key` is a stable slug for joining to FTUSA concepts (ftusa/ftusa-dictionary.json); `pc` is the payload path extract-pc-dump already writes; `ftusa` comes from mapping/bindings.json. Dropdown rows carry `options` ({ value, text }) or, for lists many rows share, an `optionSet` id into `optionSets`. Regenerate with: node mapping/build-pc-dictionary.js",
     _meta: {
       generatedAt: new Date().toISOString(),
       sources: dumps.map((d) => ({ path: d.path, extractedAt: d.dump.meta?.extractedAt, primary: d.primary, ...(d.extend ? { extend: true } : {}) })),
@@ -669,6 +732,7 @@ async function main() {
       dumpErrors: dumps.flatMap((d) => d.dump.errors ?? []),
     },
     forms,
+    optionSets,
     fields,
   };
 
